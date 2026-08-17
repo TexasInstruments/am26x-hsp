@@ -2,7 +2,7 @@
 <productinfo version="3.0">
   <name>My Base Rate Trigger</name>
   <targetname>AM26X</targetname>
-  <configurestartcall>TickConfig(modelBaseRate)</configurestartcall>
+  <configurestartcall>TickConfig(modelBaseRate, systemClock)</configurestartcall>
   <interruptenablecall>__enable_irq()</interruptenablecall>
   <interruptdisablecall>__disable_irq()</interruptdisablecall>
 </productinfo>

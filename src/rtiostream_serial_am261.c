@@ -1,38 +1,38 @@
 /*
- *  Copyright (C) 2025 Texas Instruments Incorporated
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted provided that the following conditions
- *  are met:
- *
- *    Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *
- *    Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the
- *    distribution.
- *
- *    Neither the name of Texas Instruments Incorporated nor the names of
- *    its contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */
+*  Copyright (C) 2025 Texas Instruments Incorporated
+*
+*  Redistribution and use in source and binary forms, with or without
+*  modification, are permitted provided that the following conditions
+*  are met:
+*
+*    Redistributions of source code must retain the above copyright
+*    notice, this list of conditions and the following disclaimer.
+*
+*    Redistributions in binary form must reproduce the above copyright
+*    notice, this list of conditions and the following disclaimer in the
+*    documentation and/or other materials provided with the
+*    distribution.
+*
+*    Neither the name of Texas Instruments Incorporated nor the names of
+*    its contributors may be used to endorse or promote products derived
+*    from this software without specific prior written permission.
+*
+*  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+*  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+*  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+*  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+*  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+*  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+*  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+*  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+*  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+*  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+*  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
 
 /*
- * Standard headers.
- */
+* Standard headers.
+*/
 
 #ifndef _rtiostream
 #include "rtwtypes.h"
@@ -48,7 +48,15 @@
 #define FALSE 0
 #endif
 
+/* UART communication parameters */
+#define APPEND_U_IMPL(x) x##U
+#define APPEND_U(x) APPEND_U_IMPL(x)
 
+#if defined(AM26x_BAUDRATE)
+#define RTIO_STREAM_UART_BAUDRATE_BPS   APPEND_U(AM26x_BAUDRATE)
+#else
+#define RTIO_STREAM_UART_BAUDRATE_BPS   115200U
+#endif
 
 #define FIFO_SIZE  512
 
@@ -57,26 +65,26 @@ typedef struct {
     int  head;
     int tail;
     int dataLost;
-   
+
 } mw_fifo_t;
 
 typedef struct
 {
-    
+
     uint32_t                baseAddr;
     /*< UART base address */
     uint32_t                txTrigLvl;
     /**< TX FIFO Trigger Level */
     uint32_t                rxTrigLvl;
-   
+
     HwiP_Object             hwiObject;
     /**< HWI object */
     SemaphoreP_Object       writeDoneSem;
     /**< Write done semaphore */
 
     /*
-     * UART write state variables - set for every transfer
-     */
+    * UART write state variables - set for every transfer
+    */
     const uint8_t          *writeBuf;
     /**< Buffer data pointer */
     volatile uint32_t       writeCount;
@@ -87,15 +95,15 @@ typedef struct
     /**< Flag to indicate all the data written to the TX FIFO */
 
     /*
-     * UART receive state variables - set for every transfer
-     */
+    * UART receive state variables - set for every transfer
+    */
     uint8_t                *readBuf;
     /**< Read Buffer data pointer */
     volatile uint32_t       readCount;
     /**< Number of Chars read */
     volatile uint32_t   readBytes;
     volatile uint32_t       rxOverflow;
-   
+
 } UART_AppPrms;
 
 static UART_AppPrms gAppPrms;
@@ -122,14 +130,14 @@ void uart_rtiostream_init();
 int rtIOStreamOpen(int argc, void* argv[])
 {
     #ifdef MW_EXTMODE_RUNNING
-        flag = true;
+    flag = true;
     #endif
 
     if(flag == false)
     {
         am261x_HardwareInit_Fcn();
     }
-  
+
     extRxFifo.head = 0;
     extRxFifo.tail = 0;
     extRxFifo.dataLost = 0;
@@ -143,42 +151,40 @@ int rtIOStreamOpen(int argc, void* argv[])
 
 void uart_rtiostream_init()
 {
-        char UartBuffer[1024];
-        int32_t transferOk;
-        int32_t status = UART_STATUS_SUCCESS;
-        rtiostreamUartInitObject.inputClkFreq       = 48000000U;
-        rtiostreamUartInitObject.baudRate           = 115200;
-        rtiostreamUartInitObject.dataLength         = UART_LEN_8;
-        rtiostreamUartInitObject.stopBits           = UART_STOPBITS_1;
-        rtiostreamUartInitObject.parityType         = UART_PARITY_NONE;
-        rtiostreamUartInitObject.readReturnMode     = UART_READ_RETURN_MODE_FULL;
-        rtiostreamUartInitObject.hwFlowControl      = FALSE;
-        rtiostreamUartInitObject.hwFlowControlThr   = UART_RXTRIGLVL_1;
-        rtiostreamUartInitObject.transferMode       = UART_CONFIG_MODE_USER_INTR;
-        rtiostreamUartInitObject.intrNum            = 73U;
-        rtiostreamUartInitObject.intrPriority       = 4U;
-        rtiostreamUartInitObject.operMode           = UART_OPER_MODE_16X;
-        rtiostreamUartInitObject.rxTrigLvl          = UART_RXTRIGLVL_1;
-        rtiostreamUartInitObject.txTrigLvl          = UART_TXTRIGLVL_32;
-        rtiostreamUartInitObject.clockP_get         = ClockP_getTicks;
-        rtiostreamUartInitObject.clockP_usecToTick  = ClockP_usecToTicks;
-        rtiostreamUartInitObject.writeCompleteCallbackFxn = NULL;
-        rtiostreamUartInitObject.readCompleteCallbackFxn  = NULL;
+    char UartBuffer[1024];
+    int32_t transferOk;
+    rtiostreamUartInitObject.inputClkFreq       = 48000000U;
+    rtiostreamUartInitObject.baudRate           = RTIO_STREAM_UART_BAUDRATE_BPS;
+    rtiostreamUartInitObject.dataLength         = UART_LEN_8;
+    rtiostreamUartInitObject.stopBits           = UART_STOPBITS_1;
+    rtiostreamUartInitObject.parityType         = UART_PARITY_NONE;
+    rtiostreamUartInitObject.readReturnMode     = UART_READ_RETURN_MODE_FULL;
+    rtiostreamUartInitObject.hwFlowControl      = FALSE;
+    rtiostreamUartInitObject.hwFlowControlThr   = UART_RXTRIGLVL_1;
+    rtiostreamUartInitObject.transferMode       = UART_CONFIG_MODE_USER_INTR;
+    rtiostreamUartInitObject.intrNum            = 73U;
+    rtiostreamUartInitObject.intrPriority       = 4U;
+    rtiostreamUartInitObject.operMode           = UART_OPER_MODE_13X;
+    rtiostreamUartInitObject.rxTrigLvl          = UART_RXTRIGLVL_1;
+    rtiostreamUartInitObject.txTrigLvl          = UART_TXTRIGLVL_32;
+    rtiostreamUartInitObject.clockP_get         = ClockP_getTicks;
+    rtiostreamUartInitObject.clockP_usecToTick  = ClockP_usecToTicks;
+    rtiostreamUartInitObject.writeCompleteCallbackFxn = NULL;
+    rtiostreamUartInitObject.readCompleteCallbackFxn  = NULL;
 
-        rtiostreamUartHandleLld = &rtiostreamUartObject;
-        rtiostreamUartHandleLld->state = UART_STATE_RESET;
-        rtiostreamUartHandleLld->baseAddr = CSL_UART0_U_BASE;
-        rtiostreamUartHandleLld->hUartInit = &rtiostreamUartInitObject;
+    rtiostreamUartHandleLld = &rtiostreamUartObject;
+    rtiostreamUartHandleLld->state = UART_STATE_RESET;
+    rtiostreamUartHandleLld->baseAddr = CSL_UART0_U_BASE;
+    rtiostreamUartHandleLld->hUartInit = &rtiostreamUartInitObject;
 
-        status += UART_lld_init(rtiostreamUartHandleLld);
+    UART_lld_init(rtiostreamUartHandleLld);
 
-        return;
+    return;
 
 }
 
 static void App_uartInit(UART_AppPrms *appPrms)
 {
-    int32_t         status;
     HwiP_Params     hwiPrms;
 
     /* Get UART Instance Base Address */
@@ -201,31 +207,29 @@ static void App_uartInit(UART_AppPrms *appPrms)
     hwiPrms.priority    = rtiostreamUartInitObject.intrPriority;
     hwiPrms.callback    = &App_uartUserISR;
     hwiPrms.args        = (void *) appPrms;
-    status              = HwiP_construct(&appPrms->hwiObject, &hwiPrms);
-    
+    HwiP_construct(&appPrms->hwiObject, &hwiPrms);
 
-  
+
+
 }
 
 int rtIOStreamSend(int streamID, const void *src, size_t size, size_t *sizeSent)
 {
 
-    int32_t          transferOK;
-
     UART_Transaction trans;
     UART_lld_Transaction_init(&trans);
-    trans.buf = (const char*)src;
+    trans.buf = (void *)(uintptr_t)src;
     trans.count = (uint32_t)size;
-    transferOK = UART_lld_write(rtiostreamUartHandleLld, trans.buf, trans.count, trans.timeout, NULL);
+    UART_lld_write(rtiostreamUartHandleLld, trans.buf, trans.count, trans.timeout, NULL);
 
     *sizeSent = size;
-    
+
     return RTIOSTREAM_NO_ERROR;
-     
+
 }
 
 char gbl_recv_buf[FIFO_SIZE];
-uint16_t ReceErrorCnt = 0; 
+uint16_t ReceErrorCnt = 0;
 int gbl_recv_len=0;
 int gbl_idx=0;
 
@@ -280,15 +284,15 @@ void mw_push_fifo(char rx)
 
 int mw_pop_fifo(char *rx)
 {
-   if (extRxFifo.head == extRxFifo.tail) {
-       *rx = '\0';
-       return FALSE;
-   }
-   else {
-       *rx = extRxFifo.buf[extRxFifo.head];
-       extRxFifo.head = (extRxFifo.head+1)%FIFO_SIZE;
-       return TRUE;
-   }     
+    if (extRxFifo.head == extRxFifo.tail) {
+        *rx = '\0';
+        return FALSE;
+    }
+    else {
+        *rx = extRxFifo.buf[extRxFifo.head];
+        extRxFifo.head = (extRxFifo.head+1)%FIFO_SIZE;
+        return TRUE;
+    }
 }
 
 static void App_uartUserISR(void *arg)
@@ -305,12 +309,12 @@ static void App_uartUserISR(void *arg)
         uint8_t       *readBuf, readChar;
 
         readSuccess = UART_getChar(appPrms->baseAddr, &readChar);
-        while((readSuccess == true))
+        while(readSuccess == true)
         {
-                mw_push_fifo(readChar);
-                readSuccess = UART_getChar(appPrms->baseAddr, &readChar);   
+            mw_push_fifo(readChar);
+            readSuccess = UART_getChar(appPrms->baseAddr, &readChar);
         }
-      
+
     }
 
 

@@ -2,7 +2,7 @@ function makeInfo = rtwmakecfg
 %RTWMAKECFG adds include and source directories to code generation make files.
 
 % Specify include directories
-srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
 makeInfo.includePath = {includeDir};
 

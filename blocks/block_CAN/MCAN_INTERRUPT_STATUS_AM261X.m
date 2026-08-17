@@ -3,7 +3,7 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
         coder.ExternalDependency
     %
     % System object template for a source block.
-    % 
+    %
     % This template includes most, but not all, possible properties,
     % attributes, and methods that you can implement for a System object in
     % Simulink.
@@ -11,15 +11,45 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
     % NOTE: When renaming the class name Source, the file name and
     % constructor name must be updated to use the class name.
     %
-    
-    
+
+    %  Copyright (C) 2024-2026 Texas Instruments Incorporated
+    %
+    %  Redistribution and use in source and binary forms, with or without
+    %  modification, are permitted provided that the following conditions
+    %  are met:
+    %
+    %    Redistributions of source code must retain the above copyright
+    %    notice, this list of conditions and the following disclaimer.
+    %
+    %    Redistributions in binary form must reproduce the above copyright
+    %    notice, this list of conditions and the following disclaimer in the
+    %    documentation and/or other materials provided with the
+    %    distribution.
+    %
+    %    Neither the name of Texas Instruments Incorporated nor the names of
+    %    its contributors may be used to endorse or promote products derived
+    %    from this software without specific prior written permission.
+    %
+    %  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    %  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    %  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    %  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    %  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    %  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    %  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    %  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    %  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+
     %#codegen
     %#ok<*EMCA>
-    
+
     properties
         % Public, tunable properties.
     end
-    
+
     properties (Nontunable)
         % Public, non-tunable properties.
 
@@ -65,7 +95,7 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
         MsgRAM_accessfail (1,1) logical = false;
         %Timeout occured
         Timeout_occured (1,1) logical = false;
-        %Message stored to dedicated receive buffer 
+        %Message stored to dedicated receive buffer
         Msg_stored_dedrxbuf (1,1) logical = false;
         %Bit error corrected
         Bit_error_corrected (1,1) logical = false;
@@ -93,17 +123,17 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
     properties (Constant, Hidden)
         MCAN_InstanceSet = matlab.system.StringSet({'MCAN0', 'MCAN1'});
     end
-    
+
     properties (Dependent, Access=protected)
-        MCAN_InstanceEnum;  
-        
+        MCAN_InstanceEnum;
+
     end
     properties (Access = private)
         % Pre-computed constants.
         baseaddr = 0;
         outputportcnt = 0;
     end
-    
+
     methods
         % Constructor
         function obj = MCAN_INTERRUPT_STATUS_AM261X(varargin)
@@ -123,13 +153,13 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
             end
         end
 
-        
+
 
 
     end
-    
+
     methods (Access=protected)
-        function setupImpl(obj) %#ok<MANU>
+        function setupImpl(obj)
             if isempty(coder.target)
                 % Place simulation setup code here
             else
@@ -139,125 +169,125 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
                 coder.cinclude('MW_CAN.h');
                 switch uint16(obj.MCAN_InstanceEnum)
                     case 0
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN0_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN0_MSG_RAM_U_BASE');
                     case 1
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN1_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN1_MSG_RAM_U_BASE');
                     case 2
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN2_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN2_MSG_RAM_U_BASE');
                     case 3
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN3_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN3_MSG_RAM_U_BASE');
                     otherwise
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN0_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN0_MSG_RAM_U_BASE');
                 end
 
-            if(obj.INT_STATUS_ALL)
-               obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFO0_newmsg)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFO0_wtrmark)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFO0_full)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFIO0_msg_lost)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFO1_newmsg)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFO1_wtrmark)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFO1_full)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.RX_FIFIO1_msg_lost)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Highprt_msg)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TX_complete)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TX_cancellation_finished)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TXFIFIO_empty)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TXEventFIFO_newentry)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TXEventFIFO_watermark)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TXEventFIFO_full)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.TXEventFIFO_elemntlost)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Timestamp_wrparound)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.MsgRAM_accessfail)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Timeout_occured)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Msg_stored_dedrxbuf)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Bit_error_corrected)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Bit_error_uncorrected)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Error_logging_overflow)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Error_passive)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Warning_status)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Busoff_status)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Watchdog_intr)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Protocol_err_arbtrphase)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Protocol_err_dataphase)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
-            if(obj.Accs_reservedaddr)
-                obj.outputportcnt = obj.outputportcnt + 1;
-            end
+                if(obj.INT_STATUS_ALL)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFO0_newmsg)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFO0_wtrmark)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFO0_full)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFIO0_msg_lost)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFO1_newmsg)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFO1_wtrmark)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFO1_full)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.RX_FIFIO1_msg_lost)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Highprt_msg)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TX_complete)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TX_cancellation_finished)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TXFIFIO_empty)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TXEventFIFO_newentry)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TXEventFIFO_watermark)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TXEventFIFO_full)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.TXEventFIFO_elemntlost)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Timestamp_wrparound)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.MsgRAM_accessfail)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Timeout_occured)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Msg_stored_dedrxbuf)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Bit_error_corrected)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Bit_error_uncorrected)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Error_logging_overflow)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Error_passive)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Warning_status)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Busoff_status)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Watchdog_intr)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Protocol_err_arbtrphase)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Protocol_err_dataphase)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
+                if(obj.Accs_reservedaddr)
+                    obj.outputportcnt = obj.outputportcnt + 1;
+                end
 
-            
 
-                
+
+
             end
         end
-        
-        function [IS,varargout] = stepImpl(obj)   %#ok<MANU>
-            
+
+        function [IS,varargout] = stepImpl(obj)
+
             if isempty(coder.target)
                 % Place simulation output code here
             else
                 % Call C-function implementing device output
                 %y = coder.ceval('source_output');
-                
+
 
                 x = zeros(1,30,'logical');
                 y = uint32(0);
@@ -389,13 +419,12 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
                 end
                 if(obj.Accs_reservedaddr)
                     varargout{index} = x(index);
-                    index = index + 1;
                 end
-             
+
             end
         end
-        
-        function releaseImpl(obj) %#ok<MANU>
+
+        function releaseImpl(~)
             if isempty(coder.target)
                 % Place simulation termination code here
             else
@@ -404,13 +433,13 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
             end
         end
     end
-    
+
     methods (Access=protected)
         %% Define output properties
         function num = getNumInputsImpl(~)
             num = 0;
         end
-        
+
         function num = getNumOutputsImpl(obj)
             num = 0;
             if(obj.INT_STATUS_ALL)
@@ -635,18 +664,17 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
                 end
                 if(obj.Accs_reservedaddr)
                     varargout{index} = 'ARA';
-                    index = index + 1;
                 end
             end
         end
-       
-        
+
+
         function icon = getIconImpl(~)
             % Define a string as the icon for the System block in Simulink.
             icon = {'MCAN_INTERRUPT_STATUS'};
-        end    
+        end
     end
-    
+
     methods (Static, Access=protected)
 
         function header = getHeaderImpl()
@@ -659,7 +687,7 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
         function simMode = getSimulateUsingImpl(~)
             simMode = 'Interpreted execution';
         end
-        
+
         function isVisible = showSimulateUsingImpl
             isVisible = false;
         end
@@ -667,27 +695,27 @@ classdef MCAN_INTERRUPT_STATUS_AM261X < matlab.System & ...
         function groups = getPropertyGroupsImpl
 
             General = matlab.system.display.SectionGroup(...
-             'Title', 'General', ...
-             "PropertyList", {'MCAN_Instance', 'INT_STATUS_ALL', 'RX_FIFO0_newmsg', 'RX_FIFO0_wtrmark', 'RX_FIFO0_full', 'RX_FIFIO0_msg_lost', 'RX_FIFO1_newmsg', 'RX_FIFO1_wtrmark', 'RX_FIFO1_full', 'RX_FIFIO1_msg_lost', 'Highprt_msg', 'TX_complete', 'TX_cancellation_finished', 'TXFIFIO_empty', 'TXEventFIFO_newentry', 'TXEventFIFO_watermark', 'TXEventFIFO_full', 'TXEventFIFO_elemntlost', 'Timestamp_wrparound', 'MsgRAM_accessfail', 'Timeout_occured', 'Msg_stored_dedrxbuf', 'Bit_error_corrected', 'Bit_error_uncorrected', 'Error_logging_overflow', 'Error_passive', 'Warning_status', 'Busoff_status', 'Watchdog_intr', 'Protocol_err_arbtrphase', 'Protocol_err_dataphase', 'Accs_reservedaddr'});
+                'Title', 'General', ...
+                "PropertyList", {'MCAN_Instance', 'INT_STATUS_ALL', 'RX_FIFO0_newmsg', 'RX_FIFO0_wtrmark', 'RX_FIFO0_full', 'RX_FIFIO0_msg_lost', 'RX_FIFO1_newmsg', 'RX_FIFO1_wtrmark', 'RX_FIFO1_full', 'RX_FIFIO1_msg_lost', 'Highprt_msg', 'TX_complete', 'TX_cancellation_finished', 'TXFIFIO_empty', 'TXEventFIFO_newentry', 'TXEventFIFO_watermark', 'TXEventFIFO_full', 'TXEventFIFO_elemntlost', 'Timestamp_wrparound', 'MsgRAM_accessfail', 'Timeout_occured', 'Msg_stored_dedrxbuf', 'Bit_error_corrected', 'Bit_error_uncorrected', 'Error_logging_overflow', 'Error_passive', 'Warning_status', 'Busoff_status', 'Watchdog_intr', 'Protocol_err_arbtrphase', 'Protocol_err_dataphase', 'Accs_reservedaddr'});
 
-           
-            groups = [General];
+
+            groups = General;
         end
     end
-    
+
     methods (Static)
         function name = getDescriptiveName()
             name = 'MCAN_INTERRUPT_STATUS';
         end
-        
+
         function b = isSupportedContext(context)
             b = context.isCodeGenTarget('rtw');
         end
-        
+
         function updateBuildInfo(buildInfo, context)
             if context.isCodeGenTarget('rtw')
                 % Update buildInfo
-                srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+                srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
                 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
                 addIncludePaths(buildInfo,includeDir);
                 addIncludeFiles(buildInfo, 'MW_CAN.h', includeDir);

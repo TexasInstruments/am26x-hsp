@@ -1,8 +1,8 @@
- 
+
 classdef EPWM < matlab.System & coder.ExternalDependency
     %
     % System object template for a sink block.
-    % 
+    %
     % This template includes most, but not all, possible properties,
     % attributes, and methods that you can implement for a System object in
     % Simulink.
@@ -10,95 +10,124 @@ classdef EPWM < matlab.System & coder.ExternalDependency
     % NOTE: When renaming the class name Sink, the file name and
     % constructor name must be updated to use the class name.
     %
-    
-    
+
+    %  Copyright (C) 2024-2026 Texas Instruments Incorporated
+    %
+    %  Redistribution and use in source and binary forms, with or without
+    %  modification, are permitted provided that the following conditions
+    %  are met:
+    %
+    %    Redistributions of source code must retain the above copyright
+    %    notice, this list of conditions and the following disclaimer.
+    %
+    %    Redistributions in binary form must reproduce the above copyright
+    %    notice, this list of conditions and the following disclaimer in the
+    %    documentation and/or other materials provided with the
+    %    distribution.
+    %
+    %    Neither the name of Texas Instruments Incorporated nor the names of
+    %    its contributors may be used to endorse or promote products derived
+    %    from this software without specific prior written permission.
+    %
+    %  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    %  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    %  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    %  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    %  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    %  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    %  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    %  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    %  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
     %#codegen
     %#ok<*EMCA>
-    
+
     properties
         % Public, tunable properties.
-        
-         %Timer Period
-         Timer_Period =0
-         %Phase Shift Value
-         Phase_Shift_Value = 0;
-         %CMPA Value
-         CMPAValue= 0;
-         %CMPB Value
-         CMPBValue= 0;
-         %CMPC Value
-         CMPCValue= 0;
-         %CMPD Value
-         CMPDValue= 0;
-         %XCMP1 Active
-         XCMP1_Active = 0;
-         %XCMP2 Active
-         XCMP2_Active = 0;
-         %XCMP3 Active
-         XCMP3_Active = 0;
-         %XCMP4 Active
-         XCMP4_Active = 0;
-         %XCMP5 Active
-         XCMP5_Active = 0;
-         %XCMP6 Active
-         XCMP6_Active = 0;
-         %XCMP7 Active
-         XCMP7_Active = 0;
-         %XCMP8 Active
-         XCMP8_Active = 0;
-         %XCMP1 Shadow 1
-         XCMP1_SHADOW1 = 0;
-         %XCMP2 Shadow 1
-         XCMP2_SHADOW1 = 0;
-         %XCMP3 Shadow 1
-         XCMP3_SHADOW1 = 0;
-         %XCMP4 Shadow 1
-         XCMP4_SHADOW1 = 0;
-         %XCMP5 Shadow 1
-         XCMP5_SHADOW1 = 0;
-         %XCMP6 Shadow 1
-         XCMP6_SHADOW1 = 0;
-         %XCMP7 Shadow 1
-         XCMP7_SHADOW1 = 0;
-         %XCMP8 Shadow 1
-         XCMP8_SHADOW1 = 0;
-         %XCMP1 Shadow 2
-         XCMP1_SHADOW2 = 0;
-         %XCMP2 Shadow 2
-         XCMP2_SHADOW2 = 0;
-         %XCMP3 Shadow 2
-         XCMP3_SHADOW2 = 0;
-         %XCMP4 Shadow 2
-         XCMP4_SHADOW2 = 0;
-         %XCMP5 Shadow 2
-         XCMP5_SHADOW2 = 0;
-         %XCMP6 Shadow 2
-         XCMP6_SHADOW2 = 0;
-         %XCMP7 Shadow 2
-         XCMP7_SHADOW2 = 0;
-         %XCMP8 Shadow 2
-         XCMP8_SHADOW2 = 0;
-         %XCMP1 Shadow 3
-         XCMP1_SHADOW3 = 0;
-         %XCMP2 Shadow 3
-         XCMP2_SHADOW3 = 0;
-         %XCMP3 Shadow 3
-         XCMP3_SHADOW3 = 0;
-         %XCMP4 Shadow 3
-         XCMP4_SHADOW3 = 0;
-         %XCMP5 Shadow 3
-         XCMP5_SHADOW3 = 0;
-         %XCMP6 Shadow 3
-         XCMP6_SHADOW3 = 0;
-         %XCMP7 Shadow 3
-         XCMP7_SHADOW3 = 0;
-         %XCMP8 Shadow 3
-         XCMP8_SHADOW3 = 0;
 
-         
-         
+        %Timer Period
+        Timer_Period =0
+        %Phase Shift Value
+        Phase_Shift_Value = 0;
+        %CMPA Value
+        CMPAValue= 0;
+        %CMPB Value
+        CMPBValue= 0;
+        %CMPC Value
+        CMPCValue= 0;
+        %CMPD Value
+        CMPDValue= 0;
+        %XCMP1 Active
+        XCMP1_Active = 0;
+        %XCMP2 Active
+        XCMP2_Active = 0;
+        %XCMP3 Active
+        XCMP3_Active = 0;
+        %XCMP4 Active
+        XCMP4_Active = 0;
+        %XCMP5 Active
+        XCMP5_Active = 0;
+        %XCMP6 Active
+        XCMP6_Active = 0;
+        %XCMP7 Active
+        XCMP7_Active = 0;
+        %XCMP8 Active
+        XCMP8_Active = 0;
+        %XCMP1 Shadow 1
+        XCMP1_SHADOW1 = 0;
+        %XCMP2 Shadow 1
+        XCMP2_SHADOW1 = 0;
+        %XCMP3 Shadow 1
+        XCMP3_SHADOW1 = 0;
+        %XCMP4 Shadow 1
+        XCMP4_SHADOW1 = 0;
+        %XCMP5 Shadow 1
+        XCMP5_SHADOW1 = 0;
+        %XCMP6 Shadow 1
+        XCMP6_SHADOW1 = 0;
+        %XCMP7 Shadow 1
+        XCMP7_SHADOW1 = 0;
+        %XCMP8 Shadow 1
+        XCMP8_SHADOW1 = 0;
+        %XCMP1 Shadow 2
+        XCMP1_SHADOW2 = 0;
+        %XCMP2 Shadow 2
+        XCMP2_SHADOW2 = 0;
+        %XCMP3 Shadow 2
+        XCMP3_SHADOW2 = 0;
+        %XCMP4 Shadow 2
+        XCMP4_SHADOW2 = 0;
+        %XCMP5 Shadow 2
+        XCMP5_SHADOW2 = 0;
+        %XCMP6 Shadow 2
+        XCMP6_SHADOW2 = 0;
+        %XCMP7 Shadow 2
+        XCMP7_SHADOW2 = 0;
+        %XCMP8 Shadow 2
+        XCMP8_SHADOW2 = 0;
+        %XCMP1 Shadow 3
+        XCMP1_SHADOW3 = 0;
+        %XCMP2 Shadow 3
+        XCMP2_SHADOW3 = 0;
+        %XCMP3 Shadow 3
+        XCMP3_SHADOW3 = 0;
+        %XCMP4 Shadow 3
+        XCMP4_SHADOW3 = 0;
+        %XCMP5 Shadow 3
+        XCMP5_SHADOW3 = 0;
+        %XCMP6 Shadow 3
+        XCMP6_SHADOW3 = 0;
+        %XCMP7 Shadow 3
+        XCMP7_SHADOW3 = 0;
+        %XCMP8 Shadow 3
+        XCMP8_SHADOW3 = 0;
+
+
+
     end
-    
+
     properties (Nontunable)
         % Public, non-tunable properties.
 
@@ -110,11 +139,11 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Time Base Module
 
         %Emulation Mode
-        EmulationMode = 'Stop after next Time Base Counter increaments or decreaments';
+        EmulationMode = 'Stop after next Time Base Counter increments or decrements';
         %Time base clock (TBCLK) prescaler divider
-        TBCLK = 'Divide clock by 1'; 
+        TBCLK = 'Divide clock by 1';
         %High speed time base clock (HSPCLKDIV) prescaler divide
-        HSPCLKDIV = 'Divide clock by 1'; 
+        HSPCLKDIV = 'Divide clock by 1';
         %Timer Initial Period
         Timer_Initial_Period=0
         %Timer Period Units
@@ -132,7 +161,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         % Set EPWM period load event (PRDLD)
         PeriodLoadEvent = 'Shadow to Active load when counter reaches zero';
         % Counter Mode
-        CounterMode = 'Stop Freeze'; 
+        CounterMode = 'Stop Freeze';
         %Counter Value
         CounterInitialValue = 0;
         % Enable phase shift load
@@ -155,7 +184,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         DCA_Event1_Sync_Signal (1, 1) logical = false
         %DCB Event1 sync signal generates EPWM sync-out signal
         DCB_Event1_Sync_Signal (1, 1) logical = false
-        
+
 
         % One shot sync out trigger
         OneShotTrigger  = 'Trigger is one-shot sync';
@@ -165,7 +194,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         % Counter Compare Module
 
         % ePWMLink CMPA
-        ePWMLinkCMPA  = 'Link with ePWM0';     
+        ePWMLinkCMPA  = 'Link with ePWM0';
         % CMPA units
         CMPAUnits  = 'Clock Cycles';
         %Specify CMPA via
@@ -179,20 +208,20 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Enable Shadow Load Counter Compare A
         Enable_Shadow_Load_CMPA (1, 1) logical = true
         %Counter Compare A shadow load event
-        SHDWAMODE = 'Load when counter equals zero'; 
+        SHDWAMODE = 'Load when counter equals zero';
         %Counter CMPA Module
         CounterCMPAModule = 0;
         %Enable linking with counter CMPA
         Enable_LinkCounterCMPA (1, 1) logical = false;
-       
+
 
 
         %ePWMLink CMPB
         ePWMLinkCMPB = 'Link with ePWM0';
         %CMPB units
-        CMPBUnits = 'Clock Cycles';           
+        CMPBUnits = 'Clock Cycles';
         %Specify CMPB via
-        SpecifyCMPBVia = 'Specify Via Dialog Box'; 
+        SpecifyCMPBVia = 'Specify Via Dialog Box';
         %CMPB Initial Value
         CMPB_Initial_Value = 0
         %Enable Global Load
@@ -201,19 +230,19 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Enable Shadow Load Counter Compare B
         Enable_Shadow_Load_CMPB (1, 1) logical = true
         %Counter Compare B shadow load event
-        SHDWBMODE = 'Load when counter equals zero';  
+        SHDWBMODE = 'Load when counter equals zero';
         %Counter CMPB Module
         CounterCMPBModule = 4;
         %Enable linking with counter CMPB
         Enable_LinkCounterCMPB (1, 1) logical = false;
-        
+
 
         %ePWMLink CMPC
         ePWMLinkCMPC = 'Link with ePWM0';
         %CMPC units
         CMPCUnits = 'Clock Cycles';
         %Specify CMPC via
-        SpecifyCMPCVia = 'Specify Via Dialog Box';      
+        SpecifyCMPCVia = 'Specify Via Dialog Box';
         %CMPC Initial Value
         CMPC_Initial_Value = 0
         %Enable Global Load
@@ -233,7 +262,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %CMPD units
         CMPDUnits  = 'Clock Cycles';
         %Specify CMPD via
-        SpecifyCMPDVia = 'Specify Via Dialog Box';  
+        SpecifyCMPDVia = 'Specify Via Dialog Box';
         %CMPD Initial Value
         CMPD_Initial_Value = 0
         %Enable Global Load
@@ -247,7 +276,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         CounterCMPDModule = 14;
         %Enable linking with counter CMPD
         Enable_LinkCounterCMPD (1, 1) logical = false;
-        
+
 
 
         %Action Qualifier
@@ -262,9 +291,9 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         T1TriggerSource = 'Digital compare event A 1';
         %T2 Trigger Source
         T2TriggerSource = 'Digital compare event A 1';
-        
-      
-        
+
+
+
         %Action Qualifier module
         AQ_ModuleA = 0;
         %EPWMXA Global Load Enable
@@ -302,19 +331,19 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         ePWMXA_T2_Event_Count_Down (1, 1) logical = false
 
         %EPWMA Output Event Configuration
-       
+
         %EPWMXA Action when counter=ZERO
         ePWMXATbctrZero = 'No change in output pins';
         %EPWMXA Action when counter=period (PRD)
         ePWMXATbctrPrd = 'No change in output pins';
         %EPWMXA Action when counter=CMPA on up-count (CMPAU)
-        ePWMXATbctrCMPAUp = 'No change in output pins'; 
+        ePWMXATbctrCMPAUp = 'No change in output pins';
         %EPWMXA Action when counter=CMPA on down-count (CMPAD)
         ePWMXATbctrCMPADown  = 'No change in output pins';
         %EPWMXA Action when counter=CMPB on up-count (CMPBU)
-        ePWMXATbctrCMPBUp = 'No change in output pins';     
+        ePWMXATbctrCMPBUp = 'No change in output pins';
         %EPWMXA Action when counter=CMPB on down-count (CMPBD)
-        ePWMXATbctrCMPBDown = 'No change in output pins'; 
+        ePWMXATbctrCMPBDown = 'No change in output pins';
         %EPWMXA Action when T1 event on Count Up
         ePWMXAT1Up = 'No change in output pins';
         %EPWMXA Action when T1 event on Count Down
@@ -323,7 +352,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         ePWMXAT2Up = 'No change in output pins';
         %EPWMXA Action when T2 event on Count Down
         ePWMXAT2Down = 'No change in output pins';
-        
+
 
         %EPWMXB OutputOutput Configuration
 
@@ -374,7 +403,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %EPWMXB Action when counter=CMPA on down-count (CMPAD)
         ePWMXBTbctrCMPADown = 'No change in output pins';
         %EPWMXB Action when counter=CMPB on up-count (CMPBU)
-        ePWMXBTbctrCMPBUp  = 'No change in output pins';     
+        ePWMXBTbctrCMPBUp  = 'No change in output pins';
         %EPWMXB Action when counter=CMPB on down-count (CMPBD)
         ePWMXBTbctrCMPBDown = 'No change in output pins';
         %EPWMXB Action when T1 event on Count Up
@@ -671,7 +700,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Combinational capture gate Trip 15
         Combinational_capture_gate_Trip15 (1, 1) logical = false;
 
-        
+
 
         %Dead-Band Module
 
@@ -680,9 +709,9 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Falling Edge Delay Input
         FallingEdgeDelayInput = 'Input signal is ePWMA';
         %Rising Edge Delay Polarity
-        RisingEdgeDelayPolarity = 'DB polarity is not inverted'; 
+        RisingEdgeDelayPolarity = 'DB polarity is not inverted';
         %Falling Edge Delay Polarity
-        FallingEdgeDelayPolarity = 'DB polarity is not inverted';       
+        FallingEdgeDelayPolarity = 'DB polarity is not inverted';
         %Enable Rising Edge Delay
         Enable_Rising_Edge_Delay (1, 1) logical = false
         %Rising Edge Delay Value
@@ -692,7 +721,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Falling Edge Delay Value
         Falling_Edge_Delay_Value=0
         %Swap Output for EPWMxA
-        Swap_Output_for_EPWMxA (1, 1) logical = false 
+        Swap_Output_for_EPWMxA (1, 1) logical = false
         %Swap Output for EPWMxB
         Swap_Output_for_EPWMxB (1,1) logical= false
         %Enable Deadband Control Global Load
@@ -710,7 +739,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Enable RED Shadow Mode
         Enable_RED_Shadow_Mode (1,1)logical=false
         %RED Shadow Load Event
-        REDShadowLoadEvent = 'Load when counter equals zero';     
+        REDShadowLoadEvent = 'Load when counter equals zero';
         %Enable FED Global Load
         Enable_FED_Global_Load(1,1) logical=false
         %FED Global Load Register
@@ -718,7 +747,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %Enable FED Shadow Mode
         Enable_FED_Shadow_Mode (1,1) logical=false
         %FED Shadow Load Event
-        FEDShadowLoadEvent = 'Load when counter equals zero';      
+        FEDShadowLoadEvent = 'Load when counter equals zero';
         %Dead Band Counter Clock Rate
         DeadBandCounterClockRate = 'Deadband counter runs at TBCLK rate';
 
@@ -726,11 +755,11 @@ classdef EPWM < matlab.System & coder.ExternalDependency
 
         %Use Chopper
         Use_Chopper(1,1)logical=false
-        %Chopper Duty Cycle 
-        ChopperDutyCycle = '1/8 Duty';  
+        %Chopper Duty Cycle
+        ChopperDutyCycle = '1/8 Duty';
         %Chopper Frequency
-        ChopperFrequency = 'SYSCLOCKOUT/1';  
-        %Chopper First Pulse Width 
+        ChopperFrequency = 'SYSCLOCKOUT/1';
+        %Chopper First Pulse Width
         ChopperFirstPulseWidth  = '1';
 
         %EPWM Event-Trigger
@@ -841,7 +870,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         %SOCB mixed event for DCxEVT1
         SOCBTrigger_MixedEvent_DCxEVT1 (1, 1) logical = false;
 
-       
+
 
         %HRPWM Module
 
@@ -931,7 +960,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         HRPWM_High_Resolution_Period_Enable (1, 1) logical = false;
         %High resolution period
         HRPWM_High_Resolution_Period = 0
-        
+
         %HRPWM Deadband Control
 
         %Deadband edge mode
@@ -1024,7 +1053,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         XCMP8_SHADOW2_Initial = 0;
 
         %XCMP SHADOW3
-        
+
         %Specify XCMPA Shadow 3 Values
         SpecifyXCMPShadow3 = 'Specify via Dialog Box';
         %XCMP1 Shadow 3 Initial Value
@@ -1072,82 +1101,82 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         EPWMXB_tbctr_XCMP8_active = 'No change in output pins';
 
         %XCMP ACTION QUALIFIER_SHADOW1
-       
-        %EPWMXA Tbctr equals XCMP1 Shadow 1 
+
+        %EPWMXA Tbctr equals XCMP1 Shadow 1
         EPWMXA_tbctr_XCMP1_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP2 Shadow 1 
+        %EPWMXA Tbctr equals XCMP2 Shadow 1
         EPWMXA_tbctr_XCMP2_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP3 Shadow 1 
+        %EPWMXA Tbctr equals XCMP3 Shadow 1
         EPWMXA_tbctr_XCMP3_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP4 Shadow 1 
+        %EPWMXA Tbctr equals XCMP4 Shadow 1
         EPWMXA_tbctr_XCMP4_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP5 Shadow 1 
+        %EPWMXA Tbctr equals XCMP5 Shadow 1
         EPWMXA_tbctr_XCMP5_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP6 Shadow 1 
+        %EPWMXA Tbctr equals XCMP6 Shadow 1
         EPWMXA_tbctr_XCMP6_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP7 Shadow 1 
+        %EPWMXA Tbctr equals XCMP7 Shadow 1
         EPWMXA_tbctr_XCMP7_SHADOW1 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP8 Shadow 1 
+        %EPWMXA Tbctr equals XCMP8 Shadow 1
         EPWMXA_tbctr_XCMP8_SHADOW1 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP5 Shadow 1 
+        %EPWMXB Tbctr equals XCMP5 Shadow 1
         EPWMXB_tbctr_XCMP5_SHADOW1 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP6 Shadow 1 
+        %EPWMXB Tbctr equals XCMP6 Shadow 1
         EPWMXB_tbctr_XCMP6_SHADOW1 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP7 Shadow 1 
+        %EPWMXB Tbctr equals XCMP7 Shadow 1
         EPWMXB_tbctr_XCMP7_SHADOW1 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP8 Shadow 1 
+        %EPWMXB Tbctr equals XCMP8 Shadow 1
         EPWMXB_tbctr_XCMP8_SHADOW1 = 'No change in output pins';
 
         %XCMP ACTION QUALIFIER_SHADOW2
-        
+
         %EPWMXA Tbctr equals XCMP1 Shadow 2
         EPWMXA_tbctr_XCMP1_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP2 Shadow 2 
+        %EPWMXA Tbctr equals XCMP2 Shadow 2
         EPWMXA_tbctr_XCMP2_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP3 Shadow 2 
+        %EPWMXA Tbctr equals XCMP3 Shadow 2
         EPWMXA_tbctr_XCMP3_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP4 Shadow 2 
+        %EPWMXA Tbctr equals XCMP4 Shadow 2
         EPWMXA_tbctr_XCMP4_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP5 Shadow 2 
+        %EPWMXA Tbctr equals XCMP5 Shadow 2
         EPWMXA_tbctr_XCMP5_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP6 Shadow 2 
+        %EPWMXA Tbctr equals XCMP6 Shadow 2
         EPWMXA_tbctr_XCMP6_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP7 Shadow 2 
+        %EPWMXA Tbctr equals XCMP7 Shadow 2
         EPWMXA_tbctr_XCMP7_SHADOW2 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP8 Shadow 2 
+        %EPWMXA Tbctr equals XCMP8 Shadow 2
         EPWMXA_tbctr_XCMP8_SHADOW2 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP5 Shadow 2 
+        %EPWMXB Tbctr equals XCMP5 Shadow 2
         EPWMXB_tbctr_XCMP5_SHADOW2 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP6 Shadow 2 
+        %EPWMXB Tbctr equals XCMP6 Shadow 2
         EPWMXB_tbctr_XCMP6_SHADOW2 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP7 Shadow 2 
+        %EPWMXB Tbctr equals XCMP7 Shadow 2
         EPWMXB_tbctr_XCMP7_SHADOW2 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP8 Shadow 2 
+        %EPWMXB Tbctr equals XCMP8 Shadow 2
         EPWMXB_tbctr_XCMP8_SHADOW2 = 'No change in output pins';
 
         %EPWMXA Tbctr equals XCMP1 Shadow 3
         EPWMXA_tbctr_XCMP1_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP2 Shadow 3 
+        %EPWMXA Tbctr equals XCMP2 Shadow 3
         EPWMXA_tbctr_XCMP2_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP3 Shadow 3 
+        %EPWMXA Tbctr equals XCMP3 Shadow 3
         EPWMXA_tbctr_XCMP3_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP4 Shadow 3 
+        %EPWMXA Tbctr equals XCMP4 Shadow 3
         EPWMXA_tbctr_XCMP4_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP5 Shadow 3 
+        %EPWMXA Tbctr equals XCMP5 Shadow 3
         EPWMXA_tbctr_XCMP5_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP6 Shadow 3 
+        %EPWMXA Tbctr equals XCMP6 Shadow 3
         EPWMXA_tbctr_XCMP6_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP7 Shadow 3 
+        %EPWMXA Tbctr equals XCMP7 Shadow 3
         EPWMXA_tbctr_XCMP7_SHADOW3 = 'No change in output pins';
-        %EPWMXA Tbctr equals XCMP8 Shadow 3 
+        %EPWMXA Tbctr equals XCMP8 Shadow 3
         EPWMXA_tbctr_XCMP8_SHADOW3 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP5 Shadow 3 
+        %EPWMXB Tbctr equals XCMP5 Shadow 3
         EPWMXB_tbctr_XCMP5_SHADOW3 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP6 Shadow 3 
+        %EPWMXB Tbctr equals XCMP6 Shadow 3
         EPWMXB_tbctr_XCMP6_SHADOW3 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP7 Shadow 3 
+        %EPWMXB Tbctr equals XCMP7 Shadow 3
         EPWMXB_tbctr_XCMP7_SHADOW3 = 'No change in output pins';
-        %EPWMXB Tbctr equals XCMP8 Shadow 3 
+        %EPWMXB Tbctr equals XCMP8 Shadow 3
         EPWMXB_tbctr_XCMP8_SHADOW3 = 'No change in output pins';
 
         %XMINMAX
@@ -1197,137 +1226,137 @@ classdef EPWM < matlab.System & coder.ExternalDependency
 
         %Combination Input Sources (DCA High)
 
-         %DCA High Combinational Trip 1 Input
-         DCAHigh_CombTrip1_Input (1,1) logical = false;
-         %DCA High Combinational Trip 2 Input
-         DCAHigh_CombTrip2_Input (1,1) logical = false;
-         %DCA High Combinational Trip 3 Input
-         DCAHigh_CombTrip3_Input (1,1) logical = false;
-         %DCA High Combinational Trip 4 Input
-         DCAHigh_CombTrip4_Input (1,1) logical = false;
-         %DCA High Combinational Trip 5 Input
-         DCAHigh_CombTrip5_Input (1,1) logical = false;
-         %DCA High Combinational Trip 6 Input
-         DCAHigh_CombTrip6_Input (1,1) logical = false;
-         %DCA High Combinational Trip 7 Input
-         DCAHigh_CombTrip7_Input (1,1) logical = false;
-         %DCA High Combinational Trip 8 Input
-         DCAHigh_CombTrip8_Input (1,1) logical = false;
-         %DCA High Combinational Trip 9 Input
-         DCAHigh_CombTrip9_Input (1,1) logical = false;
-         %DCA High Combinational Trip 10 Input
-         DCAHigh_CombTrip10_Input (1,1) logical = false;
-         %DCA High Combinational Trip 11 Input
-         DCAHigh_CombTrip11_Input (1,1) logical = false;
-         %DCA High Combinational Trip 12 Input
-         DCAHigh_CombTrip12_Input (1,1) logical = false;
-         %DCA High Combinational Trip 13 Input
-         DCAHigh_CombTrip13_Input (1,1) logical = false;
-         %DCA High Combinational Trip 14 Input
-         DCAHigh_CombTrip14_Input (1,1) logical = false;
-         %DCA High Combinational Trip 15 Input
-         DCAHigh_CombTrip15_Input (1,1) logical = false;
+        %DCA High Combinational Trip 1 Input
+        DCAHigh_CombTrip1_Input (1,1) logical = false;
+        %DCA High Combinational Trip 2 Input
+        DCAHigh_CombTrip2_Input (1,1) logical = false;
+        %DCA High Combinational Trip 3 Input
+        DCAHigh_CombTrip3_Input (1,1) logical = false;
+        %DCA High Combinational Trip 4 Input
+        DCAHigh_CombTrip4_Input (1,1) logical = false;
+        %DCA High Combinational Trip 5 Input
+        DCAHigh_CombTrip5_Input (1,1) logical = false;
+        %DCA High Combinational Trip 6 Input
+        DCAHigh_CombTrip6_Input (1,1) logical = false;
+        %DCA High Combinational Trip 7 Input
+        DCAHigh_CombTrip7_Input (1,1) logical = false;
+        %DCA High Combinational Trip 8 Input
+        DCAHigh_CombTrip8_Input (1,1) logical = false;
+        %DCA High Combinational Trip 9 Input
+        DCAHigh_CombTrip9_Input (1,1) logical = false;
+        %DCA High Combinational Trip 10 Input
+        DCAHigh_CombTrip10_Input (1,1) logical = false;
+        %DCA High Combinational Trip 11 Input
+        DCAHigh_CombTrip11_Input (1,1) logical = false;
+        %DCA High Combinational Trip 12 Input
+        DCAHigh_CombTrip12_Input (1,1) logical = false;
+        %DCA High Combinational Trip 13 Input
+        DCAHigh_CombTrip13_Input (1,1) logical = false;
+        %DCA High Combinational Trip 14 Input
+        DCAHigh_CombTrip14_Input (1,1) logical = false;
+        %DCA High Combinational Trip 15 Input
+        DCAHigh_CombTrip15_Input (1,1) logical = false;
 
-         %DCA Low Combinational Trip 1 Input
-         DCALow_CombTrip1_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 2 Input
-         DCALow_CombTrip2_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 3 Input
-         DCALow_CombTrip3_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 4 Input
-         DCALow_CombTrip4_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 5 Input
-         DCALow_CombTrip5_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 6 Input
-         DCALow_CombTrip6_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 7 Input
-         DCALow_CombTrip7_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 8 Input
-         DCALow_CombTrip8_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 9 Input
-         DCALow_CombTrip9_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 10 Input
-         DCALow_CombTrip10_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 11 Input
-         DCALow_CombTrip11_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 12 Input
-         DCALow_CombTrip12_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 13 Input
-         DCALow_CombTrip13_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 14 Input
-         DCALow_CombTrip14_Input (1,1) logical = false;
-         %DCA Low Combinational Trip 15 Input
-         DCALow_CombTrip15_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 1 Input
+        DCALow_CombTrip1_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 2 Input
+        DCALow_CombTrip2_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 3 Input
+        DCALow_CombTrip3_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 4 Input
+        DCALow_CombTrip4_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 5 Input
+        DCALow_CombTrip5_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 6 Input
+        DCALow_CombTrip6_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 7 Input
+        DCALow_CombTrip7_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 8 Input
+        DCALow_CombTrip8_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 9 Input
+        DCALow_CombTrip9_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 10 Input
+        DCALow_CombTrip10_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 11 Input
+        DCALow_CombTrip11_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 12 Input
+        DCALow_CombTrip12_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 13 Input
+        DCALow_CombTrip13_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 14 Input
+        DCALow_CombTrip14_Input (1,1) logical = false;
+        %DCA Low Combinational Trip 15 Input
+        DCALow_CombTrip15_Input (1,1) logical = false;
 
-         %DCB Low Combinational Trip 1 Input
-         DCBLow_CombTrip1_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 2 Input
-         DCBLow_CombTrip2_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 3 Input
-         DCBLow_CombTrip3_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 4 Input
-         DCBLow_CombTrip4_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 5 Input
-         DCBLow_CombTrip5_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 6 Input
-         DCBLow_CombTrip6_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 7 Input
-         DCBLow_CombTrip7_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 8 Input
-         DCBLow_CombTrip8_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 9 Input
-         DCBLow_CombTrip9_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 10 Input
-         DCBLow_CombTrip10_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 11 Input
-         DCBLow_CombTrip11_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 12 Input
-         DCBLow_CombTrip12_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 13 Input
-         DCBLow_CombTrip13_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 14 Input
-         DCBLow_CombTrip14_Input (1,1) logical = false;
-         %DCB Low Combinational Trip 15 Input
-         DCBLow_CombTrip15_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 1 Input
+        DCBLow_CombTrip1_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 2 Input
+        DCBLow_CombTrip2_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 3 Input
+        DCBLow_CombTrip3_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 4 Input
+        DCBLow_CombTrip4_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 5 Input
+        DCBLow_CombTrip5_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 6 Input
+        DCBLow_CombTrip6_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 7 Input
+        DCBLow_CombTrip7_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 8 Input
+        DCBLow_CombTrip8_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 9 Input
+        DCBLow_CombTrip9_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 10 Input
+        DCBLow_CombTrip10_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 11 Input
+        DCBLow_CombTrip11_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 12 Input
+        DCBLow_CombTrip12_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 13 Input
+        DCBLow_CombTrip13_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 14 Input
+        DCBLow_CombTrip14_Input (1,1) logical = false;
+        %DCB Low Combinational Trip 15 Input
+        DCBLow_CombTrip15_Input (1,1) logical = false;
 
-         %DCB High Combinational Trip 1 Input
-         DCBHigh_CombTrip1_Input (1,1) logical = false;
-         %DCB High Combinational Trip 2 Input
-         DCBHigh_CombTrip2_Input (1,1) logical = false;
-         %DCB High Combinational Trip 3 Input
-         DCBHigh_CombTrip3_Input (1,1) logical = false;
-         %DCB High Combinational Trip 4 Input
-         DCBHigh_CombTrip4_Input (1,1) logical = false;
-         %DCB High Combinational Trip 5 Input
-         DCBHigh_CombTrip5_Input (1,1) logical = false;
-         %DCB High Combinational Trip 6 Input
-         DCBHigh_CombTrip6_Input (1,1) logical = false;
-         %DCB High Combinational Trip 7 Input
-         DCBHigh_CombTrip7_Input (1,1) logical = false;
-         %DCB High Combinational Trip 8 Input
-         DCBHigh_CombTrip8_Input (1,1) logical = false;
-         %DCB High Combinational Trip 9 Input
-         DCBHigh_CombTrip9_Input (1,1) logical = false;
-         %DCB High Combinational Trip 10 Input
-         DCBHigh_CombTrip10_Input (1,1) logical = false;
-         %DCB High Combinational Trip 11 Input
-         DCBHigh_CombTrip11_Input (1,1) logical = false;
-         %DCB High Combinational Trip 12 Input
-         DCBHigh_CombTrip12_Input (1,1) logical = false;
-         %DCB High Combinational Trip 13 Input
-         DCBHigh_CombTrip13_Input (1,1) logical = false;
-         %DCB High Combinational Trip 14 Input
-         DCBHigh_CombTrip14_Input (1,1) logical = false;
-         %DCB High Combinational Trip 15 Input
-         DCBHigh_CombTrip15_Input (1,1) logical = false;
+        %DCB High Combinational Trip 1 Input
+        DCBHigh_CombTrip1_Input (1,1) logical = false;
+        %DCB High Combinational Trip 2 Input
+        DCBHigh_CombTrip2_Input (1,1) logical = false;
+        %DCB High Combinational Trip 3 Input
+        DCBHigh_CombTrip3_Input (1,1) logical = false;
+        %DCB High Combinational Trip 4 Input
+        DCBHigh_CombTrip4_Input (1,1) logical = false;
+        %DCB High Combinational Trip 5 Input
+        DCBHigh_CombTrip5_Input (1,1) logical = false;
+        %DCB High Combinational Trip 6 Input
+        DCBHigh_CombTrip6_Input (1,1) logical = false;
+        %DCB High Combinational Trip 7 Input
+        DCBHigh_CombTrip7_Input (1,1) logical = false;
+        %DCB High Combinational Trip 8 Input
+        DCBHigh_CombTrip8_Input (1,1) logical = false;
+        %DCB High Combinational Trip 9 Input
+        DCBHigh_CombTrip9_Input (1,1) logical = false;
+        %DCB High Combinational Trip 10 Input
+        DCBHigh_CombTrip10_Input (1,1) logical = false;
+        %DCB High Combinational Trip 11 Input
+        DCBHigh_CombTrip11_Input (1,1) logical = false;
+        %DCB High Combinational Trip 12 Input
+        DCBHigh_CombTrip12_Input (1,1) logical = false;
+        %DCB High Combinational Trip 13 Input
+        DCBHigh_CombTrip13_Input (1,1) logical = false;
+        %DCB High Combinational Trip 14 Input
+        DCBHigh_CombTrip14_Input (1,1) logical = false;
+        %DCB High Combinational Trip 15 Input
+        DCBHigh_CombTrip15_Input (1,1) logical = false;
 
-        
+
     end
 
     properties(Constant,Hidden)
 
         ePWMModuleSet = matlab.system.StringSet({'EPWM0', 'EPWM1', 'EPWM2', 'EPWM3', 'EPWM4', 'EPWM5', 'EPWM6', 'EPWM7', 'EPWM8', 'EPWM9', 'EPWM10', 'EPWM11', 'EPWM12', 'EPWM13', 'EPWM14', 'EPWM15', 'EPWM16', 'EPWM17', 'EPWM18', 'EPWM19', 'EPWM20', 'EPWM21', 'EPWM22', 'EPWM23', 'EPWM24', 'EPWM25', 'EPWM26', 'EPWM27', 'EPWM28', 'EPWM29', 'EPWM30', 'EPWM31'});
-        EmulationModeSet = matlab.system.StringSet({'Stop after next Time Base Counter increaments or decreaments', 'Stop when counter completes whole cycle', 'Free run'});
+        EmulationModeSet = matlab.system.StringSet({'Stop after next Time Base Counter increments or decrements', 'Stop when counter completes whole cycle', 'Free run'});
         TBCLKSet = matlab.system.StringSet({'Divide clock by 1', 'Divide clock by 2', 'Divide clock by 4', 'Divide clock by 8', 'Divide clock by 16', 'Divide clock by 32', 'Divide clock by 64', 'Divide clock by 128'});
         HSPCLKDIVSet = matlab.system.StringSet({'Divide clock by 1', 'Divide clock by 2', 'Divide clock by 4', 'Divide clock by 6','Divide clock by 8', 'Divide clock by 10','Divide clock by 12','Divide clock by 14'});
         TimerPeriodUnitsSet = matlab.system.StringSet({'Clock Cycles', 'Seconds'});
@@ -1436,7 +1465,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         CBCLatchClearEventDCBEVT2Set = matlab.system.StringSet({'Clear CBC latch when counter equals zero', 'Clear CBC latch when counter equals period', 'Clear CBC latch when counter equals zero or period'});
         DCFilterInputEventSourceSet = matlab.system.StringSet({'DC filter signal source is DCAEVT1', 'DC filter signal source is DCAEVT2', 'DC filter signal source is DCBEVT1', 'DC filter signal source is DCBEVT2'});
         BlankingWindowStartEventSet = matlab.system.StringSet({'Time base counter equals period', 'Time base counter equals zero', 'Time base counter equals zero or period', 'Time base counter equals mixed event'});
-        
+
         EdgeFilterModeSet = matlab.system.StringSet({'Digital Compare Edge Filter low', 'Digital Compare Edge Filter high', 'Digital Compare Edge Filter both'});
         EdgeFilterEdgeCountSet = matlab.system.StringSet({'No edge is required to generate event', '1 edge is reguired for event generation', '2 edges are required for event generation', '3 edges are required for event generation', '4 edges are required for event generation', '5 edges are required for event generation', '6 edges are required for event generation', '7 edges are required for event generation'});
         EdgeFilterCounterCaptureSignalSet = matlab.system.StringSet({'Valley capture triggered by software', 'Valley capture triggered by when counter is equal to zero', 'Valley capture triggered by when counter is equal to period', 'Valley capture triggered when counter is equal to zero or period', 'Valley capture triggered by DCAEVT1', 'Valley capture triggered by DCAEVT2', 'Valley capture triggered by DCBEVT1', 'Valley capture triggered by DCBEVT2'});
@@ -1452,11 +1481,11 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         RisingEdgeDelayPolaritySet = matlab.system.StringSet({'DB polarity is not inverted', 'DB polarity is inverted'});
         FallingEdgeDelayPolaritySet = matlab.system.StringSet({'DB polarity is not inverted', 'DB polarity is inverted'});
         DeadbandGlobalLoadSet = matlab.system.StringSet({'EPWM_GL_REGISTER_TBPRD_TBPRDHR', 'EPWM_GL_REGISTER_CMPA_CMPAHR', 'EPWM_GL_REGISTER_CMPB_CMPBHR', 'EPWM_GL_REGISTER_CMPC', 'EPWM_GL_REGISTER_CMPD', 'EPWM_GL_REGISTER_DBRED_DBREDHR', 'EPWM_GL_REGISTER_DBFED_DBFEDHR', 'EPWM_GL_REGISTER_DBCTL', 'EPWM_GL_REGISTER_AQCTLA_AQCTLA2', 'EPWM_GL_REGISTER_AQCTLB_AQCTLB2', 'EPWM_GL_REGISTER_AQCSFRC'});
-        DeadbandControlShadowModeSet = matlab.system.StringSet({'Load when counter equals zero', 'Load when counter equlas period', 'Load when counter equals zero or period', 'Freeze shadow to active load'});
+        DeadbandControlShadowModeSet = matlab.system.StringSet({'Load when counter equals zero', 'Load when counter equals period', 'Load when counter equals zero or period', 'Freeze shadow to active load'});
         REDGlobalLoadRegisterSet = matlab.system.StringSet({'EPWM_GL_REGISTER_TBPRD_TBPRDHR', 'EPWM_GL_REGISTER_CMPA_CMPAHR', 'EPWM_GL_REGISTER_CMPB_CMPBHR', 'EPWM_GL_REGISTER_CMPC', 'EPWM_GL_REGISTER_CMPD', 'EPWM_GL_REGISTER_DBRED_DBREDHR', 'EPWM_GL_REGISTER_DBFED_DBFEDHR', 'EPWM_GL_REGISTER_DBCTL', 'EPWM_GL_REGISTER_AQCTLA_AQCTLA2', 'EPWM_GL_REGISTER_AQCTLB_AQCTLB2', 'EPWM_GL_REGISTER_AQCSFRC'});
-        REDShadowLoadEventSet = matlab.system.StringSet({'Load when counter equals zero', 'Load when counter equlas period', 'Load when counter equals zero or period', 'Freeze shadow to active load'});
+        REDShadowLoadEventSet = matlab.system.StringSet({'Load when counter equals zero', 'Load when counter equals period', 'Load when counter equals zero or period', 'Freeze shadow to active load'});
         FEDGlobalLoadRegisterSet = matlab.system.StringSet({'EPWM_GL_REGISTER_TBPRD_TBPRDHR', 'EPWM_GL_REGISTER_CMPA_CMPAHR', 'EPWM_GL_REGISTER_CMPB_CMPBHR', 'EPWM_GL_REGISTER_CMPC', 'EPWM_GL_REGISTER_CMPD', 'EPWM_GL_REGISTER_DBRED_DBREDHR', 'EPWM_GL_REGISTER_DBFED_DBFEDHR', 'EPWM_GL_REGISTER_DBCTL', 'EPWM_GL_REGISTER_AQCTLA_AQCTLA2', 'EPWM_GL_REGISTER_AQCTLB_AQCTLB2', 'EPWM_GL_REGISTER_AQCSFRC'});
-        FEDShadowLoadEventSet = matlab.system.StringSet({'Load when counter equals zero', 'Load when counter equlas period', 'Load when counter equals zero or period', 'Freeze shadow to active load'});
+        FEDShadowLoadEventSet = matlab.system.StringSet({'Load when counter equals zero', 'Load when counter equals period', 'Load when counter equals zero or period', 'Freeze shadow to active load'});
         DeadBandCounterClockRateSet = matlab.system.StringSet({'Deadband counter runs at TBCLK rate', 'Deadband counter runs at 2*TBCLK rate'});
         ChopperDutyCycleSet = matlab.system.StringSet({'1/8 Duty', '2/8 Duty', '3/8 Duty', '4/8 Duty', '5/8 Duty', '6/8 Duty', '7/8 Duty'});
         ChopperFrequencySet = matlab.system.StringSet({'SYSCLOCKOUT/1', 'SYSCLOCKOUT/2', 'SYSCLOCKOUT/3', 'SYSCLOCKOUT/4', 'SYSCLOCKOUT/5', 'SYSCLOCKOUT/6', 'SYSCLOCKOUT/7', 'SYSCLOCKOUT/8'});
@@ -1537,10 +1566,10 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         EPWMXB_tbctr_XCMP8_SHADOW3Set = matlab.system.StringSet({'No change in output pins', 'Set output pins to low', 'Set output pins to high', 'Toggle output pins'});
         Load_ModeSet = matlab.system.StringSet({'Load Once', 'Load multiple times'});
         Shadow_LevelSet = matlab.system.StringSet({'Shadow level zero', 'Shadow level one', 'Shadow level two', 'Shadow level three'});
-        Shadow_register_load_onceSet = matlab.system.StringSet({'Do not load any shadow register set', 'Load shadow register set 1', 'Load shadow register set 2', 'Load shadow register set 3'});  
+        Shadow_register_load_onceSet = matlab.system.StringSet({'Do not load any shadow register set', 'Load shadow register set 1', 'Load shadow register set 2', 'Load shadow register set 3'});
     end
-    
-    
+
+
 
     properties (Dependent, Access=protected)
 
@@ -1654,7 +1683,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         CBCLatchClearEventDCBEVT2Enum;
         DCFilterInputEventSourceEnum;
         BlankingWindowStartEventEnum;
-        
+
         EdgeFilterModeEnum;
         EdgeFilterEdgeCountEnum;
         EdgeFilterCounterCaptureSignalEnum;
@@ -1760,12 +1789,12 @@ classdef EPWM < matlab.System & coder.ExternalDependency
 
     properties (Access = private)
         % Pre-computed constants.
-        
+
         baseaddr=0;
         module_instance=0;
-        
+
     end
-    
+
     methods
         % Constructor
         function obj = EPWM(varargin)
@@ -1845,7 +1874,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         end
 
         function ret = get.EmulationModeEnum(obj)
-            if isequal(obj.EmulationMode, 'Stop after next time base counter increaments or decreaments')
+            if isequal(obj.EmulationMode, 'Stop after next Time Base Counter increments or decrements')
                 ret = uint16(0);
             elseif isequal(obj.EmulationMode, 'Stop when counter completes whole cycle')
                 ret = uint16(1);
@@ -2266,7 +2295,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             else
                 ret = 0x10;
             end
-            
+
         end
 
         function ret = get.SHDWAMODEEnum(obj)
@@ -2802,7 +2831,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
                 ret = uint16(0);
             end
         end
- 
+
         function ret = get.ePWMXAOneTimeSWForceActionEnum(obj)
             if isequal(obj.ePWMXAOneTimeSWForceAction, 'No change in output pins')
                 ret = uint16(0);
@@ -3018,7 +3047,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
                 ret = uint16(0);
             end
         end
- 
+
         function ret = get.ePWMXBOneTimeSWForceActionEnum(obj)
             if isequal(obj.ePWMXBOneTimeSWForceAction, 'No change in output pins')
                 ret = uint16(0);
@@ -3870,7 +3899,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             end
         end
 
-        
+
         function ret = get.EdgeFilterModeEnum(obj)
             if isequal(obj.EdgeFilterMode, 'Digital Compare Edge Filter low')
                 ret = uint16(0);
@@ -4158,7 +4187,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
         end
 
 
-       function ret = get.DeadbandGlobalLoadEnum(obj)
+        function ret = get.DeadbandGlobalLoadEnum(obj)
             if isequal(obj.DeadbandGlobalLoad, 'EPWM_GL_REGISTER_TBPRD_TBPRDHR')
                 ret = uint16(0);
             elseif isequal(obj.DeadbandGlobalLoad, 'EPWM_GL_REGISTER_CMPA_CMPAHR')
@@ -4184,23 +4213,23 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             else
                 ret = uint16(0);
             end
-       end
+        end
 
-       function ret = get.DeadbandControlShadowModeEnum(obj)
-           if isequal(obj.DeadbandControlShadowMode, 'Load when counter equals zero')
-               ret = uint16(0);
-           elseif isequal(obj.DeadbandControlShadowMode, 'Load when counter equals period')
-               ret = uint16(1);
-           elseif isequal(obj.DeadbandControlShadowMode, 'Load when counter equals zero or period')
-               ret = uint16(2);
-           elseif isequal(obj.DeadbandControlShadowMode, 'Freeze shadow to active load')
-               ret = uint16(3);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.DeadbandControlShadowModeEnum(obj)
+            if isequal(obj.DeadbandControlShadowMode, 'Load when counter equals zero')
+                ret = uint16(0);
+            elseif isequal(obj.DeadbandControlShadowMode, 'Load when counter equals period')
+                ret = uint16(1);
+            elseif isequal(obj.DeadbandControlShadowMode, 'Load when counter equals zero or period')
+                ret = uint16(2);
+            elseif isequal(obj.DeadbandControlShadowMode, 'Freeze shadow to active load')
+                ret = uint16(3);
+            else
+                ret = uint16(0);
+            end
+        end
 
-       function ret = get.REDGlobalLoadRegisterEnum(obj)
+        function ret = get.REDGlobalLoadRegisterEnum(obj)
             if isequal(obj.REDGlobalLoadRegister, 'EPWM_GL_REGISTER_TBPRD_TBPRDHR')
                 ret = uint16(0);
             elseif isequal(obj.REDGlobalLoadRegister, 'EPWM_GL_REGISTER_CMPA_CMPAHR')
@@ -4226,23 +4255,23 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             else
                 ret = uint16(0);
             end
-       end
+        end
 
-       function ret = get.REDShadowLoadEventEnum(obj)
-           if isequal(obj.REDShadowLoadEvent, 'Load when counter equals zero')
-               ret = uint16(0);
-           elseif isequal(obj.REDShadowLoadEvent, 'Load when counter equals period')
-               ret = uint16(1);
-           elseif isequal(obj.REDShadowLoadEvent, 'Load when counter equals zero or period')
-               ret = uint16(2);
-           elseif isequal(obj.REDShadowLoadEvent, 'Freeze shadow to active load')
-               ret = uint16(3);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.REDShadowLoadEventEnum(obj)
+            if isequal(obj.REDShadowLoadEvent, 'Load when counter equals zero')
+                ret = uint16(0);
+            elseif isequal(obj.REDShadowLoadEvent, 'Load when counter equals period')
+                ret = uint16(1);
+            elseif isequal(obj.REDShadowLoadEvent, 'Load when counter equals zero or period')
+                ret = uint16(2);
+            elseif isequal(obj.REDShadowLoadEvent, 'Freeze shadow to active load')
+                ret = uint16(3);
+            else
+                ret = uint16(0);
+            end
+        end
 
-       function ret = get.FEDGlobalLoadRegisterEnum(obj)
+        function ret = get.FEDGlobalLoadRegisterEnum(obj)
             if isequal(obj.FEDGlobalLoadRegister, 'EPWM_GL_REGISTER_TBPRD_TBPRDHR')
                 ret = uint16(0);
             elseif isequal(obj.FEDGlobalLoadRegister, 'EPWM_GL_REGISTER_CMPA_CMPAHR')
@@ -4268,436 +4297,436 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             else
                 ret = uint16(0);
             end
-       end
+        end
 
-       function ret = get.FEDShadowLoadEventEnum(obj)
-           if isequal(obj.FEDShadowLoadEvent, 'Load when counter equals zero')
-               ret = uint16(0);
-           elseif isequal(obj.FEDShadowLoadEvent, 'Load when counter equals period')
-               ret = uint16(1);
-           elseif isequal(obj.FEDShadowLoadEvent, 'Load when counter equals zero or period')
-               ret = uint16(2);
-           elseif isequal(obj.FEDShadowLoadEvent, 'Freeze shadow to active load')
-               ret = uint16(3);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.FEDShadowLoadEventEnum(obj)
+            if isequal(obj.FEDShadowLoadEvent, 'Load when counter equals zero')
+                ret = uint16(0);
+            elseif isequal(obj.FEDShadowLoadEvent, 'Load when counter equals period')
+                ret = uint16(1);
+            elseif isequal(obj.FEDShadowLoadEvent, 'Load when counter equals zero or period')
+                ret = uint16(2);
+            elseif isequal(obj.FEDShadowLoadEvent, 'Freeze shadow to active load')
+                ret = uint16(3);
+            else
+                ret = uint16(0);
+            end
+        end
 
-       function ret = get.DeadBandCounterClockRateEnum(obj)
-           if isequal(obj.DeadBandCounterClockRate, 'Deadband counter runs at TBCLK rate')
-               ret = uint16(0);
-           elseif isequal(obj.DeadBandCounterClockRate, 'Deadband counter runs at 2*TBCLK rate')
-               ret = uint16(1);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.DeadBandCounterClockRateEnum(obj)
+            if isequal(obj.DeadBandCounterClockRate, 'Deadband counter runs at TBCLK rate')
+                ret = uint16(0);
+            elseif isequal(obj.DeadBandCounterClockRate, 'Deadband counter runs at 2*TBCLK rate')
+                ret = uint16(1);
+            else
+                ret = uint16(0);
+            end
+        end
 
-       function ret = get.ChopperDutyCycleEnum(obj)
-           if isequal(obj.ChopperDutyCycle, '1/8 Duty')
-               ret = uint16(0);
-           elseif isequal(obj.ChopperDutyCycle, '2/8 Duty')
-               ret = uint16(1);
-           elseif isequal(obj.ChopperDutyCycle, '3/8 Duty')
-               ret = uint16(2);
-           elseif isequal(obj.ChopperDutyCycle, '4/8 Duty')
-               ret = uint16(3);
-           elseif isequal(obj.ChopperDutyCycle, '5/8 Duty')
-               ret = uint16(4);
-           elseif isequal(obj.ChopperDutyCycle, '6/8 Duty')
-               ret = uint16(5);
-           elseif isequal(obj.ChopperDutyCycle, '7/8 Duty')
-               ret = uint16(6);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.ChopperDutyCycleEnum(obj)
+            if isequal(obj.ChopperDutyCycle, '1/8 Duty')
+                ret = uint16(0);
+            elseif isequal(obj.ChopperDutyCycle, '2/8 Duty')
+                ret = uint16(1);
+            elseif isequal(obj.ChopperDutyCycle, '3/8 Duty')
+                ret = uint16(2);
+            elseif isequal(obj.ChopperDutyCycle, '4/8 Duty')
+                ret = uint16(3);
+            elseif isequal(obj.ChopperDutyCycle, '5/8 Duty')
+                ret = uint16(4);
+            elseif isequal(obj.ChopperDutyCycle, '6/8 Duty')
+                ret = uint16(5);
+            elseif isequal(obj.ChopperDutyCycle, '7/8 Duty')
+                ret = uint16(6);
+            else
+                ret = uint16(0);
+            end
+        end
 
-       function ret = get.ChopperFrequencyEnum(obj)
-           if isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/1')
-               ret = uint16(0);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/2')
-               ret = uint16(1);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/3')
-               ret = uint16(2);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/4')
-               ret = uint16(3);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/5')
-               ret = uint16(4);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/6')
-               ret = uint16(5);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/7')
-               ret = uint16(6);
-           elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/8')
-               ret = uint16(7);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.ChopperFrequencyEnum(obj)
+            if isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/1')
+                ret = uint16(0);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/2')
+                ret = uint16(1);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/3')
+                ret = uint16(2);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/4')
+                ret = uint16(3);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/5')
+                ret = uint16(4);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/6')
+                ret = uint16(5);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/7')
+                ret = uint16(6);
+            elseif isequal(obj.ChopperFrequency, 'SYSCLOCKOUT/8')
+                ret = uint16(7);
+            else
+                ret = uint16(0);
+            end
+        end
 
-       function ret = get.ChopperFirstPulseWidthEnum(obj)
-           if isequal(obj.ChopperFirstPulseWidth, '1')
-               ret = uint16(0);
-           elseif isequal(obj.ChopperFirstPulseWidth, '2')
-               ret = uint16(1);
-           elseif isequal(obj.ChopperFirstPulseWidth, '3')
-               ret = uint16(2);
-           elseif isequal(obj.ChopperFirstPulseWidth, '4')
-               ret = uint16(3);
-           elseif isequal(obj.ChopperFirstPulseWidth, '5')
-               ret = uint16(4);
-           elseif isequal(obj.ChopperFirstPulseWidth, '6')
-               ret = uint16(5);
-           elseif isequal(obj.ChopperFirstPulseWidth, '7')
-               ret = uint16(6);
-           elseif isequal(obj.ChopperFirstPulseWidth, '8')
-               ret = uint16(7);
-           elseif isequal(obj.ChopperFirstPulseWidth, '9')
-               ret = uint16(8);
-           elseif isequal(obj.ChopperFirstPulseWidth, '10')
-               ret = uint16(9);
-           elseif isequal(obj.ChopperFirstPulseWidth, '11')
-               ret = uint16(10);
-           elseif isequal(obj.ChopperFirstPulseWidth, '12')
-               ret = uint16(11);
-           elseif isequal(obj.ChopperFirstPulseWidth, '13')
-               ret = uint16(12);
-           elseif isequal(obj.ChopperFirstPulseWidth, '14')
-               ret = uint16(13);
-           elseif isequal(obj.ChopperFirstPulseWidth, '15')
-               ret = uint16(14);
-           elseif isequal(obj.ChopperFirstPulseWidth, '16')
-               ret = uint16(15);
-           else
-               ret = uint16(0);
-           end
-       end
-
-
-       function ret = get.InterruptEventSourcesEnum(obj)
-           if isequal(obj.InterruptEventSources, 'Time base counter equal to zero')
-               ret = uint16(1);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to period')
-               ret = uint16(2);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter based on mixed events')
-               ret = uint16(3);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPA when timer is incrementing')
-               ret = uint16(4);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPC when timer is incrementing')
-               ret = uint16(8);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPA when timer is decrementing')
-               ret = uint16(5);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPC when timer is decrementing')
-               ret = uint16(10);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPB when timer is incrementing')
-               ret = uint16(6);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPD when timer is incrementing')
-               ret = uint16(12);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPB when timer is decrementing')
-               ret = uint16(7);
-           elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPD when timer is decrementing')
-               ret = uint16(14);
-           else
-               ret = uint16(1);
-           end
-       end
-
-       function ret = get.InterruptEventCountEnum(obj)
-           if isequal(obj.InterruptEventCount, 'Disabled')
-               ret = uint16(0);
-           elseif isequal(obj.InterruptEventCount, '1 event generates interrupt')
-               ret = uint16(1);
-           elseif isequal(obj.InterruptEventCount, '2 events generates interrupt')
-               ret = uint16(2);
-           elseif isequal(obj.InterruptEventCount, '3 events generates interrupt')
-               ret = uint16(3);
-           elseif isequal(obj.InterruptEventCount, '4 event generates interrupt')
-               ret = uint16(4);
-           elseif isequal(obj.InterruptEventCount, '5 events generates interrupt')
-               ret = uint16(5);
-           elseif isequal(obj.InterruptEventCount, '6 events generates interrupt')
-               ret = uint16(6);
-           elseif isequal(obj.InterruptEventCount, '7 event generates interrupt')
-               ret = uint16(7);
-           elseif isequal(obj.InterruptEventCount, '8 events generates interrupt')
-               ret = uint16(8);
-           elseif isequal(obj.InterruptEventCount, '9 events generates interrupt')
-               ret = uint16(9);
-           elseif isequal(obj.InterruptEventCount, '10 event generates interrupt')
-               ret = uint16(10);
-           elseif isequal(obj.InterruptEventCount, '11 events generates interrupt')
-               ret = uint16(11);
-           elseif isequal(obj.InterruptEventCount, '12 events generates interrupt')
-               ret = uint16(12);
-           elseif isequal(obj.InterruptEventCount, '13 event generates interrupt')
-               ret = uint16(13);
-           elseif isequal(obj.InterruptEventCount, '14 events generates interrupt')
-               ret = uint16(14);
-           elseif isequal(obj.InterruptEventCount, '15 events generates interrupt')
-               ret = uint16(15);
-           else
-               ret = uint16(0);
-           end
-       end
-
-       function ret = get.InterruptEventCountInitialValueEnum(obj)
-           if isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 0')
-               ret = uint16(0);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 1')
-               ret = uint16(1);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 2')
-               ret = uint16(2);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 3')
-               ret = uint16(3);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 4')
-               ret = uint16(4);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 5')
-               ret = uint16(5);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 6')
-               ret = uint16(6);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 7')
-               ret = uint16(7);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 8')
-               ret = uint16(8);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 9')
-               ret = uint16(9);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 10')
-               ret = uint16(10);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 11')
-               ret = uint16(11);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 12')
-               ret = uint16(12);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 13')
-               ret = uint16(13);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 14')
-               ret = uint16(14);
-           elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 15')
-               ret = uint16(15);
-           else
-               ret = uint16(0);
-           end
-       end
+        function ret = get.ChopperFirstPulseWidthEnum(obj)
+            if isequal(obj.ChopperFirstPulseWidth, '1')
+                ret = uint16(0);
+            elseif isequal(obj.ChopperFirstPulseWidth, '2')
+                ret = uint16(1);
+            elseif isequal(obj.ChopperFirstPulseWidth, '3')
+                ret = uint16(2);
+            elseif isequal(obj.ChopperFirstPulseWidth, '4')
+                ret = uint16(3);
+            elseif isequal(obj.ChopperFirstPulseWidth, '5')
+                ret = uint16(4);
+            elseif isequal(obj.ChopperFirstPulseWidth, '6')
+                ret = uint16(5);
+            elseif isequal(obj.ChopperFirstPulseWidth, '7')
+                ret = uint16(6);
+            elseif isequal(obj.ChopperFirstPulseWidth, '8')
+                ret = uint16(7);
+            elseif isequal(obj.ChopperFirstPulseWidth, '9')
+                ret = uint16(8);
+            elseif isequal(obj.ChopperFirstPulseWidth, '10')
+                ret = uint16(9);
+            elseif isequal(obj.ChopperFirstPulseWidth, '11')
+                ret = uint16(10);
+            elseif isequal(obj.ChopperFirstPulseWidth, '12')
+                ret = uint16(11);
+            elseif isequal(obj.ChopperFirstPulseWidth, '13')
+                ret = uint16(12);
+            elseif isequal(obj.ChopperFirstPulseWidth, '14')
+                ret = uint16(13);
+            elseif isequal(obj.ChopperFirstPulseWidth, '15')
+                ret = uint16(14);
+            elseif isequal(obj.ChopperFirstPulseWidth, '16')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
 
 
-      function ret = get.SOCATriggerSourceEnum(obj)
-           if isequal(obj.SOCATriggerSource, 'Event is based on DCxEVT1')
-               ret = uint16(0);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to zero')
-               ret = uint16(1);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to period')
-               ret = uint16(2);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to mixed event')
-               ret = uint16(3);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPA when timer is incrementing')
-               ret = uint16(4);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPC when timer is incrementing')
-               ret = uint16(5);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPA when timer is decrementing')
-               ret = uint16(6);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPC when timer is decrementing')
-               ret = uint16(7);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPB when timer is incrementing')
-               ret = uint16(8);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPD when timer is incrementing')
-               ret = uint16(9);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPB when timer is decrementing')
-               ret = uint16(10);
-           elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPD when timer is decrementing')
-               ret = uint16(11);
-           else
-               ret = uint16(0);
-           end
-      end
+        function ret = get.InterruptEventSourcesEnum(obj)
+            if isequal(obj.InterruptEventSources, 'Time base counter equal to zero')
+                ret = uint16(1);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to period')
+                ret = uint16(2);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter based on mixed events')
+                ret = uint16(3);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPA when timer is incrementing')
+                ret = uint16(4);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPC when timer is incrementing')
+                ret = uint16(8);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPA when timer is decrementing')
+                ret = uint16(5);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPC when timer is decrementing')
+                ret = uint16(10);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPB when timer is incrementing')
+                ret = uint16(6);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPD when timer is incrementing')
+                ret = uint16(12);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPB when timer is decrementing')
+                ret = uint16(7);
+            elseif isequal(obj.InterruptEventSources, 'Time base counter equal to CMPD when timer is decrementing')
+                ret = uint16(14);
+            else
+                ret = uint16(1);
+            end
+        end
+
+        function ret = get.InterruptEventCountEnum(obj)
+            if isequal(obj.InterruptEventCount, 'Disabled')
+                ret = uint16(0);
+            elseif isequal(obj.InterruptEventCount, '1 event generates interrupt')
+                ret = uint16(1);
+            elseif isequal(obj.InterruptEventCount, '2 events generates interrupt')
+                ret = uint16(2);
+            elseif isequal(obj.InterruptEventCount, '3 events generates interrupt')
+                ret = uint16(3);
+            elseif isequal(obj.InterruptEventCount, '4 event generates interrupt')
+                ret = uint16(4);
+            elseif isequal(obj.InterruptEventCount, '5 events generates interrupt')
+                ret = uint16(5);
+            elseif isequal(obj.InterruptEventCount, '6 events generates interrupt')
+                ret = uint16(6);
+            elseif isequal(obj.InterruptEventCount, '7 event generates interrupt')
+                ret = uint16(7);
+            elseif isequal(obj.InterruptEventCount, '8 events generates interrupt')
+                ret = uint16(8);
+            elseif isequal(obj.InterruptEventCount, '9 events generates interrupt')
+                ret = uint16(9);
+            elseif isequal(obj.InterruptEventCount, '10 event generates interrupt')
+                ret = uint16(10);
+            elseif isequal(obj.InterruptEventCount, '11 events generates interrupt')
+                ret = uint16(11);
+            elseif isequal(obj.InterruptEventCount, '12 events generates interrupt')
+                ret = uint16(12);
+            elseif isequal(obj.InterruptEventCount, '13 event generates interrupt')
+                ret = uint16(13);
+            elseif isequal(obj.InterruptEventCount, '14 events generates interrupt')
+                ret = uint16(14);
+            elseif isequal(obj.InterruptEventCount, '15 events generates interrupt')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.InterruptEventCountInitialValueEnum(obj)
+            if isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 0')
+                ret = uint16(0);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 1')
+                ret = uint16(1);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 2')
+                ret = uint16(2);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 3')
+                ret = uint16(3);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 4')
+                ret = uint16(4);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 5')
+                ret = uint16(5);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 6')
+                ret = uint16(6);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 7')
+                ret = uint16(7);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 8')
+                ret = uint16(8);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 9')
+                ret = uint16(9);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 10')
+                ret = uint16(10);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 11')
+                ret = uint16(11);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 12')
+                ret = uint16(12);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 13')
+                ret = uint16(13);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 14')
+                ret = uint16(14);
+            elseif isequal(obj.InterruptEventCountInitialValue, 'Initialize event counter to 15')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
 
 
-
-      function ret = get.SOCATriggerEventCountEnum(obj)
-          if isequal(obj.SOCATriggerEventCount, 'Disabled')
-               ret = uint16(0);
-           elseif isequal(obj.SOCATriggerEventCount, '1 event generates interrupt')
-               ret = uint16(1);
-           elseif isequal(obj.SOCATriggerEventCount, '2 events generates interrupt')
-               ret = uint16(2);
-           elseif isequal(obj.SOCATriggerEventCount, '3 events generates interrupt')
-               ret = uint16(3);
-           elseif isequal(obj.SOCATriggerEventCount, '4 event generates interrupt')
-               ret = uint16(4);
-           elseif isequal(obj.SOCATriggerEventCount, '5 events generates interrupt')
-               ret = uint16(5);
-           elseif isequal(obj.SOCATriggerEventCount, '6 events generates interrupt')
-               ret = uint16(6);
-           elseif isequal(obj.SOCATriggerEventCount, '7 event generates interrupt')
-               ret = uint16(7);
-           elseif isequal(obj.SOCATriggerEventCount, '8 events generates interrupt')
-               ret = uint16(8);
-           elseif isequal(obj.SOCATriggerEventCount, '9 events generates interrupt')
-               ret = uint16(9);
-           elseif isequal(obj.SOCATriggerEventCount, '10 event generates interrupt')
-               ret = uint16(10);
-           elseif isequal(obj.SOCATriggerEventCount, '11 events generates interrupt')
-               ret = uint16(11);
-           elseif isequal(obj.SOCATriggerEventCount, '12 events generates interrupt')
-               ret = uint16(12);
-           elseif isequal(obj.SOCATriggerEventCount, '13 event generates interrupt')
-               ret = uint16(13);
-           elseif isequal(obj.SOCATriggerEventCount, '14 events generates interrupt')
-               ret = uint16(14);
-           elseif isequal(obj.SOCATriggerEventCount, '15 events generates interrupt')
-               ret = uint16(15);
-           else
-               ret = uint16(0);
-           end
-      end
-
-      function ret = get.SOCATriggerEventCountInitValueEnum(obj)
-          if isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 0')
-              ret = uint16(0);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 1')
-              ret = uint16(1);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 2')
-              ret = uint16(2);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 3')
-              ret = uint16(3);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 4')
-              ret = uint16(4);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 5')
-              ret = uint16(5);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 6')
-              ret = uint16(6);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 7')
-              ret = uint16(7);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 8')
-              ret = uint16(8);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 9')
-              ret = uint16(9);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 10')
-              ret = uint16(10);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 11')
-              ret = uint16(11);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 12')
-              ret = uint16(12);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 13')
-              ret = uint16(13);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 14')
-              ret = uint16(14);
-          elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 15')
-              ret = uint16(15);
-          else
-              ret = uint16(0);
-          end
-      end
-      
-     function ret = get.SOCBTriggerSourceEnum(obj)
-           if isequal(obj.SOCBTriggerSource, 'Event is based on DCxEVT1')
-               ret = uint16(0);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to zero')
-               ret = uint16(1);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to period')
-               ret = uint16(2);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to mixed event')
-               ret = uint16(3);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPA when timer is incrementing')
-               ret = uint16(4);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPC when timer is incrementing')
-               ret = uint16(5);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPA when timer is decrementing')
-               ret = uint16(6);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPC when timer is decrementing')
-               ret = uint16(7);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPB when timer is incrementing')
-               ret = uint16(8);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPD when timer is incrementing')
-               ret = uint16(9);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPB when timer is decrementing')
-               ret = uint16(10);
-           elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPD when timer is decrementing')
-               ret = uint16(11);
-           else
-               ret = uint16(0);
-           end
-      end
+        function ret = get.SOCATriggerSourceEnum(obj)
+            if isequal(obj.SOCATriggerSource, 'Event is based on DCxEVT1')
+                ret = uint16(0);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to zero')
+                ret = uint16(1);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to period')
+                ret = uint16(2);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to mixed event')
+                ret = uint16(3);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPA when timer is incrementing')
+                ret = uint16(4);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPC when timer is incrementing')
+                ret = uint16(5);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPA when timer is decrementing')
+                ret = uint16(6);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPC when timer is decrementing')
+                ret = uint16(7);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPB when timer is incrementing')
+                ret = uint16(8);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPD when timer is incrementing')
+                ret = uint16(9);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPB when timer is decrementing')
+                ret = uint16(10);
+            elseif isequal(obj.SOCATriggerSource, 'Time base counter equal to CMPD when timer is decrementing')
+                ret = uint16(11);
+            else
+                ret = uint16(0);
+            end
+        end
 
 
 
-      function ret = get.SOCBTriggerEventCountEnum(obj)
-          if isequal(obj.SOCBTriggerEventCount, 'Disabled')
-               ret = uint16(0);
-           elseif isequal(obj.SOCBTriggerEventCount, '1 event generates interrupt')
-               ret = uint16(1);
-           elseif isequal(obj.SOCBTriggerEventCount, '2 events generates interrupt')
-               ret = uint16(2);
-           elseif isequal(obj.SOCBTriggerEventCount, '3 events generates interrupt')
-               ret = uint16(3);
-           elseif isequal(obj.SOCBTriggerEventCount, '4 event generates interrupt')
-               ret = uint16(4);
-           elseif isequal(obj.SOCBTriggerEventCount, '5 events generates interrupt')
-               ret = uint16(5);
-           elseif isequal(obj.SOCBTriggerEventCount, '6 events generates interrupt')
-               ret = uint16(6);
-           elseif isequal(obj.SOCBTriggerEventCount, '7 event generates interrupt')
-               ret = uint16(7);
-           elseif isequal(obj.SOCBTriggerEventCount, '8 events generates interrupt')
-               ret = uint16(8);
-           elseif isequal(obj.SOCBTriggerEventCount, '9 events generates interrupt')
-               ret = uint16(9);
-           elseif isequal(obj.SOCBTriggerEventCount, '10 event generates interrupt')
-               ret = uint16(10);
-           elseif isequal(obj.SOCBTriggerEventCount, '11 events generates interrupt')
-               ret = uint16(11);
-           elseif isequal(obj.SOCBTriggerEventCount, '12 events generates interrupt')
-               ret = uint16(12);
-           elseif isequal(obj.SOCBTriggerEventCount, '13 event generates interrupt')
-               ret = uint16(13);
-           elseif isequal(obj.SOCBTriggerEventCount, '14 events generates interrupt')
-               ret = uint16(14);
-           elseif isequal(obj.SOCBTriggerEventCount, '15 events generates interrupt')
-               ret = uint16(15);
-           else
-               ret = uint16(0);
-           end
-      end
+        function ret = get.SOCATriggerEventCountEnum(obj)
+            if isequal(obj.SOCATriggerEventCount, 'Disabled')
+                ret = uint16(0);
+            elseif isequal(obj.SOCATriggerEventCount, '1 event generates interrupt')
+                ret = uint16(1);
+            elseif isequal(obj.SOCATriggerEventCount, '2 events generates interrupt')
+                ret = uint16(2);
+            elseif isequal(obj.SOCATriggerEventCount, '3 events generates interrupt')
+                ret = uint16(3);
+            elseif isequal(obj.SOCATriggerEventCount, '4 event generates interrupt')
+                ret = uint16(4);
+            elseif isequal(obj.SOCATriggerEventCount, '5 events generates interrupt')
+                ret = uint16(5);
+            elseif isequal(obj.SOCATriggerEventCount, '6 events generates interrupt')
+                ret = uint16(6);
+            elseif isequal(obj.SOCATriggerEventCount, '7 event generates interrupt')
+                ret = uint16(7);
+            elseif isequal(obj.SOCATriggerEventCount, '8 events generates interrupt')
+                ret = uint16(8);
+            elseif isequal(obj.SOCATriggerEventCount, '9 events generates interrupt')
+                ret = uint16(9);
+            elseif isequal(obj.SOCATriggerEventCount, '10 event generates interrupt')
+                ret = uint16(10);
+            elseif isequal(obj.SOCATriggerEventCount, '11 events generates interrupt')
+                ret = uint16(11);
+            elseif isequal(obj.SOCATriggerEventCount, '12 events generates interrupt')
+                ret = uint16(12);
+            elseif isequal(obj.SOCATriggerEventCount, '13 event generates interrupt')
+                ret = uint16(13);
+            elseif isequal(obj.SOCATriggerEventCount, '14 events generates interrupt')
+                ret = uint16(14);
+            elseif isequal(obj.SOCATriggerEventCount, '15 events generates interrupt')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
 
-      function ret = get.SOCBTriggerEventCountInitValueEnum(obj)
-          if isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 0')
-              ret = uint16(0);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 1')
-              ret = uint16(1);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 2')
-              ret = uint16(2);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 3')
-              ret = uint16(3);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 4')
-              ret = uint16(4);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 5')
-              ret = uint16(5);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 6')
-              ret = uint16(6);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 7')
-              ret = uint16(7);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 8')
-              ret = uint16(8);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 9')
-              ret = uint16(9);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 10')
-              ret = uint16(10);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 11')
-              ret = uint16(11);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 12')
-              ret = uint16(12);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 13')
-              ret = uint16(13);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 14')
-              ret = uint16(14);
-          elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 15')
-              ret = uint16(15);
-          else
-              ret = uint16(0);
-          end
-      end
+        function ret = get.SOCATriggerEventCountInitValueEnum(obj)
+            if isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 0')
+                ret = uint16(0);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 1')
+                ret = uint16(1);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 2')
+                ret = uint16(2);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 3')
+                ret = uint16(3);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 4')
+                ret = uint16(4);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 5')
+                ret = uint16(5);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 6')
+                ret = uint16(6);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 7')
+                ret = uint16(7);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 8')
+                ret = uint16(8);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 9')
+                ret = uint16(9);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 10')
+                ret = uint16(10);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 11')
+                ret = uint16(11);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 12')
+                ret = uint16(12);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 13')
+                ret = uint16(13);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 14')
+                ret = uint16(14);
+            elseif isequal(obj.SOCATriggerEventCountInitValue, 'Initialize event counter to 15')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.SOCBTriggerSourceEnum(obj)
+            if isequal(obj.SOCBTriggerSource, 'Event is based on DCxEVT1')
+                ret = uint16(0);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to zero')
+                ret = uint16(1);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to period')
+                ret = uint16(2);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to mixed event')
+                ret = uint16(3);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPA when timer is incrementing')
+                ret = uint16(4);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPC when timer is incrementing')
+                ret = uint16(5);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPA when timer is decrementing')
+                ret = uint16(6);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPC when timer is decrementing')
+                ret = uint16(7);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPB when timer is incrementing')
+                ret = uint16(8);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPD when timer is incrementing')
+                ret = uint16(9);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPB when timer is decrementing')
+                ret = uint16(10);
+            elseif isequal(obj.SOCBTriggerSource, 'Time base counter equal to CMPD when timer is decrementing')
+                ret = uint16(11);
+            else
+                ret = uint16(0);
+            end
+        end
 
 
-       function ret = get.ControlModeChannelAEnum(obj)
+
+        function ret = get.SOCBTriggerEventCountEnum(obj)
+            if isequal(obj.SOCBTriggerEventCount, 'Disabled')
+                ret = uint16(0);
+            elseif isequal(obj.SOCBTriggerEventCount, '1 event generates interrupt')
+                ret = uint16(1);
+            elseif isequal(obj.SOCBTriggerEventCount, '2 events generates interrupt')
+                ret = uint16(2);
+            elseif isequal(obj.SOCBTriggerEventCount, '3 events generates interrupt')
+                ret = uint16(3);
+            elseif isequal(obj.SOCBTriggerEventCount, '4 event generates interrupt')
+                ret = uint16(4);
+            elseif isequal(obj.SOCBTriggerEventCount, '5 events generates interrupt')
+                ret = uint16(5);
+            elseif isequal(obj.SOCBTriggerEventCount, '6 events generates interrupt')
+                ret = uint16(6);
+            elseif isequal(obj.SOCBTriggerEventCount, '7 event generates interrupt')
+                ret = uint16(7);
+            elseif isequal(obj.SOCBTriggerEventCount, '8 events generates interrupt')
+                ret = uint16(8);
+            elseif isequal(obj.SOCBTriggerEventCount, '9 events generates interrupt')
+                ret = uint16(9);
+            elseif isequal(obj.SOCBTriggerEventCount, '10 event generates interrupt')
+                ret = uint16(10);
+            elseif isequal(obj.SOCBTriggerEventCount, '11 events generates interrupt')
+                ret = uint16(11);
+            elseif isequal(obj.SOCBTriggerEventCount, '12 events generates interrupt')
+                ret = uint16(12);
+            elseif isequal(obj.SOCBTriggerEventCount, '13 event generates interrupt')
+                ret = uint16(13);
+            elseif isequal(obj.SOCBTriggerEventCount, '14 events generates interrupt')
+                ret = uint16(14);
+            elseif isequal(obj.SOCBTriggerEventCount, '15 events generates interrupt')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.SOCBTriggerEventCountInitValueEnum(obj)
+            if isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 0')
+                ret = uint16(0);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 1')
+                ret = uint16(1);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 2')
+                ret = uint16(2);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 3')
+                ret = uint16(3);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 4')
+                ret = uint16(4);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 5')
+                ret = uint16(5);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 6')
+                ret = uint16(6);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 7')
+                ret = uint16(7);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 8')
+                ret = uint16(8);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 9')
+                ret = uint16(9);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 10')
+                ret = uint16(10);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 11')
+                ret = uint16(11);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 12')
+                ret = uint16(12);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 13')
+                ret = uint16(13);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 14')
+                ret = uint16(14);
+            elseif isequal(obj.SOCBTriggerEventCountInitValue, 'Initialize event counter to 15')
+                ret = uint16(15);
+            else
+                ret = uint16(0);
+            end
+        end
+
+
+        function ret = get.ControlModeChannelAEnum(obj)
             if isequal(obj.ControlModeChannelA, 'CMPAHR/CMPBHR or TBPRDHR controls MEP edge')
                 ret = uint16(0);
             elseif isequal(obj.ControlModeChannelA, 'TBPHSR controls MEP edge')
@@ -4705,7 +4734,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             else
                 ret = uint16(0);
             end
-       end
+        end
 
 
         function ret = get.ControlModeChannelBEnum(obj)
@@ -4731,7 +4760,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
                 ret = uint16(6);
             elseif isequal(obj.HRPWMSyncSource, 'Counter equals COMPD when counting down')
                 ret = uint16(7);
-           else
+            else
                 ret = uint16(0);
             end
         end
@@ -4745,7 +4774,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
                 ret = uint16(2);
             elseif isequal(obj.HRPWMChannelAEdgeMode, 'MEP controls both rising and falling edge')
                 ret = uint16(3);
-           else
+            else
                 ret = uint16(1);
             end
         end
@@ -4771,7 +4800,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
                 ret = uint16(2);
             elseif isequal(obj.HRPWMChannelBEdgeMode, 'MEP controls both rising and falling edge')
                 ret = uint16(3);
-           else
+            else
                 ret = uint16(1);
             end
         end
@@ -4986,7 +5015,7 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             end
         end
 
-         function ret = get.EPWMXB_tbctr_XCMP5_activeEnum(obj)
+        function ret = get.EPWMXB_tbctr_XCMP5_activeEnum(obj)
             if isequal(obj.EPWMXB_tbctr_XCMP5_active, 'No change in output pins')
                 ret = uint16(0);
             elseif isequal(obj.EPWMXB_tbctr_XCMP5_active, 'Set output pins to low')
@@ -5570,93 +5599,93 @@ classdef EPWM < matlab.System & coder.ExternalDependency
             end
         end
 
-    
 
-    function ret = get.Shadow_register_load_onceEnum(obj)
-        if isequal(obj.Shadow_register_load_once, 'Do not load any shadow rtegister set')
-            ret = uint16(0);
-        elseif isequal(obj.Shadow_register_load_once, 'Load shadow register set 1')
-            ret = uint16(1);
-        elseif isequal(obj.Shadow_register_load_once, 'Load shadow register set 2')
-            ret = uint16(2);
-        elseif isequal(obj.Shadow_register_load_once, 'Load shadow register set 3')
-            ret = uint16(3);
-        else
-            ret = uint16(0);
+
+        function ret = get.Shadow_register_load_onceEnum(obj)
+            if isequal(obj.Shadow_register_load_once, 'Do not load any shadow rtegister set')
+                ret = uint16(0);
+            elseif isequal(obj.Shadow_register_load_once, 'Load shadow register set 1')
+                ret = uint16(1);
+            elseif isequal(obj.Shadow_register_load_once, 'Load shadow register set 2')
+                ret = uint16(2);
+            elseif isequal(obj.Shadow_register_load_once, 'Load shadow register set 3')
+                ret = uint16(3);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.SpecifyXCMPActiveEnum(obj)
+            if isequal(obj.SpecifyXCMPActive, 'Specify via Dialog Box')
+                ret = uint16(0);
+            elseif isequal(obj.SpecifyXCMPActive, 'Specify via Input Port')
+                ret = uint16(1);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.SpecifyXCMPShadow1Enum(obj)
+            if isequal(obj.SpecifyXCMPShadow1, 'Specify via Dialog Box')
+                ret = uint16(0);
+            elseif isequal(obj.SpecifyXCMPShadow1, 'Specify via Input Port')
+                ret = uint16(1);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.SpecifyXCMPShadow2Enum(obj)
+            if isequal(obj.SpecifyXCMPShadow2, 'Specify via Dialog Box')
+                ret = uint16(0);
+            elseif isequal(obj.SpecifyXCMPShadow2, 'Specify via Input Port')
+                ret = uint16(1);
+            else
+                ret = uint16(0);
+            end
+        end
+
+        function ret = get.SpecifyXCMPShadow3Enum(obj)
+            if isequal(obj.SpecifyXCMPShadow3, 'Specify via Dialog Box')
+                ret = uint16(0);
+            elseif isequal(obj.SpecifyXCMPShadow3, 'Specify via Input Port')
+                ret = uint16(1);
+            else
+                ret = uint16(0);
+            end
         end
     end
-     
-    function ret = get.SpecifyXCMPActiveEnum(obj)
-        if isequal(obj.SpecifyXCMPActive, 'Specify via Dialog Box')
-            ret = uint16(0);
-        elseif isequal(obj.SpecifyXCMPActive, 'Specify via Input Port')
-            ret = uint16(1);
-        else
-            ret = uint16(0);
-        end     
-    end
 
-    function ret = get.SpecifyXCMPShadow1Enum(obj)
-        if isequal(obj.SpecifyXCMPShadow1, 'Specify via Dialog Box')
-            ret = uint16(0);
-        elseif isequal(obj.SpecifyXCMPShadow1, 'Specify via Input Port')
-            ret = uint16(1);
-        else
-            ret = uint16(0);
-        end     
-    end
+    methods (Static, Access=protected)
 
-    function ret = get.SpecifyXCMPShadow2Enum(obj)
-        if isequal(obj.SpecifyXCMPShadow2, 'Specify via Dialog Box')
-            ret = uint16(0);
-        elseif isequal(obj.SpecifyXCMPShadow2, 'Specify via Input Port')
-            ret = uint16(1);
-        else
-            ret = uint16(0);
-        end     
-    end
-
-    function ret = get.SpecifyXCMPShadow3Enum(obj)
-        if isequal(obj.SpecifyXCMPShadow3, 'Specify via Dialog Box')
-            ret = uint16(0);
-        elseif isequal(obj.SpecifyXCMPShadow3, 'Specify via Input Port')
-            ret = uint16(1);
-        else
-            ret = uint16(0);
-        end     
-    end
-end
-
-     methods (Static, Access=protected)
-
-         function header = getHeaderImpl()
+        function header = getHeaderImpl()
             header = matlab.system.display.Header(...s
                 'Title','Type 5 EPWM',...
                 'Text', sprintf('%s\n\n%s','EPWM Block'),...
                 'ShowSourceLink', false);
-         end
-         
+        end
+
         function simMode = getSimulateUsingImpl(~)
             simMode = 'Interpreted execution';
         end
-        
+
         function isVisible = showSimulateUsingImpl
             isVisible = false;
         end
-        
+
         function groups = getPropertyGroupsImpl
 
-          
+
             TimeBase = matlab.system.display.SectionGroup(...
-             'Title', 'Time Base', ...
-             "PropertyList", {'ePWMModule','ePWMLink','TimerPeriodUnits','SpecifyTimerPeriod','Timer_Period', 'Timer_Initial_Period',...
-             'Enable_TimeBase_Global_Load_Mode', 'PeriodLoadMode', 'PeriodLoadEvent','EmulationMode', 'TBCLK', 'HSPCLKDIV', 'CounterMode', 'CounterInitialValue', 'Phase_Shift_Load_Enable', 'Phase_Shift_Value', 'SyncInPulseSrc','Software_Force_EPWM_SyncOut_Pulse','Counter_Zero_EPWM_SyncOut_Pulse', 'Counter_CMPB_EPWM_SyncOut_Pulse', 'Counter_CMPC_EPWM_SyncOut_Pulse', 'Counter_CMPD_EPWM_SyncOut_Pulse', 'DCA_Event1_Sync_Signal', 'DCB_Event1_Sync_Signal', 'OneShotTrigger'});
-            
+                'Title', 'Time Base', ...
+                "PropertyList", {'ePWMModule','ePWMLink','TimerPeriodUnits','SpecifyTimerPeriod','Timer_Period', 'Timer_Initial_Period',...
+                'Enable_TimeBase_Global_Load_Mode', 'PeriodLoadMode', 'PeriodLoadEvent','EmulationMode', 'TBCLK', 'HSPCLKDIV', 'CounterMode', 'CounterInitialValue', 'Phase_Shift_Load_Enable', 'Phase_Shift_Value', 'SyncInPulseSrc','Software_Force_EPWM_SyncOut_Pulse','Counter_Zero_EPWM_SyncOut_Pulse', 'Counter_CMPB_EPWM_SyncOut_Pulse', 'Counter_CMPC_EPWM_SyncOut_Pulse', 'Counter_CMPD_EPWM_SyncOut_Pulse', 'DCA_Event1_Sync_Signal', 'DCB_Event1_Sync_Signal', 'OneShotTrigger'});
+
             CounterCompare = matlab.system.display.SectionGroup(...
-              'Title', 'Counter Compare', ...
-              "PropertyList", {'Enable_LinkCounterCMPA', 'ePWMLinkCMPA', 'CMPAUnits', 'SpecifyCMPAVia', 'CMPAValue', 'CMPA_Initial_Value', 'Enable_Global_Load_CMPA', 'Enable_Shadow_Load_CMPA', 'SHDWAMODE', 'Enable_LinkCounterCMPB', 'ePWMLinkCMPB', 'CMPBUnits', 'SpecifyCMPBVia', 'CMPBValue', 'CMPB_Initial_Value', 'Enable_Global_Load_CMPB', 'Enable_Shadow_Load_CMPB', 'SHDWBMODE', ...
-              'Enable_LinkCounterCMPC', 'ePWMLinkCMPC', 'CMPCUnits', 'SpecifyCMPCVia', 'CMPCValue', 'CMPC_Initial_Value', 'Enable_Global_Load_CMPC', 'Enable_Shadow_Load_CMPC', 'SHDWCMODE', 'Enable_LinkCounterCMPD', 'ePWMLinkCMPD', 'CMPDUnits', 'SpecifyCMPDVia', 'CMPDValue', 'CMPD_Initial_Value', 'Enable_Global_Load_CMPD', 'Enable_Shadow_Load_CMPD', 'SHDWDMODE'});
-            
+                'Title', 'Counter Compare', ...
+                "PropertyList", {'Enable_LinkCounterCMPA', 'ePWMLinkCMPA', 'CMPAUnits', 'SpecifyCMPAVia', 'CMPAValue', 'CMPA_Initial_Value', 'Enable_Global_Load_CMPA', 'Enable_Shadow_Load_CMPA', 'SHDWAMODE', 'Enable_LinkCounterCMPB', 'ePWMLinkCMPB', 'CMPBUnits', 'SpecifyCMPBVia', 'CMPBValue', 'CMPB_Initial_Value', 'Enable_Global_Load_CMPB', 'Enable_Shadow_Load_CMPB', 'SHDWBMODE', ...
+                'Enable_LinkCounterCMPC', 'ePWMLinkCMPC', 'CMPCUnits', 'SpecifyCMPCVia', 'CMPCValue', 'CMPC_Initial_Value', 'Enable_Global_Load_CMPC', 'Enable_Shadow_Load_CMPC', 'SHDWCMODE', 'Enable_LinkCounterCMPD', 'ePWMLinkCMPD', 'CMPDUnits', 'SpecifyCMPDVia', 'CMPDValue', 'CMPD_Initial_Value', 'Enable_Global_Load_CMPD', 'Enable_Shadow_Load_CMPD', 'SHDWDMODE'});
+
             ActionQualifier = matlab.system.display.SectionGroup(...
                 'Title', 'Action Qualifier', ...
                 "PropertyList", {'Enable_Software_Force_Global_Load', 'SoftwareForceShadowMode', 'T1TriggerSource', 'T2TriggerSource', 'EnableePWMXAGlobalLoad', 'Enable_ePWMXA_Shadow_Mode', 'ePWMXAShadowLoadEvent', 'ePWMXAOneTimeSWForceAction', 'ePWMXAContinuousSWForceAction', 'ePWMXATbctrZero', 'ePWMXATbctrPrd', 'ePWMXATbctrCMPAUp', 'ePWMXATbctrCMPADown', 'ePWMXATbctrCMPBUp', 'ePWMXATbctrCMPBDown', 'ePWMXAT1Up', 'ePWMXAT1Down', 'ePWMXAT2Up', 'ePWMXAT2Down', ...
@@ -5666,7 +5695,7 @@ end
                 'Title', 'Trip Zone', ...
                 "PropertyList", {'Use_Advanced_EPWM_Trip_Zone_Actions', 'TZAEvent', 'TZBEvent', 'DCAEVT1Event', 'DCAEVT2Event', 'DCBEVT1Event', 'DCBEVT2Event', 'TZBDEvent', 'TZBUEvent', 'TZADEvent', 'TZAUEvent', 'DCAEVT1UEvent', 'DCAEVT1DEvent', 'DCAEVT2UEvent', 'DCAEVT2DEvent', 'DCBEVT1UEvent', 'DCBEVT1DEvent', 'DCBEVT2UEvent', 'DCBEVT2DEvent', 'One_Shot_TZ1', 'One_Shot_TZ2', 'One_Shot_TZ3', 'One_Shot_TZ4', 'One_Shot_TZ5', 'One_Shot_TZ6', 'One_Shot_DCAEVT1', 'One_Shot_DCBEVT1', 'TZ1_Cycle_By_Cycle', 'TZ2_Cycle_By_Cycle', 'TZ3_Cycle_By_Cycle', 'TZ4_Cycle_By_Cycle', 'TZ5_Cycle_By_Cycle', 'TZ6_Cycle_By_Cycle', 'DCAEVT2_Cycle_By_Cycle', 'DCBEVT2_Cycle_By_Cycle', ...
                 'CBCLatchClearSignal', 'Trip_Zones_Cycle_By_Cycle_interrupt', 'Trip_Zones_One_Shot_interrupt', 'Digital_CompareA_Event1_interrupt', 'Digital_CompareA_Event2_interrupt', 'Digital_CompareB_Event1_interrupt', 'Digital_CompareB_Event2_interrupt'});
-            
+
             DigitalCompare = matlab.system.display.SectionGroup(...
                 'Title', 'Digital Compare', ...
                 "PropertyList", {'DCAHigh', 'DCAHigh_CombTrip1_Input', 'DCAHigh_CombTrip2_Input', 'DCAHigh_CombTrip3_Input', 'DCAHigh_CombTrip4_Input', 'DCAHigh_CombTrip5_Input','DCAHigh_CombTrip6_Input', 'DCAHigh_CombTrip7_Input', 'DCAHigh_CombTrip8_Input', 'DCAHigh_CombTrip9_Input', 'DCAHigh_CombTrip10_Input', 'DCAHigh_CombTrip11_Input', 'DCAHigh_CombTrip12_Input', 'DCAHigh_CombTrip13_Input', 'DCAHigh_CombTrip14_Input', 'DCAHigh_CombTrip15_Input', 'DCALow', 'DCALow_CombTrip1_Input', 'DCALow_CombTrip2_Input', 'DCALow_CombTrip3_Input', 'DCALow_CombTrip4_Input', 'DCALow_CombTrip5_Input','DCALow_CombTrip6_Input', 'DCALow_CombTrip7_Input', 'DCALow_CombTrip8_Input', 'DCALow_CombTrip9_Input', 'DCALow_CombTrip10_Input', 'DCALow_CombTrip11_Input', 'DCALow_CombTrip12_Input', 'DCALow_CombTrip13_Input', 'DCALow_CombTrip14_Input', 'DCALow_CombTrip15_Input', 'DCOutput1ACondition', 'DCOutput2ACondition', 'SynchModeDCAEVT1', 'SignalSourceDCAEVT1', 'CBCLatchModeDCAEVT1', 'CBCLatchClearEventDCAEVT1', 'SynchModeDCAEVT2', 'SignalSourceDCAEVT2', 'CBCLatchModeDCAEVT2', 'CBCLatchClearEventDCAEVT2', ...
@@ -5678,7 +5707,7 @@ end
                 'Title', 'Dead Band', ...
                 "PropertyList", {'RisingEdgeDelayInput', 'FallingEdgeDelayInput', 'RisingEdgeDelayPolarity', 'FallingEdgeDelayPolarity', 'DeadBandCounterClockRate', 'Enable_Rising_Edge_Delay', 'Rising_Edge_Delay_Value', 'Enable_Falling_Edge_Delay', 'Falling_Edge_Delay_Value', 'Swap_Output_for_EPWMxA', 'Swap_Output_for_EPWMxB', 'EnableDeadbandControlShadowMode', 'DeadbandControlShadowMode', 'Enable_Deadband_Control_Global_Load', ...
                 'Enable_RED_Shadow_Mode', 'REDShadowLoadEvent', 'Enable_RED_Global_Load', 'Enable_FED_Shadow_Mode', 'FEDShadowLoadEvent', 'Enable_FED_Global_Load'});
-            
+
             Chopper = matlab.system.display.SectionGroup(...
                 'Title', 'Chopper', ...
                 "PropertyList", {'Use_Chopper', 'ChopperDutyCycle', 'ChopperFrequency', 'ChopperFirstPulseWidth'});
@@ -5690,10 +5719,10 @@ end
                 'SOCB_Trigger_Event_Count_Init_Enable', 'SOCBTriggerEventCountInitValue'});
 
             HRPWM = matlab.system.display.SectionGroup(...
-            'Title', 'HRPWM', ...
-            'PropertyList',  {'Enable_HRPWM_Support','Enable_Automatic_HRMSTEP_Scaling','Enable_SFO', 'MEP_Scale', 'ControlModeChannelA','ControlModeChannelB',...
-            'HRPWM_High_Resolution_Phase', 'High_Resolution_Phase_Load_Enable', 'HRPWMChannelAEdgeMode','High_Resolution_CMPA','CMPAHRShadowToActiveLoadEvent','HRPWMChannelBEdgeMode','High_Resolution_CMPB','CMPBHRShadowToActiveLoadEvent', ...
-            'HRPWM_High_Resolution_Period_Enable','HRPWM_High_Resolution_Period','HRPWMDeadbandEdgeMode','HRPWM_High_Resolution_RED','ShadowActiveLoadDBREDHR','HRPWM_High_Resolution_FED','ShadowActiveLoadDBFEDHR','Swap_A_B_Outputs','EPWMxBOutputSelect'});
+                'Title', 'HRPWM', ...
+                'PropertyList',  {'Enable_HRPWM_Support','Enable_Automatic_HRMSTEP_Scaling','Enable_SFO', 'MEP_Scale', 'ControlModeChannelA','ControlModeChannelB',...
+                'HRPWM_High_Resolution_Phase', 'High_Resolution_Phase_Load_Enable', 'HRPWMChannelAEdgeMode','High_Resolution_CMPA','CMPAHRShadowToActiveLoadEvent','HRPWMChannelBEdgeMode','High_Resolution_CMPB','CMPBHRShadowToActiveLoadEvent', ...
+                'HRPWM_High_Resolution_Period_Enable','HRPWM_High_Resolution_Period','HRPWMDeadbandEdgeMode','HRPWM_High_Resolution_RED','ShadowActiveLoadDBREDHR','HRPWM_High_Resolution_FED','ShadowActiveLoadDBFEDHR','Swap_A_B_Outputs','EPWMxBOutputSelect'});
 
             XCMP = matlab.system.display.SectionGroup(...
                 'Title', 'XCMP', ...
@@ -5704,163 +5733,163 @@ end
                 'EPWMXA_tbctr_XCMP1_SHADOW2', 'EPWMXA_tbctr_XCMP2_SHADOW2', 'EPWMXA_tbctr_XCMP3_SHADOW2', 'EPWMXA_tbctr_XCMP4_SHADOW2', 'EPWMXA_tbctr_XCMP5_SHADOW2', 'EPWMXA_tbctr_XCMP6_SHADOW2', 'EPWMXA_tbctr_XCMP7_SHADOW2', 'EPWMXA_tbctr_XCMP8_SHADOW2', 'EPWMXB_tbctr_XCMP5_SHADOW2', 'EPWMXB_tbctr_XCMP6_SHADOW2', 'EPWMXB_tbctr_XCMP7_SHADOW2', 'EPWMXB_tbctr_XCMP8_SHADOW2', ...
                 'EPWMXA_tbctr_XCMP1_SHADOW3', 'EPWMXA_tbctr_XCMP2_SHADOW3', 'EPWMXA_tbctr_XCMP3_SHADOW3', 'EPWMXA_tbctr_XCMP4_SHADOW3', 'EPWMXA_tbctr_XCMP5_SHADOW3', 'EPWMXA_tbctr_XCMP6_SHADOW3', 'EPWMXA_tbctr_XCMP7_SHADOW3', 'EPWMXA_tbctr_XCMP8_SHADOW3', 'EPWMXB_tbctr_XCMP5_SHADOW3', 'EPWMXB_tbctr_XCMP6_SHADOW3', 'EPWMXB_tbctr_XCMP7_SHADOW3', 'EPWMXB_tbctr_XCMP8_SHADOW3', ...
                 'XMIN_Active', 'XMAX_Active', 'XMIN_Shadow1', 'XMAX_Shadow1', 'XMIN_Shadow2', 'XMAX_Shadow2', 'XMIN_Shadow3', 'XMAX_Shadow3',  'XTBPRD_Active', 'XTBPRD_Shadow1', 'XTBPRD_Shadow2', 'XTBPRD_Shadow3',  'Load_Mode', 'Shadow_Level', 'Shadow_register_load_once', 'Repeat_Count_Shadow_Buffer2', 'Repeat_Count_Shadow_Buffer3'});
-                
+
 
 
             groups = [TimeBase, CounterCompare, ActionQualifier, TripZone, DigitalCompare, DeadBand, Chopper, EventTrigger, HRPWM, XCMP];
 
-            
-        end  
+
+        end
     end
 
-    
+
     methods (Access=protected)
-        function setupImpl(obj, varargin) 
+        function setupImpl(obj, varargin)
             if isempty(coder.target)
                 % Place simulation setup code here
             else
                 % Call C-function implementing device initialization
                 % coder.cinclude('etpwm.h');
                 % coder.ceval('sink_init');
-                coder.cinclude('MW_EPWM.h');             
+                coder.cinclude('MW_EPWM.h');
                 switch uint16(obj.ePWMModuleEnum)
                     case 0
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM0_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM0_U_BASE');
                     case 1
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM1_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM1_U_BASE');
                     case 2
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM2_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM2_U_BASE');
                     case 3
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM3_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM3_U_BASE');
                     case 4
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM4_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM4_U_BASE');
                     case 5
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM5_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM5_U_BASE');
                     case 6
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM6_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM6_U_BASE');
                     case 7
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM7_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM7_U_BASE');
                     case 8
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM8_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM8_U_BASE');
                     case 9
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM9_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM9_U_BASE');
                     case 10
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM10_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM10_U_BASE');
                     case 11
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM11_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM11_U_BASE');
                     case 12
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM12_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM12_U_BASE');
                     case 13
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM13_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM13_U_BASE');
                     case 14
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM14_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM14_U_BASE');
                     case 15
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM15_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM15_U_BASE');
                     case 16
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM16_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM16_U_BASE');
                     case 17
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM17_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM17_U_BASE');
                     case 18
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM18_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM18_U_BASE');
                     case 19
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM19_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM19_U_BASE');
                     case 20
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM20_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM20_U_BASE');
                     case 21
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM21_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM21_U_BASE');
                     case 22
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM22_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM22_U_BASE');
                     case 23
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM23_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM23_U_BASE');
                     case 24
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM24_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM24_U_BASE');
                     case 25
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM25_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM25_U_BASE');
                     case 26
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM26_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM26_U_BASE');
                     case 27
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM27_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM27_U_BASE');
                     case 28
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM28_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM28_U_BASE');
                     case 29
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM29_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM29_U_BASE');
                     case 30
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM30_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM30_U_BASE');
                     case 31
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM31_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM31_U_BASE');
                     otherwise
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_G0_EPWM0_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_G0_EPWM0_U_BASE');
                 end
                 switch uint16(obj.ePWMModuleEnum)
                     case 0
-                        obj.module_instance = coder.opaque('uint32_t', '0');
+                        obj.module_instance = coder.opaque('uint32_T', '0');
                     case 1
-                        obj.module_instance = coder.opaque('uint32_t', '1');
+                        obj.module_instance = coder.opaque('uint32_T', '1');
                     case 2
-                        obj.module_instance = coder.opaque('uint32_t', '2');
+                        obj.module_instance = coder.opaque('uint32_T', '2');
                     case 3
-                        obj.module_instance = coder.opaque('uint32_t', '3');
+                        obj.module_instance = coder.opaque('uint32_T', '3');
                     case 4
-                        obj.module_instance = coder.opaque('uint32_t', '4');
+                        obj.module_instance = coder.opaque('uint32_T', '4');
                     case 5
-                        obj.module_instance = coder.opaque('uint32_t', '5');
+                        obj.module_instance = coder.opaque('uint32_T', '5');
                     case 6
-                        obj.module_instance = coder.opaque('uint32_t', '6');
+                        obj.module_instance = coder.opaque('uint32_T', '6');
                     case 7
-                        obj.module_instance = coder.opaque('uint32_t', '7');
+                        obj.module_instance = coder.opaque('uint32_T', '7');
                     case 8
-                        obj.module_instance = coder.opaque('uint32_t', '8');
+                        obj.module_instance = coder.opaque('uint32_T', '8');
                     case 9
-                        obj.module_instance = coder.opaque('uint32_t', '9');
+                        obj.module_instance = coder.opaque('uint32_T', '9');
                     case 10
-                        obj.module_instance = coder.opaque('uint32_t', '10');
+                        obj.module_instance = coder.opaque('uint32_T', '10');
                     case 11
-                        obj.module_instance = coder.opaque('uint32_t', '11');
+                        obj.module_instance = coder.opaque('uint32_T', '11');
                     case 12
-                        obj.module_instance = coder.opaque('uint32_t', '12');
+                        obj.module_instance = coder.opaque('uint32_T', '12');
                     case 13
-                        obj.module_instance = coder.opaque('uint32_t', '13');
+                        obj.module_instance = coder.opaque('uint32_T', '13');
                     case 14
-                        obj.module_instance = coder.opaque('uint32_t', '14');
+                        obj.module_instance = coder.opaque('uint32_T', '14');
                     case 15
-                        obj.module_instance = coder.opaque('uint32_t', '15');
+                        obj.module_instance = coder.opaque('uint32_T', '15');
                     case 16
-                        obj.module_instance = coder.opaque('uint32_t', '16');
+                        obj.module_instance = coder.opaque('uint32_T', '16');
                     case 17
-                        obj.module_instance = coder.opaque('uint32_t', '17');
+                        obj.module_instance = coder.opaque('uint32_T', '17');
                     case 18
-                        obj.module_instance = coder.opaque('uint32_t', '18');
+                        obj.module_instance = coder.opaque('uint32_T', '18');
                     case 19
-                        obj.module_instance = coder.opaque('uint32_t', '19');
+                        obj.module_instance = coder.opaque('uint32_T', '19');
                     case 20
-                        obj.module_instance = coder.opaque('uint32_t', '20');
+                        obj.module_instance = coder.opaque('uint32_T', '20');
                     case 21
-                        obj.module_instance = coder.opaque('uint32_t', '21');
+                        obj.module_instance = coder.opaque('uint32_T', '21');
                     case 22
-                        obj.module_instance = coder.opaque('uint32_t', '22');
+                        obj.module_instance = coder.opaque('uint32_T', '22');
                     case 23
-                        obj.module_instance = coder.opaque('uint32_t', '23');
+                        obj.module_instance = coder.opaque('uint32_T', '23');
                     case 24
-                        obj.module_instance = coder.opaque('uint32_t', '24');
+                        obj.module_instance = coder.opaque('uint32_T', '24');
                     case 25
-                        obj.module_instance = coder.opaque('uint32_t', '25');
+                        obj.module_instance = coder.opaque('uint32_T', '25');
                     case 26
-                        obj.module_instance = coder.opaque('uint32_t', '26');
+                        obj.module_instance = coder.opaque('uint32_T', '26');
                     case 27
-                        obj.module_instance = coder.opaque('uint32_t', '27');
+                        obj.module_instance = coder.opaque('uint32_T', '27');
                     case 28
-                        obj.module_instance = coder.opaque('uint32_t', '28');
+                        obj.module_instance = coder.opaque('uint32_T', '28');
                     case 29
-                        obj.module_instance = coder.opaque('uint32_t', '29');
+                        obj.module_instance = coder.opaque('uint32_T', '29');
                     case 30
-                        obj.module_instance = coder.opaque('uint32_t', '30');
+                        obj.module_instance = coder.opaque('uint32_T', '30');
                     case 31
-                        obj.module_instance = coder.opaque('uint32_t', '31');
+                        obj.module_instance = coder.opaque('uint32_T', '31');
                     otherwise
-                        obj.module_instance = coder.opaque('uint32_t', '0');
+                        obj.module_instance = coder.opaque('uint32_T', '0');
                 end
-                
-               
+
+
                 %Time-Base Module
 
                 if(isequal(obj.SpecifyTimerPeriod, 'Input Port'))
@@ -5874,24 +5903,24 @@ end
                 coder.ceval('epwm_timebase_setup', coder.ref(epwm_timebase_struct));
 
                 %Counter-Compare Module
-                
+
                 if(isequal(obj.SpecifyCMPAVia, 'Input Port'))
-                        coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, obj.CMPA_Initial_Value);     
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, obj.CMPA_Initial_Value);
                 else
-                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, obj.CMPAValue);
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, obj.CMPAValue);
                 end
                 if(isequal(obj.SpecifyCMPBVia, 'Input Port'))
-                        coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPBModule, obj.CMPB_Initial_Value);
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPBModule, obj.CMPB_Initial_Value);
                 else
                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPBModule, obj.CMPBValue);
                 end
                 if(isequal(obj.SpecifyCMPCVia, 'Input Port'))
-                       coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPCModule, obj.CMPC_Initial_Value);
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPCModule, obj.CMPC_Initial_Value);
                 else
                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPCModule, obj.CMPCValue);
                 end
                 if(isequal(obj.SpecifyCMPDVia, 'Input Port'))
-                        coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPDModule, obj.CMPD_Initial_Value);
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPDModule, obj.CMPD_Initial_Value);
                 else
                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPDModule, obj.CMPDValue);
                 end
@@ -5899,7 +5928,7 @@ end
                 epwm_countercompare_struct = struct('base', obj.baseaddr, 'counter_cmpa_module', uint16(obj.CounterCMPAModule), 'EnableGlobalLoadCMPA', obj.Enable_Global_Load_CMPA, 'GlobalLoadRegisterCMPA', uint16(obj.GlobalLoadRegisterCMPAEnum), 'EnableShadowLoadCMPA', obj.Enable_Shadow_Load_CMPA, 'ShadowAMode', uint16(obj.SHDWAMODEEnum), 'Enable_LinkCMPA', obj.Enable_LinkCounterCMPA, 'CMPACurrentLink', uint16(obj.ePWMLinkCMPAEnum), 'counter_cmpa_value', uint16(obj.CMPAValue), 'counter_cmpb_module', uint16(obj.CounterCMPBModule), 'EnableGlobalLoadCMPB', obj.Enable_Global_Load_CMPB, 'GlobalLoadRegisterCMPB', uint16(obj.GlobalLoadRegisterCMPBEnum), 'EnableShadowLoadCMPB', obj.Enable_Shadow_Load_CMPB, 'ShadowBMode', uint16(obj.SHDWBMODEEnum), 'Enable_LinkCMPB', obj.Enable_LinkCounterCMPB, 'CMPBCurrentLink', uint16(obj.ePWMLinkCMPBEnum), 'counter_cmpb_value', uint16(obj.CMPBValue), 'counter_cmpc_module', uint16(obj.CounterCMPCModule), 'EnableGlobalLoadCMPC', obj.Enable_Global_Load_CMPC, 'GlobalLoadRegisterCMPC', uint16(obj.GlobalLoadRegisterCMPCEnum), 'EnableShadowLoadCMPC', obj.Enable_Shadow_Load_CMPC, 'ShadowCMode', uint16(obj.SHDWCMODEEnum), 'Enable_LinkCMPC', obj.Enable_LinkCounterCMPC, 'CMPCCurrentLink', uint16(obj.ePWMLinkCMPCEnum), 'counter_cmpc_value', uint16(obj.CMPCValue), 'counter_cmpd_module', uint16(obj.CounterCMPDModule), 'EnableGlobalLoadCMPD', obj.Enable_Global_Load_CMPD, 'GlobalLoadRegisterCMPD', uint16(obj.GlobalLoadRegisterCMPDEnum), 'EnableShadowLoadCMPD', obj.Enable_Shadow_Load_CMPD, 'ShadowDMode', uint16(obj.SHDWDMODEEnum), 'Enable_LinkCMPD', obj.Enable_LinkCounterCMPD, 'CMPDCurrentLink', uint16(obj.ePWMLinkCMPDEnum), 'counter_cmpd_value', uint16(obj.CMPDValue));
                 coder.cstructname(epwm_countercompare_struct, 'CounterCompareStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
                 coder.ceval('epwm_counter_compare_setup', coder.ref(epwm_countercompare_struct));
-                
+
                 %Action Qualifier
                 epwm_actionqualifier_struct = struct('base', obj.baseaddr, 'Enable_softwareForceGlobalLoad', obj.Enable_Software_Force_Global_Load, 'GlobalLoadRegisterContSWForce', uint16(obj.ContSWForceGlobalLoadRegisterEnum), 'cont_force_shadow_mode', uint16(obj.SoftwareForceShadowModeEnum), 'AQ_T1_TriggerSource', uint16(obj.T1TriggerSourceEnum), 'AQ_T2_TriggerSource', uint16(obj.T2TriggerSourceEnum), 'Enable_ePWMXAGlobalLoad', obj.EnableePWMXAGlobalLoad, 'ePWMXAGlobalLoadRegister', uint16(obj.ePWMXAGlobalLoadRegisterEnum), 'Enable_ePWMXAShadowMode', obj.Enable_ePWMXA_Shadow_Mode, 'AQ_ModuleA', uint16(obj.AQ_ModuleA), 'ePWMXAShadowLoadEvent', uint16(obj.ePWMXAShadowLoadEventEnum), 'ePWMXA_OneTimeSWForceAction', uint16(obj.ePWMXAOneTimeSWForceActionEnum), 'ePWMXA_ContSWForceAction', uint16(obj.ePWMXAContinuousSWForceActionEnum), 'ePWMXA_TbctrZero', uint16(obj.ePWMXATbctrZeroEnum), 'ePWMXA_TbctrPrd', uint16(obj.ePWMXATbctrPrdEnum), 'ePWMXA_TbctrCMPAUp', uint16(obj.ePWMXATbctrCMPAUpEnum), 'ePWMXA_TbctrCMPADown', uint16(obj.ePWMXATbctrCMPADownEnum), 'ePWMXA_TbctrCMPBUp', uint16(obj.ePWMXATbctrCMPBUpEnum), 'ePWMXA_TbctrCMPBDown', uint16(obj.ePWMXATbctrCMPBDownEnum), 'ePWMXA_TbctrT1Up', uint16(obj.ePWMXAT1UpEnum), 'ePWMXA_TbctrT1Down', uint16(obj.ePWMXAT1DownEnum), 'ePWMXA_TbctrT2Up', uint16(obj.ePWMXAT2UpEnum), 'ePWMXA_TbctrT2Down', uint16(obj.ePWMXAT2DownEnum), 'Enable_ePWMXBGlobalLoad', obj.EnableePWMXBGlobalLoad, 'ePWMXBGlobalLoadRegister', uint16(obj.ePWMXBGlobalLoadRegisterEnum), 'Enable_ePWMXBShadowMode', obj.Enable_ePWMXB_Shadow_Mode, 'AQ_ModuleB', uint16(obj.AQ_ModuleB), 'ePWMXBShadowLoadEvent', uint16(obj.ePWMXBShadowLoadEventEnum), 'ePWMXB_OneTimeSWForceAction', uint16(obj.ePWMXBOneTimeSWForceActionEnum), 'ePWMXB_ContSWForceAction', uint16(obj.ePWMXBContinuousSWForceActionEnum), 'ePWMXB_TbctrZero', uint16(obj.ePWMXBTbctrZeroEnum), 'ePWMXB_TbctrPrd', uint16(obj.ePWMXBTbctrPrdEnum), 'ePWMXB_TbctrCMPAUp', uint16(obj.ePWMXBTbctrCMPAUpEnum), 'ePWMXB_TbctrCMPADown', uint16(obj.ePWMXBTbctrCMPADownEnum), 'ePWMXB_TbctrCMPBUp', uint16(obj.ePWMXBTbctrCMPBUpEnum), 'ePWMXB_TbctrCMPBDown', uint16(obj.ePWMXBTbctrCMPBDownEnum), 'ePWMXB_TbctrT1Up', uint16(obj.ePWMXBT1UpEnum), 'ePWMXB_TbctrT1Down', uint16(obj.ePWMXBT1DownEnum), 'ePWMXB_TbctrT2Up', uint16(obj.ePWMXBT2UpEnum), 'ePWMXB_TbctrT2Down', uint16(obj.ePWMXBT2DownEnum));
                 coder.cstructname(epwm_actionqualifier_struct, 'ActionQualifierStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
@@ -5909,11 +5938,11 @@ end
                 epwm_tripzone_struct = struct('base', obj.baseaddr, 'advanced_epwm_tripzone_actions', obj.Use_Advanced_EPWM_Trip_Zone_Actions, 'TZB_D', uint16(obj.TZBDEventEnum) , 'TZB_U', uint16(obj.TZBUEventEnum) , 'TZA_D', uint16(obj.TZADEventEnum) , 'TZA_U', uint16(obj.TZAUEventEnum) , 'DCAEVT1_U', uint16(obj.DCAEVT1UEventEnum) , 'DCAEVT1_D', uint16(obj.DCAEVT1DEventEnum) , 'DCAEVT2_U', uint16(obj.DCAEVT2UEventEnum) , 'DCAEVT2_D', uint16(obj.DCAEVT2DEventEnum) ,'DCBEVT1_U', uint16(obj.DCBEVT1UEventEnum), 'DCBEVT1_D', uint16(obj.DCBEVT1DEventEnum) , 'DCBEVT2_U', uint16(obj.DCBEVT2UEventEnum) , 'DCBEVT2_D', uint16(obj.DCBEVT2DEventEnum) , 'TZA_Event', uint16(obj.TZAEventEnum) , 'TZB_Event', uint16(obj.TZBEventEnum) , 'DCAEVT1_Event', uint16(obj.DCAEVT1EventEnum) , 'DCAEVT2_Event', uint16(obj.DCAEVT2EventEnum) , 'DCBEVT1_Event', uint16(obj.DCBEVT1EventEnum), 'DCBEVT2_Event', uint16(obj.DCBEVT2EventEnum), 'enable_EPWM_TZ_SIGNAL_OSHT1', obj.One_Shot_TZ1, 'enable_EPWM_TZ_SIGNAL_OSHT2', obj.One_Shot_TZ2, 'enable_EPWM_TZ_SIGNAL_OSHT3', obj.One_Shot_TZ3, 'enable_EPWM_TZ_SIGNAL_OSHT4', obj.One_Shot_TZ4, 'enable_EPWM_TZ_SIGNAL_OSHT5', obj.One_Shot_TZ5, 'enable_EPWM_TZ_SIGNAL_OSHT6', obj.One_Shot_TZ6, 'enable_EPWM_TZ_SIGNAL_DCAEVT1', obj.One_Shot_DCAEVT1, 'enable_EPWM_TZ_SIGNAL_DCBEVT1', obj.One_Shot_DCBEVT1, 'enable_EPWM_TZ_SIGNAL_CBC1', obj.TZ1_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_CBC2', obj.TZ2_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_CBC3', obj.TZ3_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_CBC4', obj.TZ4_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_CBC5', obj.TZ5_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_CBC6', obj.TZ6_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_DCAEVT2', obj.DCAEVT2_Cycle_By_Cycle, 'enable_EPWM_TZ_SIGNAL_DCBEVT2', obj.DCBEVT2_Cycle_By_Cycle, 'CBC_Clear_Event', uint16(obj.CBCLatchClearSignalEnum), 'CBC_interrupt', obj.Trip_Zones_Cycle_By_Cycle_interrupt, 'OneShot_interrupt', obj.Trip_Zones_One_Shot_interrupt, 'DCAEVT1_interrupt', obj.Digital_CompareA_Event1_interrupt, 'DCAEVT2_interrupt', obj.Digital_CompareA_Event2_interrupt, 'DCBEVT1_interrupt', obj.Digital_CompareB_Event1_interrupt, 'DCBEVT2_interrupt', obj.Digital_CompareB_Event2_interrupt);
                 coder.cstructname(epwm_tripzone_struct, 'TripZoneStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
                 coder.ceval('epwm_trip_zone_setup', coder.ref(epwm_tripzone_struct));
-                
+
                 %Digital Compare
                 epwm_digitalcompare_struct = struct('base', obj.baseaddr, 'DCFilter_InputEventSource', uint16(obj.DCFilterInputEventSourceEnum), 'EnableBlankingWindow', obj.Blanking_Window_Usage, 'BWStartEvent', uint16(obj.BlankingWindowStartEventEnum), 'Enable_MixedEvent_TBCTRZero', obj.BlankingWindow_MixedEvent_TBCTRZero, 'Enable_MixedEvent_TBCTRPeriod', obj.BlankingWindow_MixedEvent_TBCTRPrd, 'Enable_MixedEvent_TBCTRCMPAIncreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPA_Inc, 'Enable_MixedEvent_TBCTRCMPADecreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPA_Dec, 'Enable_MixedEvent_TBCTRCMPBIncreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPB_Inc, 'Enable_MixedEvent_TBCTRCMPBDecreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPB_Dec, 'Enable_MixedEvent_TBCTRCMPCIncreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPC_Inc, 'Enable_MixedEvent_TBCTRCMPCDecreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPC_Dec, 'Enable_MixedEvent_TBCTRCMPDIncreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPD_Inc, 'Enable_MixedEvent_TBCTRCMPDDecreasing', obj.BlankingWindow_MixedEvent_TBCTRCMPD_Dec, 'BW_Offset', obj.Blanking_Window_Offset, 'BW_Length', obj.Blanking_Window_Length, 'Enable_InvertBW', obj.Invert_Blanking_Window, 'Enable_DCCounterCapture', obj.Enable_DC_Counter_Capture, 'Enable_ShadowMode', obj.Enable_Counter_Capture_Shadow_Mode, 'Enable_EdgeFilter', obj.Use_Edge_Filter, 'edgeMode', uint16(obj.EdgeFilterModeEnum), 'edgeCount', uint16(obj.EdgeFilterEdgeCountEnum), 'Enable_EdgeFilterValleyCapture', obj.Enable_Edge_Filter_Valley_Capture, 'trigger', uint16(obj.EdgeFilterCounterCaptureSignalEnum), 'startCount', uint16(obj.StartValleyCaptureEnum), 'stopCount', uint16(obj.StopValleyCaptureEnum), 'selectDelayedOutputEdgeFilter', obj.Select_Delayed_Output_of_Edge_Filter, 'DelayOffset', obj.Software_Valley_Delay_Value, 'delayMode', uint16(obj.ValleyDelayDividerEnum), 'TripInputDCAH', uint16(obj.DCAHighEnum), 'TripInputDCAL', uint16(obj.DCALowEnum), 'Compare1A_Condition', uint16(obj.DCOutput1AConditionEnum), 'Compare2A_Condition', uint16(obj.DCOutput2AConditionEnum), 'Enable_ADCSOCDCAEVT1', obj.ADC_SOC_Generate_DCAEVT1, 'Enable_SYNCOUTDCAEVT1', obj.SYNCOUT_Generate_DCAEVT1, 'SynchModeDCAEVT1', uint16(obj.SynchModeDCAEVT1Enum), 'SignalSourceDCAEVT1',uint16(obj.SignalSourceDCAEVT1Enum), 'CBCLatchModeDCAEVT1', uint16(obj.CBCLatchModeDCAEVT1Enum), 'CBCLatchClearDCAEVT1', uint16(obj.CBCLatchClearEventDCAEVT1Enum), 'SynchModeDCAEVT2', uint16(obj.SynchModeDCAEVT2Enum), 'SignalSourceDCAEVT2', uint16(obj.SignalSourceDCAEVT2Enum), 'CBCLatchModeDCAEVT2', uint16(obj.CBCLatchModeDCAEVT2Enum), 'CBCLatchClearDCAEVT2', uint16(obj.CBCLatchClearEventDCAEVT2Enum), 'TripInputDCBH', uint16(obj.DCBHighEnum), 'TripInputDCBL', uint16(obj.DCBLowEnum), 'Compare1B_Condition', uint16(obj.DCOutput1BConditionEnum), 'Compare2B_Condition', uint16(obj.DCOutput2BConditionEnum), 'Enable_ADCSOCDCBEVT1', obj.ADC_SOC_Generate_DCBEVT1, 'Enable_SYNCOUTDCBEVT1', obj.SYNCOUT_Generate_DCBEVT1, 'SynchModeDCBEVT1', uint16(obj.SynchModeDCBEVT1Enum), 'SignalSourceDCBEVT1', uint16(obj.SignalSourceDCBEVT1Enum), 'CBCLatchModeDCBEVT1', uint16(obj.CBCLatchModeDCBEVT1Enum), 'CBCLatchClearDCBEVT1', uint16(obj.CBCLatchClearEventDCBEVT1Enum), 'SynchModeDCBEVT2', uint16(obj.SynchModeDCBEVT2Enum), 'SignalSourceDCBEVT2',uint16(obj.SignalSourceDCBEVT2Enum), 'CBCLatchModeDCBEVT2',uint16(obj.CBCLatchModeDCBEVT2Enum), 'CBCLatchClearDCBEVT2', uint16(obj.CBCLatchClearEventDCBEVT2Enum), 'Enable_Edge_Detection', obj.Use_Event_Detection, 'Capture_Input', uint16(obj.Capture_InputEnum), 'Invert_Capture_Input_Polarity', uint8(obj.Invert_Capture_Input_PolarityEnum), 'Capture_Gate', uint16(obj.Capture_gateEnum), 'Capture_Gate_Polarity_Sel', uint8(obj.Capture_gate_polarity_selectEnum), 'Capture_Input_Trip1', obj.Combinational_capture_input_Trip1, 'Capture_Input_Trip2', obj.Combinational_capture_input_Trip2, 'Capture_Input_Trip3', obj.Combinational_capture_input_Trip3, 'Capture_Input_Trip4', obj.Combinational_capture_input_Trip4, 'Capture_Input_Trip5', obj.Combinational_capture_input_Trip5, 'Capture_Input_Trip6', obj.Combinational_capture_input_Trip6, 'Capture_Input_Trip7', obj.Combinational_capture_input_Trip7, 'Capture_Input_Trip8', obj.Combinational_capture_input_Trip8, 'Capture_Input_Trip9', obj.Combinational_capture_input_Trip9, 'Capture_Input_Trip10', obj.Combinational_capture_input_Trip10, 'Capture_Input_Trip11', obj.Combinational_capture_input_Trip11, 'Capture_Input_Trip12', obj.Combinational_capture_input_Trip12, 'Capture_Input_Trip13', obj.Combinational_capture_input_Trip13, 'Capture_Input_Trip14', obj.Combinational_capture_input_Trip14, 'Capture_Input_Trip15', obj.Combinational_capture_input_Trip15, 'Capture_Gate_Trip1', obj.Combinational_capture_gate_Trip1, 'Capture_Gate_Trip2', obj.Combinational_capture_gate_Trip2, 'Capture_Gate_Trip3', obj.Combinational_capture_gate_Trip3, 'Capture_Gate_Trip4', obj.Combinational_capture_gate_Trip4, 'Capture_Gate_Trip5', obj.Combinational_capture_gate_Trip5, 'Capture_Gate_Trip6', obj.Combinational_capture_gate_Trip6, 'Capture_Gate_Trip7', obj.Combinational_capture_gate_Trip7, 'Capture_Gate_Trip8', obj.Combinational_capture_gate_Trip8, 'Capture_Gate_Trip9', obj.Combinational_capture_gate_Trip9, 'Capture_Gate_Trip10', obj.Combinational_capture_gate_Trip10, 'Capture_Gate_Trip11', obj.Combinational_capture_gate_Trip11, 'Capture_Gate_Trip12', obj.Combinational_capture_gate_Trip12, 'Capture_Gate_Trip13', obj.Combinational_capture_gate_Trip13, 'Capture_Gate_Trip14', obj.Combinational_capture_gate_Trip14, 'Capture_Gate_Trip15', obj.Combinational_capture_gate_Trip15, 'DCAHighCombTrip1', obj.DCAHigh_CombTrip1_Input, 'DCAHighCombTrip2', obj.DCAHigh_CombTrip2_Input, 'DCAHighCombTrip3', obj.DCAHigh_CombTrip3_Input, 'DCAHighCombTrip4', obj.DCAHigh_CombTrip4_Input, 'DCAHighCombTrip5', obj.DCAHigh_CombTrip5_Input, 'DCAHighCombTrip6', obj.DCAHigh_CombTrip6_Input, 'DCAHighCombTrip7', obj.DCAHigh_CombTrip7_Input, 'DCAHighCombTrip8', obj.DCAHigh_CombTrip8_Input, 'DCAHighCombTrip9', obj.DCAHigh_CombTrip9_Input, 'DCAHighCombTrip10', obj.DCAHigh_CombTrip10_Input, 'DCAHighCombTrip11', obj.DCAHigh_CombTrip11_Input, 'DCAHighCombTrip12', obj.DCAHigh_CombTrip12_Input, 'DCAHighCombTrip13', obj.DCAHigh_CombTrip13_Input, 'DCAHighCombTrip14', obj.DCAHigh_CombTrip14_Input, 'DCAHighCombTrip15', obj.DCAHigh_CombTrip15_Input, 'DCALowCombTrip1', obj.DCALow_CombTrip1_Input, 'DCALowCombTrip2', obj.DCALow_CombTrip2_Input, 'DCALowCombTrip3', obj.DCALow_CombTrip3_Input, 'DCALowCombTrip4', obj.DCALow_CombTrip4_Input, 'DCALowCombTrip5', obj.DCALow_CombTrip5_Input, 'DCALowCombTrip6', obj.DCALow_CombTrip6_Input, 'DCALowCombTrip7', obj.DCALow_CombTrip7_Input, 'DCALowCombTrip8', obj.DCALow_CombTrip8_Input, 'DCALowCombTrip9', obj.DCALow_CombTrip9_Input, 'DCALowCombTrip10', obj.DCALow_CombTrip10_Input, 'DCALowCombTrip11', obj.DCALow_CombTrip11_Input, 'DCALowCombTrip12', obj.DCALow_CombTrip12_Input, 'DCALowCombTrip13', obj.DCALow_CombTrip13_Input, 'DCALowCombTrip14', obj.DCALow_CombTrip14_Input, 'DCALowCombTrip15', obj.DCALow_CombTrip15_Input, 'DCBHighCombTrip1', obj.DCBHigh_CombTrip1_Input, 'DCBHighCombTrip2', obj.DCBHigh_CombTrip2_Input, 'DCBHighCombTrip3', obj.DCBHigh_CombTrip3_Input, 'DCBHighCombTrip4', obj.DCBHigh_CombTrip4_Input, 'DCBHighCombTrip5', obj.DCBHigh_CombTrip5_Input, 'DCBHighCombTrip6', obj.DCBHigh_CombTrip6_Input, 'DCBHighCombTrip7', obj.DCBHigh_CombTrip7_Input, 'DCBHighCombTrip8', obj.DCBHigh_CombTrip8_Input, 'DCBHighCombTrip9', obj.DCBHigh_CombTrip9_Input, 'DCBHighCombTrip10', obj.DCBHigh_CombTrip10_Input, 'DCBHighCombTrip11', obj.DCBHigh_CombTrip11_Input, 'DCBHighCombTrip12', obj.DCBHigh_CombTrip12_Input, 'DCBHighCombTrip13', obj.DCBHigh_CombTrip13_Input, 'DCBHighCombTrip14', obj.DCBHigh_CombTrip14_Input, 'DCBHighCombTrip15', obj.DCBHigh_CombTrip15_Input, 'DCBLowCombTrip1', obj.DCBLow_CombTrip1_Input, 'DCBLowCombTrip2', obj.DCBLow_CombTrip2_Input, 'DCBLowCombTrip3', obj.DCBLow_CombTrip3_Input, 'DCBLowCombTrip4', obj.DCBLow_CombTrip4_Input, 'DCBLowCombTrip5', obj.DCBLow_CombTrip5_Input, 'DCBLowCombTrip6', obj.DCBLow_CombTrip6_Input, 'DCBLowCombTrip7', obj.DCBLow_CombTrip7_Input, 'DCBLowCombTrip8', obj.DCBLow_CombTrip8_Input, 'DCBLowCombTrip9', obj.DCBLow_CombTrip9_Input, 'DCBLowCombTrip10', obj.DCBLow_CombTrip10_Input, 'DCBLowCombTrip11', obj.DCBLow_CombTrip11_Input, 'DCBLowCombTrip12', obj.DCBLow_CombTrip12_Input, 'DCBLowCombTrip13', obj.DCBLow_CombTrip13_Input, 'DCBLowCombTrip14', obj.DCBLow_CombTrip14_Input, 'DCBLowCombTrip15', obj.DCBLow_CombTrip15_Input);
                 coder.cstructname(epwm_digitalcompare_struct, 'DigitalCompareStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
-                coder.ceval('epwm_digital_compare_setup', coder.ref(epwm_digitalcompare_struct));                                                                                                                                                                                                                                              
+                coder.ceval('epwm_digital_compare_setup', coder.ref(epwm_digitalcompare_struct));
 
                 %Deadband
                 epwm_deadband_struct = struct('base', obj.baseaddr, 'RisingEdgeDelayInput', uint16(obj.RisingEdgeDelayInputEnum), 'FallingEdgeDelayInput', uint16(obj.FallingEdgeDelayInputEnum), 'RED_DeadBandPolarity', uint16(obj.RisingEdgeDelayPolarityEnum), 'FED_DeadBandPolarity', uint16(obj.FallingEdgeDelayPolarityEnum), 'Enable_RisingEdgeDelay', obj.Enable_Rising_Edge_Delay, 'Rising_Edge_Delay_Value', obj.Rising_Edge_Delay_Value, 'Enable_FallingEdgeDelay', obj.Enable_Falling_Edge_Delay, 'Falling_Edge_Delay_Value', obj.Falling_Edge_Delay_Value, 'Swap_Output_ePWMXA', obj.Swap_Output_for_EPWMxA, 'Swap_Output_ePWMXB', obj.Swap_Output_for_EPWMxB, 'Enable_DeadbandControlGlobalLoad', obj.Enable_Deadband_Control_Global_Load, 'DeadbandGlobalLoadRegister', uint16(obj.DeadbandGlobalLoadEnum), 'Enable_DeadbandControlShadowMode', obj.EnableDeadbandControlShadowMode, 'DeadbandLoadMode', uint16(obj.DeadbandControlShadowModeEnum), 'Enable_REDGlobalLoad', obj.Enable_RED_Global_Load, 'REDGlobalLoadRegister', uint16(obj.REDGlobalLoadRegisterEnum), 'Enable_REDShadowMode', obj.Enable_RED_Shadow_Mode, 'RisingEdgeLoadMode', uint16(obj.REDShadowLoadEventEnum), 'Enable_FEDGlobalLoad', obj.Enable_FED_Global_Load, 'FEDGlobalLoadRegister', uint16(obj.FEDGlobalLoadRegisterEnum), 'Enable_FEDShadowMode', obj.Enable_FED_Shadow_Mode, 'FallingEdgeLoadMode', uint16(obj.FEDShadowLoadEventEnum), 'DeadBandClockRate', uint16(obj.DeadBandCounterClockRateEnum));
@@ -5924,108 +5953,108 @@ end
                 epwm_chopper_struct = struct('base', obj.baseaddr, 'UseChopper', obj.Use_Chopper, 'DutyCycle', uint16(obj.ChopperDutyCycleEnum), 'freqDiv', uint16(obj.ChopperFrequencyEnum), 'FirstPulseWidth', uint16(obj.ChopperFirstPulseWidthEnum));
                 coder.cstructname(epwm_chopper_struct, 'ChopperStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
                 coder.ceval('epwm_chopper_setup', coder.ref(epwm_chopper_struct));
-               
+
                 %Event Trigger
                 epwm_eventtrigger_struct = struct('base', obj.baseaddr, 'Enable_EPWMInterrupt', obj.Enable_EPWM_Interrupt, 'InterruptEventSource', uint16(obj.InterruptEventSourcesEnum), 'Enable_EventMixedSourceTbctrZero', obj.EventTrigger_MixedEvent_TBCTRZero, 'Enable_EventMixedSourceTbctrPeriod', obj.EventTrigger_MixedEvent_TBCTRPrd, 'Enable_EventMixedSourceTbctrCMPAInc', obj.EventTrigger_MixedEvent_TBCTRCMPA_Inc, 'Enable_EventMixedSourceTbctrCMPADec', obj.EventTrigger_MixedEvent_TBCTRCMPA_Dec, 'Enable_EventMixedSourceTbctrCMPBInc', obj.EventTrigger_MixedEvent_TBCTRCMPB_Inc, 'Enable_EventMixedSourceTbctrCMPBDec', obj.EventTrigger_MixedEvent_TBCTRCMPB_Dec, 'Enable_EventMixedSourceTbctrCMPCInc', obj.EventTrigger_MixedEvent_TBCTRCMPC_Inc, 'Enable_EventMixedSourceTbctrCMPCDec', obj.EventTrigger_MixedEvent_TBCTRCMPC_Dec, 'Enable_EventMixedSourceTbctrCMPDInc', obj.EventTrigger_MixedEvent_TBCTRCMPD_Inc, 'Enable_EventMixedSourceTbctrCMPDDec', obj.EventTrigger_MixedEvent_TBCTRCMPD_Dec, 'Enable_EventMixedSourceDCxEVT1', obj.EventTrigger_MixedEvent_DCxEVT1, 'eventCount', uint16(obj.InterruptEventCountEnum), 'Enable_InterruptEventCountInitialValue', obj.Enable_Interrupt_Event_Count_Initial_Value, 'EventCountInitValue', uint16(obj.InterruptEventCountInitialValueEnum), 'SOCATriggerEnable', obj.SOCA_Trigger_Enable, 'SOCASource', uint16(obj.SOCATriggerSourceEnum), 'Enable_SOCAMixedSourceTbctrZero', obj.SOCATrigger_MixedEvent_TBCTRZero, 'Enable_SOCAMixedSourceTbctrPeriod', obj.SOCATrigger_MixedEvent_TBCTRPrd, 'Enable_SOCAMixedSourceTbctrCMPAInc', obj.SOCATrigger_MixedEvent_TBCTRCMPA_Inc, 'Enable_SOCAMixedSourceTbctrCMPADec', obj.SOCATrigger_MixedEvent_TBCTRCMPA_Dec, 'Enable_SOCAMixedSourceTbctrCMPBInc', obj.SOCATrigger_MixedEvent_TBCTRCMPB_Inc, 'Enable_SOCAMixedSourceTbctrCMPBDec', obj.SOCATrigger_MixedEvent_TBCTRCMPB_Dec, 'Enable_SOCAMixedSourceTbctrCMPCInc', obj.SOCATrigger_MixedEvent_TBCTRCMPC_Inc, 'Enable_SOCAMixedSourceTbctrCMPCDec', obj.SOCATrigger_MixedEvent_TBCTRCMPC_Dec, 'Enable_SOCAMixedSourceTbctrCMPDInc', obj.SOCATrigger_MixedEvent_TBCTRCMPD_Inc, 'Enable_SOCAMixedSourceTbctrCMPDDec', obj.SOCATrigger_MixedEvent_TBCTRCMPD_Dec, 'Enable_SOCAMixedSourceDCxEVT1', obj.SOCATrigger_MixedEvent_DCxEVT1, 'SOCA_TriggerEventCount', uint16(obj.SOCATriggerEventCountEnum), 'Enable_SOCATriggerEventCountInit', obj.SOCA_Trigger_Event_Count_Init_Enable, 'SOCATriggerInitValue', uint16(obj.SOCATriggerEventCountInitValueEnum), 'SOCA_ForceInterruptEvent', obj.Force_SOCA_Trigger_Event_Count, 'SOCBTriggerEnable', obj.SOCB_Trigger_Enable, 'SOCBSource', uint16(obj.SOCBTriggerSourceEnum), 'Enable_SOCBMixedSourceTbctrZero', obj.SOCBTrigger_MixedEvent_TBCTRZero, 'Enable_SOCBMixedSourceTbctrPeriod', obj.SOCBTrigger_MixedEvent_TBCTRPrd, 'Enable_SOCBMixedSourceTbctrCMPAInc', obj.SOCBTrigger_MixedEvent_TBCTRCMPA_Inc, 'Enable_SOCBMixedSourceTbctrCMPADec', obj.SOCBTrigger_MixedEvent_TBCTRCMPA_Dec, 'Enable_SOCBMixedSourceTbctrCMPBInc', obj.SOCBTrigger_MixedEvent_TBCTRCMPB_Inc, 'Enable_SOCBMixedSourceTbctrCMPBDec', obj.SOCBTrigger_MixedEvent_TBCTRCMPB_Dec, 'Enable_SOCBMixedSourceTbctrCMPCInc', obj.SOCBTrigger_MixedEvent_TBCTRCMPC_Inc, 'Enable_SOCBMixedSourceTbctrCMPCDec', obj.SOCBTrigger_MixedEvent_TBCTRCMPC_Dec, 'Enable_SOCBMixedSourceTbctrCMPDInc', obj.SOCBTrigger_MixedEvent_TBCTRCMPD_Inc, 'Enable_SOCBMixedSourceTbctrCMPDDec',obj.SOCBTrigger_MixedEvent_TBCTRCMPD_Dec, 'Enable_SOCBMixedSourceDCxEVT1', obj.SOCBTrigger_MixedEvent_DCxEVT1, 'SOCB_TriggerEventCount', uint16(obj.SOCBTriggerEventCountEnum), 'Enable_SOCBTriggerEventCountInit', obj.SOCB_Trigger_Event_Count_Init_Enable, 'SOCBTriggerInitValue', uint16(obj.SOCBTriggerEventCountInitValueEnum), 'SOCB_ForceInterruptEvent', obj.Force_SOCB_Trigger_Event_Count, 'Enable_RisingEdgeDelay', obj.Enable_Rising_Edge_Delay);
                 coder.cstructname(epwm_eventtrigger_struct, 'EventTriggerStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
                 coder.ceval('epwm_event_trigger_setup', coder.ref(epwm_eventtrigger_struct));
-              
+
                 %HRPWM
                 epwm_hrpwm_struct = struct('base', obj.baseaddr, 'Enable_HRPWMSupport', obj.Enable_HRPWM_Support, 'Enable_AutomaticHRMSTEPScaling', obj.Enable_Automatic_HRMSTEP_Scaling, 'ControlModeChannelA', uint16(obj.ControlModeChannelAEnum), 'ControlModeChannelB', uint16(obj.ControlModeChannelBEnum), 'hrPhaseCount', obj.HRPWM_High_Resolution_Phase, 'HRPWMSyncSource', uint16(obj.HRPWMSyncSourceEnum), 'HighResolutionPhaseEnable', obj.High_Resolution_Phase_Load_Enable, 'ChannelAEdgeMode', uint16(obj.HRPWMChannelAEdgeModeEnum), 'HighResolutionCMPA', obj.High_Resolution_CMPA, 'CMPAHRLoadEvent', uint16(obj.CMPAHRShadowToActiveLoadEventEnum), 'ChannelBEdgeMode', uint16(obj.HRPWMChannelBEdgeModeEnum), 'HighResolutionCMPB', obj.High_Resolution_CMPB, 'CMPBHRLoadEvent', uint16(obj.CMPBHRShadowToActiveLoadEventEnum), 'Enable_HRPWMHighResolutionPeriodLoad', obj.HRPWM_High_Resolution_Period_Enable, 'hrPeriodCount', obj.HRPWM_High_Resolution_Period, 'DeadbandEdgeMode', uint16(obj.HRPWMDeadbandEdgeModeEnum), 'hrREDDelay', obj.HRPWM_High_Resolution_RED, 'REDLoadMode', uint16(obj.ShadowActiveLoadDBREDHREnum), 'Swap_AB_Outputs', obj.Swap_A_B_Outputs, 'EPWMxBOutputPath', uint16(obj.EPWMxBOutputSelectEnum), 'hrFEDDelay', obj.HRPWM_High_Resolution_FED, 'FEDLoadMode', uint16(obj.ShadowActiveLoadDBFEDHREnum), 'Enable_SFOLibrary', obj.Enable_SFO, 'MEP_SCALE', int16(obj.MEP_Scale));
                 coder.cstructname(epwm_hrpwm_struct, 'HRPWMStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
                 coder.ceval('epwm_hrpwm_setup', coder.ref(epwm_hrpwm_struct));
-                
+
                 %XCMP
                 if(obj.Enable_XCMP_Mode)
                     if(isequal(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, obj.XCMP1_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, obj.XCMP2_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, obj.XCMP3_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, obj.XCMP4_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, obj.XCMP5_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, obj.XCMP6_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, obj.XCMP7_Active_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, obj.XCMP8_Active_Initial);
-                   else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, obj.XCMP1_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, obj.XCMP2_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, obj.XCMP3_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, obj.XCMP4_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, obj.XCMP5_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, obj.XCMP6_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, obj.XCMP7_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, obj.XCMP8_Active);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, obj.XCMP1_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, obj.XCMP2_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, obj.XCMP3_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, obj.XCMP4_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, obj.XCMP5_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, obj.XCMP6_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, obj.XCMP7_Active_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, obj.XCMP8_Active_Initial);
+                    else
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, obj.XCMP1_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, obj.XCMP2_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, obj.XCMP3_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, obj.XCMP4_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, obj.XCMP5_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, obj.XCMP6_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, obj.XCMP7_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, obj.XCMP8_Active);
+
                     end
                 end
                 if(obj.Enable_XCMP_Mode && (obj.Shadow_LevelEnum >= 1))
                     if(isequal(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, obj.XCMP1_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, obj.XCMP2_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, obj.XCMP3_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, obj.XCMP4_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, obj.XCMP5_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, obj.XCMP6_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, obj.XCMP7_SHADOW1_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, obj.XCMP8_SHADOW1_Initial);
-                           
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, obj.XCMP1_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, obj.XCMP2_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, obj.XCMP3_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, obj.XCMP4_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, obj.XCMP5_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, obj.XCMP6_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, obj.XCMP7_SHADOW1_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, obj.XCMP8_SHADOW1_Initial);
+
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, obj.XCMP1_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, obj.XCMP2_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, obj.XCMP3_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, obj.XCMP4_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, obj.XCMP5_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, obj.XCMP6_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, obj.XCMP7_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, obj.XCMP8_SHADOW1);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, obj.XCMP1_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, obj.XCMP2_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, obj.XCMP3_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, obj.XCMP4_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, obj.XCMP5_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, obj.XCMP6_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, obj.XCMP7_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, obj.XCMP8_SHADOW1);
+
                     end
                 end
 
                 if(obj.Enable_XCMP_Mode && (obj.Shadow_LevelEnum >= 2))
                     if(isequal(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, obj.XCMP1_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, obj.XCMP2_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, obj.XCMP3_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, obj.XCMP4_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, obj.XCMP5_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, obj.XCMP6_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, obj.XCMP7_SHADOW2_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, obj.XCMP8_SHADOW2_Initial);
-                           
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, obj.XCMP1_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, obj.XCMP2_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, obj.XCMP3_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, obj.XCMP4_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, obj.XCMP5_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, obj.XCMP6_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, obj.XCMP7_SHADOW2_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, obj.XCMP8_SHADOW2_Initial);
+
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, obj.XCMP1_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, obj.XCMP2_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, obj.XCMP3_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, obj.XCMP4_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, obj.XCMP5_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, obj.XCMP6_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, obj.XCMP7_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, obj.XCMP8_SHADOW2);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, obj.XCMP1_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, obj.XCMP2_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, obj.XCMP3_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, obj.XCMP4_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, obj.XCMP5_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, obj.XCMP6_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, obj.XCMP7_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, obj.XCMP8_SHADOW2);
+
                     end
                 end
 
                 if(obj.Enable_XCMP_Mode && (obj.Shadow_LevelEnum >= 3))
                     if(isequal(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, obj.XCMP1_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, obj.XCMP2_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, obj.XCMP3_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, obj.XCMP4_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, obj.XCMP5_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, obj.XCMP6_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, obj.XCMP7_SHADOW3_Initial);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, obj.XCMP8_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, obj.XCMP1_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, obj.XCMP2_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, obj.XCMP3_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, obj.XCMP4_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, obj.XCMP5_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, obj.XCMP6_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, obj.XCMP7_SHADOW3_Initial);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, obj.XCMP8_SHADOW3_Initial);
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, obj.XCMP1_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, obj.XCMP2_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, obj.XCMP3_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, obj.XCMP4_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, obj.XCMP5_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, obj.XCMP6_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, obj.XCMP7_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, obj.XCMP8_SHADOW3);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, obj.XCMP1_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, obj.XCMP2_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, obj.XCMP3_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, obj.XCMP4_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, obj.XCMP5_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, obj.XCMP6_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, obj.XCMP7_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, obj.XCMP8_SHADOW3);
+
                     end
                 end
 
@@ -6034,16 +6063,16 @@ end
                 coder.ceval('epwm_xcmp_setup', coder.ref(epwm_xcmp_struct));
             end
         end
-        
-        
-        function stepImpl(obj, varargin)  %#ok<INUSD>
 
-           if isempty(coder.target)
-            % Place simulation output code here 
-           else
-            % Call C-function implementing device output
-            %coder.ceval('sink_output',u);
-                
+
+        function stepImpl(obj, varargin)
+
+            if isempty(coder.target)
+                % Place simulation output code here
+            else
+                % Call C-function implementing device output
+                %coder.ceval('sink_output',u);
+
                 value = 1;
                 if(isequal(obj.SpecifyTimerPeriod, 'Input Port'))
                     coder.ceval('EPWM_setTimeBasePeriod', obj.baseaddr, varargin{value});
@@ -6052,133 +6081,132 @@ end
                     coder.ceval('EPWM_setTimeBasePeriod', obj.baseaddr, obj.Timer_Period);
                 end
                 if(isequal(obj.SpecifyCMPAVia, 'Input Port'))
-                        coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, varargin{value});
-                        value = value + 1;
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, varargin{value});
+                    value = value + 1;
                 else
-                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, obj.CMPAValue);
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPAModule, obj.CMPAValue);
                 end
                 if(isequal(obj.SpecifyCMPBVia, 'Input Port'))
-                        coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPBModule, varargin{value});
-                        value = value + 1;
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPBModule, varargin{value});
+                    value = value + 1;
                 else
                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPBModule, obj.CMPBValue);
                 end
                 if(isequal(obj.SpecifyCMPCVia, 'Input Port'))
-                       coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPCModule, varargin{value});
-                        value = value + 1;
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPCModule, varargin{value});
+                    value = value + 1;
                 else
                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPCModule, obj.CMPCValue);
                 end
                 if(isequal(obj.SpecifyCMPDVia, 'Input Port'))
-                        coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPDModule, varargin{value});
-                        value = value + 1;
+                    coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPDModule, varargin{value});
+                    value = value + 1;
                 else
                     coder.ceval('EPWM_setCounterCompareValue', obj.baseaddr, obj.CounterCMPDModule, obj.CMPDValue);
                 end
-               
+
                 if(obj.Enable_XCMP_Mode)
                     if(isequal(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, varargin{value}(1));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, varargin{value}(2));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, varargin{value}(3));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, varargin{value}(4));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, varargin{value}(5));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, varargin{value}(6));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, varargin{value}(7));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, varargin{value}(8));
-                            value = value + 1;
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, varargin{value}(1));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, varargin{value}(2));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, varargin{value}(3));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, varargin{value}(4));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, varargin{value}(5));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, varargin{value}(6));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, varargin{value}(7));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, varargin{value}(8));
+                        value = value + 1;
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, obj.XCMP1_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, obj.XCMP2_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, obj.XCMP3_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, obj.XCMP4_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, obj.XCMP5_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, obj.XCMP6_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, obj.XCMP7_Active);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, obj.XCMP8_Active);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 0, obj.XCMP1_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 4, obj.XCMP2_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 8, obj.XCMP3_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 12, obj.XCMP4_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 16, obj.XCMP5_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 20, obj.XCMP6_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 24, obj.XCMP7_Active);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 28, obj.XCMP8_Active);
+
                     end
                 end
                 if(obj.Enable_XCMP_Mode)
                     if(isequal(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, varargin{value}(1));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, varargin{value}(2));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, varargin{value}(3));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, varargin{value}(4));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, varargin{value}(5));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, varargin{value}(6));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, varargin{value}(7));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, varargin{value}(8));
-                            value = value + 1;
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, varargin{value}(1));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, varargin{value}(2));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, varargin{value}(3));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, varargin{value}(4));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, varargin{value}(5));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, varargin{value}(6));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, varargin{value}(7));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, varargin{value}(8));
+                        value = value + 1;
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, obj.XCMP1_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, obj.XCMP2_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, obj.XCMP3_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, obj.XCMP4_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, obj.XCMP5_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, obj.XCMP6_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, obj.XCMP7_SHADOW1);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, obj.XCMP8_SHADOW1);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 128, obj.XCMP1_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 132, obj.XCMP2_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 136, obj.XCMP3_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 140, obj.XCMP4_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 144, obj.XCMP5_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 148, obj.XCMP6_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 152, obj.XCMP7_SHADOW1);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 156, obj.XCMP8_SHADOW1);
+
                     end
                 end
 
                 if(obj.Enable_XCMP_Mode)
                     if(isequal(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, varargin{value}(1));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, varargin{value}(2));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, varargin{value}(3));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, varargin{value}(4));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, varargin{value}(5));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, varargin{value}(6));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, varargin{value}(7));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, varargin{value}(8));
-                            value = value + 1;
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, varargin{value}(1));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, varargin{value}(2));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, varargin{value}(3));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, varargin{value}(4));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, varargin{value}(5));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, varargin{value}(6));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, varargin{value}(7));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, varargin{value}(8));
+                        value = value + 1;
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, obj.XCMP1_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, obj.XCMP2_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, obj.XCMP3_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, obj.XCMP4_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, obj.XCMP5_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, obj.XCMP6_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, obj.XCMP7_SHADOW2);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, obj.XCMP8_SHADOW2);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 256, obj.XCMP1_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 260, obj.XCMP2_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 264, obj.XCMP3_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 268, obj.XCMP4_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 272, obj.XCMP5_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 276, obj.XCMP6_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 280, obj.XCMP7_SHADOW2);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 284, obj.XCMP8_SHADOW2);
+
                     end
                 end
 
                 if(obj.Enable_XCMP_Mode)
                     if(isequal(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, varargin{value}(1));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, varargin{value}(2));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, varargin{value}(3));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, varargin{value}(4));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, varargin{value}(5));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, varargin{value}(6));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, varargin{value}(7));
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, varargin{value}(8));
-                            value = value + 1;
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, varargin{value}(1));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, varargin{value}(2));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, varargin{value}(3));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, varargin{value}(4));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, varargin{value}(5));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, varargin{value}(6));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, varargin{value}(7));
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, varargin{value}(8));
                     else
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, obj.XCMP1_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, obj.XCMP2_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, obj.XCMP3_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, obj.XCMP4_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, obj.XCMP5_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, obj.XCMP6_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, obj.XCMP7_SHADOW3);
-                            coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, obj.XCMP8_SHADOW3);
-    
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 384, obj.XCMP1_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 388, obj.XCMP2_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 392, obj.XCMP3_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 396, obj.XCMP4_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 400, obj.XCMP5_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 404, obj.XCMP6_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 408, obj.XCMP7_SHADOW3);
+                        coder.ceval('EPWM_setXCMPRegValue', obj.baseaddr, 412, obj.XCMP8_SHADOW3);
+
                     end
                 end
-               
+
                 epwm_step_struct = struct('base', obj.baseaddr, 'counterMode', uint16(obj.CounterModeEnum), 'phaseShiftLoadEnable', obj.Phase_Shift_Load_Enable , 'phaseCount', uint16(obj.Phase_Shift_Value), 'HighResolutionCMPA', obj.High_Resolution_CMPA, 'HighResolutionCMPB', obj.High_Resolution_CMPB, 'Enable_HRPWMSupport', obj.Enable_HRPWM_Support, 'ChannelAEdgeMode', uint16(obj.HRPWMChannelAEdgeModeEnum) , 'ChannelBEdgeMode', uint16(obj.HRPWMChannelBEdgeModeEnum), 'ControlModeChannelA', uint16(obj.ControlModeChannelAEnum), 'ControlModeChannelB', uint16(obj.ControlModeChannelBEnum), 'hrPhaseCount', obj.HRPWM_High_Resolution_Phase, 'HighResolutionPhaseEnable', obj.High_Resolution_Phase_Load_Enable, 'Enable_HRPWMHighResolutionPeriodLoad', obj.HRPWM_High_Resolution_Period_Enable, 'hrPeriodCount', obj.HRPWM_High_Resolution_Period, 'Enable_AutomaticHRMSTEPScaling', obj.Enable_Automatic_HRMSTEP_Scaling, 'Enable_SFOLibrary', obj.Enable_SFO, 'Enable_XCMP', obj.Enable_XCMP_Mode, 'shadow_level', uint16(obj.Shadow_LevelEnum));
                 coder.cstructname(epwm_step_struct, 'EPWMStepStruct', 'extern', 'HeaderFile', 'MW_EPWM.h');
                 coder.ceval('epwm_step', coder.ref(epwm_step_struct));
-           end
+            end
         end
 
-            
-        function releaseImpl(obj) %#ok<MANU>
+
+        function releaseImpl(obj)
             if isempty(coder.target)
                 % Place simulation termination code here
             else
@@ -6206,7 +6234,7 @@ end
                 flag=true;
             elseif (strcmp(propertyName, 'ePWMXBShadowLoadEvent') && (obj.Enable_ePWMXB_Shadow_Mode==false))
                 flag=true;
-             elseif (strcmp(propertyName,'TZAEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==true))
+            elseif (strcmp(propertyName,'TZAEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==true))
                 flag = true;
             elseif (strcmp(propertyName,'TZBEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==true))
                 flag = true;
@@ -6225,9 +6253,9 @@ end
             elseif (strcmp(propertyName,'TZADEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==false))
                 flag= true;
             elseif (strcmp(propertyName,'TZAUEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==false))
-                flag= true;  
+                flag= true;
             elseif (strcmp(propertyName,'DCAEVT1UEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==false))
-                flag= true;  
+                flag= true;
             elseif (strcmp(propertyName,'DCAEVT1DEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==false))
                 flag= true;
             elseif (strcmp(propertyName,'DCAEVT2UEvent') && (obj.Use_Advanced_EPWM_Trip_Zone_Actions==false))
@@ -6283,7 +6311,7 @@ end
             elseif(strcmp(propertyName, 'Capture_gate') && (obj.Use_Event_Detection==false))
                 flag = true;
             elseif(strcmp(propertyName, 'Capture_gate_polarity_select') && (obj.Use_Event_Detection==false))
-                flag = true;   
+                flag = true;
             elseif((strcmp(propertyName, 'Combinational_capture_input_Trip1') || strcmp(propertyName, 'Combinational_capture_input_Trip2') || strcmp(propertyName, 'Combinational_capture_input_Trip3') || strcmp(propertyName, 'Combinational_capture_input_Trip4') || strcmp(propertyName, 'Combinational_capture_input_Trip5') || strcmp(propertyName, 'Combinational_capture_input_Trip6') || strcmp(propertyName, 'Combinational_capture_input_Trip7') || strcmp(propertyName, 'Combinational_capture_input_Trip8') || strcmp(propertyName, 'Combinational_capture_input_Trip9') || strcmp(propertyName, 'Combinational_capture_input_Trip10') || strcmp(propertyName, 'Combinational_capture_input_Trip11') || strcmp(propertyName, 'Combinational_capture_input_Trip12') || strcmp(propertyName, 'Combinational_capture_input_Trip13') || strcmp(propertyName, 'Combinational_capture_input_Trip14') || strcmp(propertyName, 'Combinational_capture_input_Trip15')) && (obj.Use_Event_Detection==false || ~(isequal(obj.Capture_Input, 'All Trips'))))
                 flag=true;
             elseif((strcmp(propertyName, 'Combinational_capture_gate_Trip1') || strcmp(propertyName, 'Combinational_capture_gate_Trip2') || strcmp(propertyName, 'Combinational_capture_gate_Trip3') || strcmp(propertyName, 'Combinational_capture_gate_Trip4') || strcmp(propertyName, 'Combinational_capture_gate_Trip5') || strcmp(propertyName, 'Combinational_capture_gate_Trip6') || strcmp(propertyName, 'Combinational_capture_gate_Trip7') || strcmp(propertyName, 'Combinational_capture_gate_Trip8') || strcmp(propertyName, 'Combinational_capture_gate_Trip9') || strcmp(propertyName, 'Combinational_capture_gate_Trip10') || strcmp(propertyName, 'Combinational_capture_gate_Trip11') || strcmp(propertyName, 'Combinational_capture_gate_Trip12') || strcmp(propertyName, 'Combinational_capture_gate_Trip13') || strcmp(propertyName, 'Combinational_capture_gate_Trip14') || strcmp(propertyName, 'Combinational_capture_gate_Trip15')) && (obj.Use_Event_Detection==false || ~(isequal(obj.Capture_gate, 'All Trips'))))
@@ -6316,7 +6344,7 @@ end
                 flag=true;
             elseif(strcmp(propertyName, 'SOCATriggerSource') && (obj.SOCA_Trigger_Enable==false))
                 flag=true;
-             elseif((strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRZero') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRPrd') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPA_Inc') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPA_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPB_Inc') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPB_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPC_Inc')|| strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPC_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPD_Inc') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPD_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_DCxEVT1')) && (~isequal(obj.SOCATriggerSource, 'Time base counter equal to mixed event')))
+            elseif((strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRZero') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRPrd') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPA_Inc') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPA_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPB_Inc') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPB_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPC_Inc')|| strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPC_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPD_Inc') || strcmp(propertyName, 'SOCATrigger_MixedEvent_TBCTRCMPD_Dec') || strcmp(propertyName, 'SOCATrigger_MixedEvent_DCxEVT1')) && (~isequal(obj.SOCATriggerSource, 'Time base counter equal to mixed event')))
                 flag=true;
             elseif(strcmp(propertyName, 'SOCATriggerEventCount') && (obj.SOCA_Trigger_Enable==false))
                 flag=true;
@@ -6380,9 +6408,9 @@ end
                 flag = true;
             elseif((strcmp(propertyName, 'XCMP1_Active')) && (isequal(obj.SpecifyXCMPActive, 'Specify via Input Port') || (obj.Enable_XCMP_Mode == false) || (isequal(obj.Allocate_XCMP_CMPA, 'Allocate 0 XCMP registers to CMPA'))))
                 flag = true;
-             elseif((strcmp(propertyName, 'XCMP1_Active_Initial')) && (isequal(obj.SpecifyXCMPActive, 'Specify via Dialog Box') || (obj.Enable_XCMP_Mode == false) || (isequal(obj.Allocate_XCMP_CMPA, 'Allocate 0 XCMP registers to CMPA'))))
+            elseif((strcmp(propertyName, 'XCMP1_Active_Initial')) && (isequal(obj.SpecifyXCMPActive, 'Specify via Dialog Box') || (obj.Enable_XCMP_Mode == false) || (isequal(obj.Allocate_XCMP_CMPA, 'Allocate 0 XCMP registers to CMPA'))))
                 flag = true;
-             elseif((strcmp(propertyName, 'EPWMXA_tbctr_XCMP1_active')) && ((obj.Enable_XCMP_Mode == false) || (isequal(obj.Allocate_XCMP_CMPA, 'Allocate 0 XCMP registers to CMPA'))))
+            elseif((strcmp(propertyName, 'EPWMXA_tbctr_XCMP1_active')) && ((obj.Enable_XCMP_Mode == false) || (isequal(obj.Allocate_XCMP_CMPA, 'Allocate 0 XCMP registers to CMPA'))))
                 flag = true;
             elseif((strcmp(propertyName, 'XCMP1_SHADOW1')) && (isequal(obj.SpecifyXCMPShadow1, 'Specify via Input Port') || (obj.Enable_XCMP_Mode == false)  || (isequal(obj.Allocate_XCMP_CMPA, 'Allocate 0 XCMP registers to CMPA')) || (isequal(obj.Shadow_Level, 'Shadow level zero'))))
                 flag = true;
@@ -6620,7 +6648,7 @@ end
                 flag = true;
             else
                 flag = false;
-            
+
             end
         end
 
@@ -6657,327 +6685,311 @@ end
         function varargout = getInputNamesImpl(obj)
             index = 1;
             num = getNumInputs(obj);
-        if num > 0
-            varargout = cell(1,num);
-            if (num == 1)
-                if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+            if num > 0
+                varargout = cell(1,num);
+                if (num == 1)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                    elseif(strcmp(obj.SpecifyCMPAVia, 'Input Port'))
+                        varargout{index} = 'CMPA';
+                    elseif(strcmp(obj.SpecifyCMPBVia, 'Input Port'))
+                        varargout{index} = 'CMPB';
+                    elseif(strcmp(obj.SpecifyCMPCVia, 'Input Port'))
+                        varargout{index} = 'CMPC';
+                    elseif(strcmp(obj.SpecifyCMPDVia, 'Input Port'))
+                        varargout{index} = 'CMPD';
+                    elseif(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                    elseif(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP SHDW1';
+                    elseif(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP SHDW2';
+                    elseif(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP SHDW3';
+                    end
+                elseif (num == 2)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif (num == 3)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif (num == 4)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif (num ==5)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif (num==6)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif(num==7)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif (n==8)
+                    if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
+                        varargout{index} = 'TBPRD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
+                        varargout{index} = 'CMPA';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
+                        varargout{index} = 'CMPB';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
+                        varargout{index} = 'CMPC';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
+                        varargout{index} = 'CMPD';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Active';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow1';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow2';
+                        index = index + 1;
+                    end
+                    if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
+                        varargout{index} = 'XCMP Shadow3';
+                    end
+                elseif (n==9)
                     varargout{index} = 'TBPRD';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyCMPAVia, 'Input Port'))
                     varargout{index} = 'CMPA';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyCMPBVia, 'Input Port'))
                     varargout{index} = 'CMPB';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyCMPCVia, 'Input Port'))
                     varargout{index} = 'CMPC';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyCMPDVia, 'Input Port'))
                     varargout{index} = 'CMPD';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                    varargout{index} = 'XCMP Active';
+                    varargout{index} = 'XCMP ACTIVE';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                    varargout{index} = 'XCMP SHDW1'; 
+                    varargout{index} = 'XCMP SHDW1';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                    varargout{index} = 'XCMP SHDW2'; 
+                    varargout{index} = 'XCMP SHDW2';
                     index = index + 1;
-                elseif(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                    varargout{index} = 'XCMP SHDW3'; 
-                    index = index + 1;    
+                    varargout{index} = 'XCMP SHDW3';
                 end
-            elseif (num == 2)
-               if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-            elseif (num == 3)
-                if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-           elseif (num == 4)
-               if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-           elseif (num ==5)
-                if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-            elseif (num==6)
-                if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-            elseif(num==7)
-                if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-            elseif (n==8)
-                if(strcmp(obj.SpecifyTimerPeriod, 'Input Port'))
-                   varargout{index} = 'TBPRD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPAVia,'Input Port'))
-                   varargout{index} = 'CMPA';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPBVia,'Input Port'))
-                   varargout{index} = 'CMPB';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPCVia,'Input Port'))
-                   varargout{index} = 'CMPC';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyCMPDVia,'Input Port'))
-                   varargout{index} = 'CMPD';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPActive, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Active';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow1, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow1';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow2, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow2';
-                   index = index + 1;
-               end
-               if(strcmp(obj.SpecifyXCMPShadow3, 'Specify via Input Port'))
-                   varargout{index} = 'XCMP Shadow3';
-                   index = index + 1;
-               end
-             elseif (n==9)
-                varargout{index} = 'TBPRD';
-                index = index + 1;
-                varargout{index} = 'CMPA';
-                index = index + 1;
-                varargout{index} = 'CMPB';
-                index = index + 1;
-                varargout{index} = 'CMPC';
-                index = index + 1;
-                varargout{index} = 'CMPD';
-                index = index + 1;
-                varargout{index} = 'XCMP ACTIVE';
-                index = index + 1;
-                varargout{index} = 'XCMP SHDW1';
-                index = index + 1;
-                varargout{index} = 'XCMP SHDW2';
-                index = index + 1;
-                varargout{index} = 'XCMP SHDW3';
             end
         end
-        end
 
-        function OutData = isOutputFixedSizeImpl(obj)
+        function OutData = isOutputFixedSizeImpl(~)
             OutData = true;
         end
-        
-        function OutputPorts = getNumOutputsImpl(obj)
+
+        function OutputPorts = getNumOutputsImpl(~)
             OutputPorts = 0;
         end
-        
-        function out = getOutputSizeImpl(obj) 
+
+        function out = getOutputSizeImpl(~)
             % Return size for each output port
             out = 0;
         end
@@ -6986,24 +6998,24 @@ end
             % Define a string as the icon for the System block in Simulink.
             icon = {'EPWM','Type 5'};
         end
-           
+
     end
 
-            
-            
-methods (Static)
+
+
+    methods (Static)
         function name = getDescriptiveName()
             name = 'EPWM';
         end
-        
+
         function b = isSupportedContext(context)
             b = context.isCodeGenTarget('rtw');
         end
-        
+
         function updateBuildInfo(buildInfo, context)
             if context.isCodeGenTarget('rtw')
                 % Update buildInfo
-                srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+                srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
                 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
                 addIncludePaths(buildInfo,includeDir);
                 addIncludeFiles(buildInfo, 'MW_EPWM.h', includeDir);

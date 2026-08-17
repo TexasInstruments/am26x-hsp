@@ -1,0 +1,170 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S4 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S5 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>ADC                                               </span></h2><div  class = 'S1'><span>Analog to Digital Converter (ADC)</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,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" width = "182" height = "149" alt = "" style = "vertical-align: baseline; width: 182px; height: 149px;"></img></div><h3  class = 'S3'><span>Description</span></h3><div  class = 'S1'><span>The ADC block performs analog-to-digital conversion of the input signal configured in selected ADC pins. The output of ADC block is digital values corresponding to input analog signals, this output is stored in the ADC result registers. This block can be used in cases that requires analog values from external sources to be digitalized.</span></div><h2  class = 'S2'><span>Ports</span></h2><h3  class = 'S3'><span>Output </span></h3><div  class = 'S1'><span>The output of the AM263x ADC is uint16 value which is stored in an ADC result register, and the ouput values are in the range of 0 to 4095 because the ADC is a 12-bit converter.</span></div><h2  class = 'S2'><span>Parameters</span></h2><h3  class = 'S3'><span>Module</span></h3><div  class = 'S1'><span>This parameter specifies which ADC module should be used among the 5 Analog-to-Digital Converter modules integrated in the device.</span></div><h3  class = 'S3'><span>Prescaler</span></h3><div  class = 'S1'><span>This parameter specifies the prescaler value that determines the ADC clock, this ADC clock is used to clock the converter.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Resolution Mode:</span></h3><div  class = 'S1'><span>This parameter specifies the resolution of the converter.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>SOC Priority:</span></h3><div  class = 'S1'><span>This parameter configures the priority mode of the SOCs. There are three main modes that can be passed to this parameter:</span></div><ul  class = 'S4'><li  class = 'S5'><span>All SOCs round-robin mode, so no SOC has a higher priority than other</span></li><li  class = 'S5'><span>All SOCs in high priority mode, where the priority of the SOC is determined by SOC number</span></li><li  class = 'S5'><span>A range of SOCs are assigned high priority with others in round robin mode</span></li></ul><h3  class = 'S3'><span>Signal Mode</span></h3><div  class = 'S1'><span>This parameter configures the analog-to-digital converter signal mode:</span></div><div  class = 'S1'><span>Sample on single pin with VREFLO - In this mode the input vltage is sampled on a single pin referenced to VREFLO.</span></div><div  class = 'S1'><span>Sample on pair of pins - In this mode, the input voltage to the converter is sampled on a pair of input pins, a positive and a negative pin.</span></div><h3  class = 'S3'><span>SOC Trigger Number</span></h3><div  class = 'S1'><span>Specify the type of signal that triggers conversion through start-of-conversions. Each SOC is configured to define single conversion of a single channel, there are a total of 16 SOCs</span></div><h3  class = 'S3'><span>SOCx Acquisition Window</span></h3><div  class = 'S1'><span>This value specifies the sample window for this SOC, this is the amount of time the sampling capacitor is allowed to charge and is configurable for each SOCx.</span></div><h3  class = 'S3'><span>SOCx Trigger Source</span></h3><div  class = 'S1'><span>This value specifies the trigger source for the configured SOC. The values for this can be selected between</span></div><ul  class = 'S4'><li  class = 'S5'><span>Software only</span></li><li  class = 'S5'><span>CPU Timers 0-7</span></li><li  class = 'S5'><span>GPIO: Input X-Bar INPUT5</span></li><li  class = 'S5'><span>ADCSOCA or ADCSOCB from each ePWM module</span></li></ul><h3  class = 'S3'><span>SOC Interrupt Trigger</span></h3><div  class = 'S1'><span>Select the interrupt trigger source for this SOC, this signal is ORed with SOCx Trigger Source.</span></div><h3  class = 'S3'><span>Sample Time</span></h3><div  class = 'S1'><span>Determines the interval at which the block reads data, the time between consecutive sets of samples that are converted for selected ADC channels. </span></div><h3  class = 'S3'><span>Data Type</span></h3><div  class = 'S1'><span>Select the data type of the output data</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Enable ADC Converter</span></h3><div  class = 'S1'><span>Setting this parameter powers up the analog-to-digital converter module.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Pulse Mode</span></h3><div  class = 'S1'><span>This parameter sets the timing of the end-of-conversion pulse. This end of conversion pulse will be generated either at the end of the acquisition window or at the end of the voltage conversion.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Post Interrupt at EOC Trigger</span></h3><div  class = 'S1'><span>Enabling this parameter will allow user to configure an ADC Interrupt.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Interrupt Selection</span></h3><div  class = 'S1'><span>This parameter allows the user to configure any of the available ADC Interrupts, ADC_INT_NUMBER1, ADC_INT_NUMBER2, ADC_INT_NUMBER3, or ADC_INT_NUMBER4. </span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Interrupt Source</span></h3><div  class = 'S1'><span>This parameter sets which SOC conversion is the source of an ADC interrupt. This parameter has input values ranging SOC0-SOC15</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Enable Continuous Mode</span></h3><div  class = 'S1'><span>Enable continuous mode for ADC interrupt, in this mode pulses will be generated for the specified ADC interrupt whenever an EOC pulse is generated irrespective of whether or not the flag bit is set.</span></div><h3  class = 'S3'><span>Conversion Channels</span></h3><div  class = 'S1'><span>Configures the ADC channel whose input needs to be converted by the selected SOC. The conversion channels listed is dependent  on signal modes configured. If the signal mode is configured to sample on single pin, then SOC selects a single channel to be treated as input. If the signal mode is configured for sampling on a pair of pins, then the SOC selects an odd-even pair of channel as input.</span></div><h3  class = 'S3'><span>PPB Block</span></h3><div  class = 'S1'><span>Select one of the four avaliable post-processing blocks available, which is associated with ADC result registers</span></div><h3  class = 'S3'><span>PPB SOC </span></h3><div  class = 'S1'><span>Select the SOC for this PPB</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Calibration Offset</span></h3><div  class = 'S1'><span>This specifies the 10-bit signed value that gets subtracted from ADC output, so this sets the PPB offset correction value.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Reference Offset</span></h3><div  class = 'S1'><span>This parameter specifies the 12-bit unsogned value that gets subtracted from ADC output. This is used to calculate feedback error by subtracting a reference value.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB High Trip Limit</span></h3><div  class = 'S1'><span>This parameter sets trip high limit for digital comparator, thereby setting the windowed trip limits for a PPB. These values set the digital comparator so that when one of the values is exceeded, either a high or low trip event will occur.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Low Trip Limit</span></h3><div  class = 'S1'><span>This parameter sets trip low limit for digital comparator, thereby setting the windowed trip limits for a PPB. These values set the digital comparator so that when one of the values is exceeded, either a high or low trip event will occur.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Event : ADC Event Trip High</span></h3><div  class = 'S1'><span>Setting this parameter will enable trip high event to source a PPB event. This will allow trip high event to propogate through the X-BAR to a pin or to an ePWM module.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Event : ADC Event Trip Low</span></h3><div  class = 'S1'><span>Setting this parameter will enable trip low event to source a PPB event. This will allow trip low event to propogate through the X-BAR to a pin or to an ePWM module.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Event : ADC Event Zero Crossing</span></h3><div  class = 'S1'><span>Setting this parameter will enable zero crossing event to source a PPB event. This will allow zero crossing event to propogate through the X-BAR to a pin or to an ePWM module.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Interrupt Event : ADC Event Trip High</span></h3><div  class = 'S1'><span>Enabling this parameter sets ADC Trip High event as an ADC PPB interrupt source. Only the sources that are enabled can be reflected to the processor interrupt.  </span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Interrupt Event : ADC Event Trip Low</span></h3><div  class = 'S1'><span>Enabling this parameter sets ADC Trip Low event as an ADC PPB interrupt source. Only the sources that are enabled can be reflected to the processor interrupt. </span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Interrupt Event : ADC Event Zero Crossing</span></h3><div  class = 'S1'><span>Enabling this parameter sets ADC Zero crossing event as an ADC PPB interrupt source. Only the sources that are enabled can be reflected to the processor interrupt. </span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable Two's complement</span></h3><div  class = 'S1'><span>This parameter enables two's complement capability in PPB. When this is enabled a two's complement will be performed on the output of the offset subtraction before it is stored in the appropriate PPB result register. So ADCPPB Result = (ADC REFERENCE OFFSET - ADC RESULT)</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>PPB Enable CBC clear event</span></h3><div  class = 'S1'><span>This parameter enables cycle-by-cycle clear of ADC PPB event flags, so the desired PPB event flags are automatically cleared on the next PPB Result load.</span></div><h3  class = 'S3'><span>Burst Mode Trigger signal</span></h3><div  class = 'S1'><span>This selects the trigger signal for the ADC burst mode, which allows this single trigger to walk through the round-robin SOCs one or more at a time.</span></div><h3  class = 'S3'><span>Burst Size</span></h3><div  class = 'S1'><span>The size of the burst for the ADC burst mode, this determines which round-robin SOC will be set on reception of burst trigger.</span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% ADC                                               
+% Analog to Digital Converter (ADC)
+% 
+% 
+% Description
+% The ADC block performs analog-to-digital conversion of the input signal configured 
+% in selected ADC pins. The output of ADC block is digital values corresponding 
+% to input analog signals, this output is stored in the ADC result registers. 
+% This block can be used in cases that requires analog values from external sources 
+% to be digitalized.
+%% Ports
+% Output 
+% The output of the AM263x ADC is uint16 value which is stored in an ADC result 
+% register, and the ouput values are in the range of 0 to 4095 because the ADC 
+% is a 12-bit converter.
+%% Parameters
+% Module
+% This parameter specifies which ADC module should be used among the 5 Analog-to-Digital 
+% Converter modules integrated in the device.
+% Prescaler
+% This parameter specifies the prescaler value that determines the ADC clock, 
+% this ADC clock is used to clock the converter.
+% *Resolution Mode:*
+% This parameter specifies the resolution of the converter.
+% *SOC Priority:*
+% This parameter configures the priority mode of the SOCs. There are three main 
+% modes that can be passed to this parameter:
+%% 
+% * All SOCs round-robin mode, so no SOC has a higher priority than other
+% * All SOCs in high priority mode, where the priority of the SOC is determined 
+% by SOC number
+% * A range of SOCs are assigned high priority with others in round robin mode
+% Signal Mode
+% This parameter configures the analog-to-digital converter signal mode:
+% 
+% Sample on single pin with VREFLO - In this mode the input vltage is sampled 
+% on a single pin referenced to VREFLO.
+% 
+% Sample on pair of pins - In this mode, the input voltage to the converter 
+% is sampled on a pair of input pins, a positive and a negative pin.
+% SOC Trigger Number
+% Specify the type of signal that triggers conversion through start-of-conversions. 
+% Each SOC is configured to define single conversion of a single channel, there 
+% are a total of 16 SOCs
+% SOCx Acquisition Window
+% This value specifies the sample window for this SOC, this is the amount of 
+% time the sampling capacitor is allowed to charge and is configurable for each 
+% SOCx.
+% SOCx Trigger Source
+% This value specifies the trigger source for the configured SOC. The values 
+% for this can be selected between
+%% 
+% * Software only
+% * CPU Timers 0-7
+% * GPIO: Input X-Bar INPUT5
+% * ADCSOCA or ADCSOCB from each ePWM module
+% SOC Interrupt Trigger
+% Select the interrupt trigger source for this SOC, this signal is ORed with 
+% SOCx Trigger Source.
+% Sample Time
+% Determines the interval at which the block reads data, the time between consecutive 
+% sets of samples that are converted for selected ADC channels. 
+% Data Type
+% Select the data type of the output data
+% *Enable ADC Converter*
+% Setting this parameter powers up the analog-to-digital converter module.
+% *Pulse Mode*
+% This parameter sets the timing of the end-of-conversion pulse. This end of 
+% conversion pulse will be generated either at the end of the acquisition window 
+% or at the end of the voltage conversion.
+% *Post Interrupt at EOC Trigger*
+% Enabling this parameter will allow user to configure an ADC Interrupt.
+% *Interrupt Selection*
+% This parameter allows the user to configure any of the available ADC Interrupts, 
+% ADC_INT_NUMBER1, ADC_INT_NUMBER2, ADC_INT_NUMBER3, or ADC_INT_NUMBER4. 
+% *Interrupt Source*
+% This parameter sets which SOC conversion is the source of an ADC interrupt. 
+% This parameter has input values ranging SOC0-SOC15
+% *Enable Continuous Mode*
+% Enable continuous mode for ADC interrupt, in this mode pulses will be generated 
+% for the specified ADC interrupt whenever an EOC pulse is generated irrespective 
+% of whether or not the flag bit is set.
+% Conversion Channels
+% Configures the ADC channel whose input needs to be converted by the selected 
+% SOC. The conversion channels listed is dependent  on signal modes configured. 
+% If the signal mode is configured to sample on single pin, then SOC selects a 
+% single channel to be treated as input. If the signal mode is configured for 
+% sampling on a pair of pins, then the SOC selects an odd-even pair of channel 
+% as input.
+% PPB Block
+% Select one of the four avaliable post-processing blocks available, which is 
+% associated with ADC result registers
+% PPB SOC 
+% Select the SOC for this PPB
+% *PPB Calibration Offset*
+% This specifies the 10-bit signed value that gets subtracted from ADC output, 
+% so this sets the PPB offset correction value.
+% *PPB Reference Offset*
+% This parameter specifies the 12-bit unsogned value that gets subtracted from 
+% ADC output. This is used to calculate feedback error by subtracting a reference 
+% value.
+% *PPB High Trip Limit*
+% This parameter sets trip high limit for digital comparator, thereby setting 
+% the windowed trip limits for a PPB. These values set the digital comparator 
+% so that when one of the values is exceeded, either a high or low trip event 
+% will occur.
+% *PPB Low Trip Limit*
+% This parameter sets trip low limit for digital comparator, thereby setting 
+% the windowed trip limits for a PPB. These values set the digital comparator 
+% so that when one of the values is exceeded, either a high or low trip event 
+% will occur.
+% *PPB Enable Event : ADC Event Trip High*
+% Setting this parameter will enable trip high event to source a PPB event. 
+% This will allow trip high event to propogate through the X-BAR to a pin or to 
+% an ePWM module.
+% *PPB Enable Event : ADC Event Trip Low*
+% Setting this parameter will enable trip low event to source a PPB event. This 
+% will allow trip low event to propogate through the X-BAR to a pin or to an ePWM 
+% module.
+% *PPB Enable Event : ADC Event Zero Crossing*
+% Setting this parameter will enable zero crossing event to source a PPB event. 
+% This will allow zero crossing event to propogate through the X-BAR to a pin 
+% or to an ePWM module.
+% *PPB Enable Interrupt Event : ADC Event Trip High*
+% Enabling this parameter sets ADC Trip High event as an ADC PPB interrupt source. 
+% Only the sources that are enabled can be reflected to the processor interrupt.  
+% *PPB Enable Interrupt Event : ADC Event Trip Low*
+% Enabling this parameter sets ADC Trip Low event as an ADC PPB interrupt source. 
+% Only the sources that are enabled can be reflected to the processor interrupt. 
+% *PPB Enable Interrupt Event : ADC Event Zero Crossing*
+% Enabling this parameter sets ADC Zero crossing event as an ADC PPB interrupt 
+% source. Only the sources that are enabled can be reflected to the processor 
+% interrupt. 
+% *PPB Enable Two's complement*
+% This parameter enables two's complement capability in PPB. When this is enabled 
+% a two's complement will be performed on the output of the offset subtraction 
+% before it is stored in the appropriate PPB result register. So ADCPPB Result 
+% = (ADC REFERENCE OFFSET - ADC RESULT)
+% *PPB Enable CBC clear event*
+% This parameter enables cycle-by-cycle clear of ADC PPB event flags, so the 
+% desired PPB event flags are automatically cleared on the next PPB Result load.
+% Burst Mode Trigger signal
+% This selects the trigger signal for the ADC burst mode, which allows this 
+% single trigger to walk through the round-robin SOCs one or more at a time.
+% Burst Size
+% The size of the burst for the ADC burst mode, this determines which round-robin 
+% SOC will be set on reception of burst trigger.
+% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>

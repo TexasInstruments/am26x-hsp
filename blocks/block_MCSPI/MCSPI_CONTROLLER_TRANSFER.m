@@ -1,8 +1,8 @@
 classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
-                     coder.ExternalDependency
+        coder.ExternalDependency
     %
     % System object template for a sink block.
-    % 
+    %
     % This template includes most, but not all, possible properties,
     % attributes, and methods that you can implement for a System object in
     % Simulink.
@@ -10,15 +10,44 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
     % NOTE: When renaming the class name Sink, the file name and
     % constructor name must be updated to use the class name.
     %
-    
-    
+
+    %  Copyright (C) 2024-2026 Texas Instruments Incorporated
+    %
+    %  Redistribution and use in source and binary forms, with or without
+    %  modification, are permitted provided that the following conditions
+    %  are met:
+    %
+    %    Redistributions of source code must retain the above copyright
+    %    notice, this list of conditions and the following disclaimer.
+    %
+    %    Redistributions in binary form must reproduce the above copyright
+    %    notice, this list of conditions and the following disclaimer in the
+    %    documentation and/or other materials provided with the
+    %    distribution.
+    %
+    %    Neither the name of Texas Instruments Incorporated nor the names of
+    %    its contributors may be used to endorse or promote products derived
+    %    from this software without specific prior written permission.
+    %
+    %  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    %  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    %  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    %  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    %  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    %  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    %  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    %  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    %  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
     %#codegen
     %#ok<*EMCA>
-    
+
     properties
         % Public, tunable properties.
     end
-    
+
     properties (Nontunable)
         % Public, non-tunable properties.
 
@@ -42,9 +71,9 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
 
     properties (Constant, Hidden)
         MCSPI_InstanceSet = matlab.system.StringSet({'MCSPI0', 'MCSPI1', 'MCSPI2', 'MCSPI3', 'MCSPI4'});
-        
+
     end
-    
+
     properties (Dependent, Access=protected)
         MCSPI_InstanceEnum;
     end
@@ -55,7 +84,7 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
         %DataType
         DataType;
     end
-    
+
     methods
         % Constructor
         function obj = MCSPI_CONTROLLER_TRANSFER(varargin)
@@ -79,7 +108,7 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
             end
         end
 
-        
+
     end
 
     methods (Static, Access=protected)
@@ -93,34 +122,34 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
         function simMode = getSimulateUsingImpl(~)
             simMode = 'Interpreted execution';
         end
-        
+
         function isVisible = showSimulateUsingImpl
             isVisible = false;
         end
 
         function groups = getPropertyGroupsImpl
 
-          
+
             General = matlab.system.display.SectionGroup(...
-             'Title', 'General', ...
-             "PropertyList", {'MCSPI_Instance', 'Enable_Channel0', 'Enable_Channel1', 'Output_Data_Length'});
+                'Title', 'General', ...
+                "PropertyList", {'MCSPI_Instance', 'Enable_Channel0', 'Enable_Channel1', 'Output_Data_Length'});
 
             Channel0_Config = matlab.system.display.SectionGroup(...
                 'Title', 'Channel 0 Configurations', ...
                 "PropertyList", {'Channel0_Data_Size', 'Channel0_Auto_CSDeassert'});
-           
+
             Channel1_Config = matlab.system.display.SectionGroup(...
                 'Title', 'Channel 1 Configurations', ...
                 "PropertyList", {'Channel1_Data_Size', 'Channel1_Auto_CSDeassert'});
 
             groups = [General, Channel0_Config, Channel1_Config];
 
-            
-        end  
+
+        end
     end
-    
+
     methods (Access=protected)
-        function setupImpl(obj) %#ok<MANU>
+        function setupImpl(obj)
             if isempty(coder.target)
                 % Place simulation setup code here
             else
@@ -130,25 +159,25 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
                 coder.cinclude('MW_MCSPICONTROLLERTX.h');
                 switch uint32(obj.MCSPI_InstanceEnum)
                     case 0
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCSPI0_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCSPI0_U_BASE');
                     case 1
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCSPI1_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCSPI1_U_BASE');
                     case 2
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCSPI2_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCSPI2_U_BASE');
                     case 3
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCSPI3_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCSPI3_U_BASE');
                     case 4
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCSPI4_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCSPI4_U_BASE');
                     otherwise
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCSPI0_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCSPI0_U_BASE');
                 end
 
             end
         end
-        
-        function output_msg = stepImpl(obj, u)  %#ok<INUSD>
+
+        function output_msg = stepImpl(obj, u)
             if isempty(coder.target)
-                % Place simulation output code here 
+                output_msg = uint16(zeros(obj.Output_Data_Length, 1));
             else
                 % Call C-function implementing device output
                 %coder.ceval('sink_output',u);
@@ -165,17 +194,17 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
                     otherwise
                         obj.DataType = 0;
                 end
-                
-                
+
+
                 mcspi_controller_tx_step_struct = struct('base', obj.baseaddr, 'mcspi_instance', obj.MCSPI_InstanceEnum,'Enable_CH0', obj.Enable_Channel0, 'Enable_CH1', obj.Enable_Channel1, 'CH0_DataSize', obj.Channel0_Data_Size, 'CH1_DataSize', obj.Channel1_Data_Size, 'CH0_CSDisable', obj.Channel0_Auto_CSDeassert, 'CH1_CSDisable', obj.Channel1_Auto_CSDeassert, 'dataType', obj.DataType, 'output_data_length', uint32(obj.Output_Data_Length));
                 coder.cstructname(mcspi_controller_tx_step_struct, 'MCSPIControllerTxStepStruct', 'extern', 'HeaderFile', 'MW_MCSPICONTROLLERTX.h');
                 coder.ceval('MCSPICONTROLLERTX_step', coder.ref(mcspi_controller_tx_step_struct), uint32(InputLen), coder.ref(u), coder.wref(OutputLen), coder.wref(msg));
-            
+
                 output_msg = uint16(msg(1:obj.Output_Data_Length));
             end
         end
-        
-        function releaseImpl(obj) %#ok<MANU>
+
+        function releaseImpl(~)
             if isempty(coder.target)
                 % Place simulation termination code here
             else
@@ -185,7 +214,7 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
         end
 
         function flag = isInactivePropertyImpl(obj,propertyName)
-        
+
             if ((strcmp(propertyName, 'Channel0_Auto_CSDeassert') | strcmp(propertyName, 'Channel0_Data_Size')) && ~(obj.Enable_Channel0))
                 flag = true;
             elseif ((strcmp(propertyName, 'Channel1_Auto_CSDeassert') | strcmp(propertyName, 'Channel1_Data_Size')) && ~(obj.Enable_Channel1))
@@ -194,11 +223,11 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
                 flag = false;
             end
 
-         end
+        end
 
-        
+
     end
-    
+
     methods (Access=protected)
         %% Define input properties
         function num = getNumInputsImpl(~)
@@ -211,11 +240,11 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
             varargout = cell(1,num);
             varargout{index} = 'Tx';
         end
-        
+
         function num = getNumOutputsImpl(~)
             num = 1;
         end
-        
+
         function flag = isInputSizeMutableImpl(~,~)
             flag = false;
         end
@@ -227,54 +256,54 @@ classdef MCSPI_CONTROLLER_TRANSFER  < matlab.System & ...
         function varargout = isOutputFixedSizeImpl(~,~)
             varargout{1} = true;
         end
-        
-        
+
+
         function varargout = isOutputComplexImpl(~)
             varargout{1} = false;
         end
-        
+
         function varargout = getOutputSizeImpl(obj)
             varargout{1} = [obj.Output_Data_Length,1];
         end
 
-        function varargout = getOutputNamesImpl(obj)
+        function varargout = getOutputNamesImpl(~)
             varargout{1} = 'Rx';
         end
 
-        function varargout = getOutputDataTypeImpl(obj)
+        function varargout = getOutputDataTypeImpl(~)
             varargout{1} = "uint16";
         end
 
-        function validateInputsImpl(~, u)
+        function validateInputsImpl(~, ~)
             if isempty(coder.target)
                 % Run input validation only in Simulation
-                
+
             end
         end
-        
-        
-        
+
+
+
         function icon = getIconImpl(~)
             % Define a string as the icon for the System block in Simulink.
             icon = {'MCSPI_CONTROLLER_TRANSFER'};
         end
     end
-    
-    
-    
+
+
+
     methods (Static)
         function name = getDescriptiveName()
             name = 'MCSPI_CONTROLLER_TRANSFER';
         end
-        
+
         function b = isSupportedContext(context)
             b = context.isCodeGenTarget('rtw');
         end
-        
+
         function updateBuildInfo(buildInfo, context)
             if context.isCodeGenTarget('rtw')
                 % Update buildInfo
-                srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+                srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
                 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
                 addIncludePaths(buildInfo,includeDir);
                 addIncludeFiles(buildInfo, 'MW_MCSPICONTROLLERTX.h', includeDir);

@@ -1,4 +1,4 @@
-function setup
+function setup_am263px
 % SETUP Add TI Tools path to an environment variables to a makefile
 
 tmp_Fullpath = mfilename('fullpath');

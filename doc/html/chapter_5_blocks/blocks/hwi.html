@@ -1,0 +1,40 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>HWI </span></h2><div  class = 'S1'><span>Hardware Interrupt Block</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAARYAAAC/CAYAAAA7KfPdAAAKMElEQVR42u3daYiV1QPHcduzsiijxco2M8toXwgh2myhMDRpwTYjiBYLqSSyaHmRaEmLvSgqqLBetFlUL7Is7EVZoW3aprZYtqe2750/v/PnDnN1jESnmjufDzwwM95R752533ue8zz3OT0KwCrWw0MACAsgLICwAAgLICyAsAAICyAsgLAACAsgLICwAAgLICyAsAAICyAsgLAAwgIgLICwAMICICyAsADCAiAsgLAAwgIgLICwAMICICyAsADCAggLgLAAwgIIC4CwAMICCAuAsADCAggLgLAAwgIIC4CwAMICCAuAsADCAggLICwAwvIv+fPPP20tviEs/6iffvqpzJ49u8yYMcPWwtsnn3xS/vjjD5ERln/GO++8Uw466KCyxRZblJ122qn079/f1kLb9ttvXzbYYIMyceLEsnjx4vpCksAgLJ0elv3226+cccYZ5YEHHigPP/ywrYW2m266qfTt27dcccUVZcGCBTUuv/76q198Yen8sOy7777lxhtvLL/99psHpAV/vvvvv3+5+OKLy5w5c8qnn35aRy0IS6d6++23yz777CMsLR6Wc889t861vP/+++X777/3wAhL54dl7733FpYWD8vIkSPLU089VX/e3377rQdGWISFlQ/LKaecUh577LHyxhtvlG+++cYDIyzCgrAIi7AgLMIiLMIiLAiLsCAswiIsCIuwCAvCgrAIC8IiLMKCsAiLsCAsCIuwICzCIiwIi7AIC8IiLAiLsPw/LCeccEJ59NFHhUVYhIVVF5ZcRe6yyy4rL7/8clmyZIkHRliEhZUPy2qrrVa23nrrcv3115fPPvvMAyMswsLKh6VHjx41Lttss0258847XZ5SWISl4eeff65XP/vll1+We5vff/+93ubHH39s+vyHH37o8Pa5z/nzzDt0dPX6fC3f27jq2tKfd6WwNOKS1RjuuusucREWYckT+v777y9HHnlkueWWW/7yiTRs2LAyatSoupbOvHnzysknn1zOOuus8tFHHy1z+1mzZpXDDz+8DBo0qB41WfoK9l988UUZO3ZsOeqoo+rFqL/++utyzTXXlEMPPbS8+eabXSYsq6++elNcdtxxx3LPPfe4/q2wdO+wZORx8803l969e5cxY8Ys93avvfZa2WGHHcrgwYPrhaMXLlxYjj/++NKnT586cdl+wa6MfG699day3nrrlZ49e5bzzjtvmZHIW2+9VR+frL00d+7c8vnnn9elUjbccMPy0ksvdZmwZPJ2o402qlFpxKVfv37l3nvvXe5oDmHpNmHZZJNNyiWXXPKXYckiXRmFJCwZ7meEsc4665T77ruvaUSS3Z+c37HLLruUAQMGlD333LMuj9GQCD377LM1IhdeeGFZtGhRW1iyCFhXCkvimgtqb7zxxk0jlzxWkydPtlskLMKyImFJHLIQ22abbVYuuuii8t1337Xd9r333qtROf3008v5559fRzUJSWOuJXM6WfArYbnjjjvq17tqWEaMGFHDOnr06LLpppu2xSW7SOZchEVYVjAsMXPmzLra4yGHHFK++uqrtjmbBx98sO42TZo0qe4S5OOMbhqPQ0Y0eULuuuuuZfr06fVrXTUsjTNvn3/++XL11VfXJXXb7xaZcxGWbh2WDOUzpH/99dc73BKLrbbaqiks2YXJmac51JonWkYxua8XXHBB2W233eqTLY/DHnvsUY4++ui2eZZM9iYqxx57bPn4449bIiw58zb3a8KECcvExZyLsHTbsPTq1atsueWW5YADDuhw23333et8SvuwJCRXXXVV3dXJblFGKxm5ZEI2o5jGYulDhw4tAwcOrEeK8j3Tpk2r/1Z2ofLvt0pYMhLLlp/55ptvbs5FWIQl8x2ZFznppJM63HI4ev31128KSzzyyCP1FfnSSy+t9zNzKYlI1jTO5/n7c1bqtttuW26//fb6+bXXXlt3EfJEa2iVsETimvu/5pprNs25JNAvvPCCJ4ewdK85lky05vySjrYEI3FYOiz5OGtUZ1cnQ/1EZLvttqvByQgmI5TsEmU3KrtImWvIkZQcKWp/vkqrhCX3N3NPhx12WNvuULYcks4cVmMuCmHpNmFZ0cnbyDkrJ554Ytlrr73qrs5pp51WRz4ffPBBUzTyap05lUQmIRoyZEjbWbytEpa8CTGxPO6448raa6/dFpV11123nH322fXcn/bn+yAswrKcsOT7b7jhhhqT8ePH1/mVU089tekSAjkUncOxeTyuvPLKettx48a1za+0SlgS1hztykmBjahkd+jMM88sH374oSeFsAjL3w1LXoFnzJhR51nyZzm0fNtttzW97yj3P0eVsiuV8OS2zz33XNOrd1cPy5NPPln//5mHakQlo5bhw4fXs4yNVIRFWFYgLJGzarOrkwngXEKgownKHLLOpG7CceCBBzadidvVw3L33XfXXcD83xtRWWuttcoxxxxTXnnllaaRGcIiLH8zLDk/Je8HyrD/iCOOqGfeLi0hydGlNdZYo57G3/5M3a4clhxKz2R0+6jkCNDBBx9c55NERVi6ZVhy5CZP5BzNefrpp5d7uy+//LK++zkneuXEuPZy//J35DDy448/3uFZptk1euaZZ+rcyosvvrjMEy5HlLJLcd1113X4bun/alhycmD7qORIUL6ec3Xs/ghLtw0LKxeW9oeUM1LJiYSJa0fXoEFYhIW/FZb2Udl5553rtW3yJkuERVhYqbA0Lk2Zo2FO2RcWYWGVhCVv4Lz88svrGcoIi7Cw0mHJ9WhyRCyT19YVEhZhYZWEJdcBfuihhyxYJizCwqoLiyVWhUVYEBZhERaERVgQFmHxwAiLsCAswiIsCIuwCIuwCAvCIiwIi7AIC8IiLMKCsCAswoKwCIuwICzCIiwIC8IiLAiLsPx3wpLFvBKWXFjZ1jpbfr7CIiz/WliyAmDW2cmFgGyts+Xatv3796+rPj7xxBNl9uzZwiIsnW/evHll8ODBdTH0LJLet2/f+nGfPn1sLbDlZ9m7d+8yatSoMn369DJ37txl1kpCWFa5vHpNmTKlTJo0qa6lM3bs2LpQ1znnnGNrgS2XoxwzZkyZPHlyXe0wayG1X+QeYekUWVdmyZIl9Rduzpw5dX3jqVOn1v1xW9ffsvuT9adfffXVMn/+/Lqgm2U/hKXTZYIvr2BZNXDhwoX1ly+ByS+iretvWYv63XffLQsWLKhX589ukKN/wvKPyDKiWVo0gcn6xosXL66hsXX9LT/L7O5mOdmsJdQ48oewAMICCAuAsADCAggLgLAAwgIIC4CwAMICCAsgLADCAggLICwAwgIICyAsAMICCAsgLADCAggLICwAwgIICyAsgLAACAsgLICwAAgLICyAsAAICyAsgLAACAsgLICwAAgLICyAsADCAiAsgLAAwgIgLICwAMICICyAsADCAiAsgLAAwgIgLICwAMICICyAsADCAggLgLAAwgIIC4CwAP8V/wNnycAglJbDegAAAABJRU5ErkJggg==" width = "278" height = "191" alt = "HARDWAREINTERRUPT.png" style = "vertical-align: baseline; width: 278px; height: 191px;"></img></div><h2  class = 'S2'><span>Description</span></h2><div  class = 'S1'><span>This block configure a hardware interrupt and will generate an interrupt when the configured event takes place</span></div><h2  class = 'S2'><span>Parameters</span></h2><h3  class = 'S3'><span>Device type</span></h3><div  class = 'S1'><span>Specify the module that will generate a hardware interrupt. The selections are ADC, EPWM, GPIO.</span></div><h3  class = 'S3'><span>ISR Number</span></h3><div  class = 'S1'><span>This parameter specifies the interrupt number which is used for constructing the hardware interrupt during the setup step</span></div><h3  class = 'S3'><span>Instance Number</span></h3><div  class = 'S1'><span>The module number(in case of EPWM or  ADC interrupt type) or pin number(in case of GPIO interrupt type) that generate interrupt</span></div><h3  class = 'S3'><span>Show Input Port</span></h3><div  class = 'S1'><span>Boolean value that will show input port to take in input</span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% HWI 
+% Hardware Interrupt Block
+% 
+% 
+%% Description
+% This block configure a hardware interrupt and will generate an interrupt when 
+% the configured event takes place
+%% Parameters
+% Device type
+% Specify the module that will generate a hardware interrupt. The selections 
+% are ADC, EPWM, GPIO.
+% ISR Number
+% This parameter specifies the interrupt number which is used for constructing 
+% the hardware interrupt during the setup step
+% Instance Number
+% The module number(in case of EPWM or  ADC interrupt type) or pin number(in 
+% case of GPIO interrupt type) that generate interrupt
+% Show Input Port
+% Boolean value that will show input port to take in input
+% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>

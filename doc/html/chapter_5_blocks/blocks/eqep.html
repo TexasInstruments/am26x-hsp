@@ -1,0 +1,286 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S4 { margin: 10px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 15px; font-weight: 700; text-align: left;  }
+.S5 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S6 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>EQEP</span></h2><div  class = 'S1'><span>Enhanced Quadrature Encoder Pulse</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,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" width = "211" height = "149" alt = "" style = "vertical-align: baseline; width: 211px; height: 149px;"></img></div><h3  class = 'S3'><span>Description</span></h3><div  class = 'S1'><span>The Enhanced Quadrature Encoder Pulse module can interact with linear or rotatory incremental encoders to determine necessary motor information on position, speed and direction</span></div><h2  class = 'S2'><span>Ports</span></h2><h3  class = 'S3'><span>Output </span></h3><div  class = 'S1'><span>DIR - Direction flag of the quadrature module</span></div><div  class = 'S1'><span>0 - counterclockwise direction</span></div><div  class = 'S1'><span>1 - clockwise direction</span></div><div  class = 'S1'><span>POS - Position counter value from position counter and control unit. This port appears only when in the Position Counter Control Unit tab, </span><span style=' font-weight: bold;'>Output Position Counter is enabled</span><span>.</span></div><div  class = 'S1'><span>POSL - Position counter latched value.  This port appears only when in the Position Counter Control Unit tab, </span><span style=' font-weight: bold;'>Output position counter latch value is enabled</span><span>.</span></div><div  class = 'S1'><span>IPOSL - Latches position counter on index event. This port appears only when in the Position Counter Control Unit tab, </span><span style=' font-weight: bold;'>Output index position latch is enabled</span><span>.</span></div><div  class = 'S1'><span>SPOSL - Latches position counter on strobe event. This port appears only when in the Position Counter Control Unit tab, </span><span style=' font-weight: bold;'>Output strobe position latch is enabled</span><span>.</span></div><div  class = 'S1'><span>CAPT - Outputs the EQEP capture timer signal. This port appears only when in the Edge Capture Unit tab, </span><span style=' font-weight: bold;'>Output capture timer value is enabled</span><span>.</span></div><div  class = 'S1'><span>CAPP - Outputs the capture period signal, which holds the period count value between the last successive eQEP position events. This port appears only when in the Edge Capture Unit tab, </span><span style=' font-weight: bold;'>Output capture period value is enabled</span><span>.</span></div><div  class = 'S1'><span>CAPTL - Outputs the capture timer latched value. This port appears only when in the Edge Capture Unit tab, </span><span style=' font-weight: bold;'>Output capture timer latch value is enabled</span><span>.</span></div><div  class = 'S1'><span>CAPPL - Outputs the capture timer period latched value. This port appears only when in the Edge Capture Unit tab, </span><span style=' font-weight: bold;'>Output capture period latch value is enabled</span><span>.</span></div><div  class = 'S1'><span>WTCHD - Outputs the watchdog timer value. This port appears only when in EQEP Watchdog Timer tab, </span><span style=' font-weight: bold;'>Output watchdog timer value is enabled</span><span>.</span></div><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>Parameters</span></h2><h3  class = 'S3'><span>General</span></h3><h4  class = 'S4'><span>EQEP Module</span></h4><div  class = 'S1'><span>Specifies the EQEP module to use.</span></div><h4  class = 'S4'><span>Emulation Mode</span></h4><div  class = 'S1'><span>This parameter specifies the emulation mode of the EQEP module. The emulation mode determines how the timers are affected by an emulation suspend.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Counters stop immediately - The position counter, watchdog counter, unit timer, and capture timer all stop immediately.</span></li><li  class = 'S6'><span>Counters stop at period roll over - The position counter, watchdog counter, unit timer all count until period rollover. The capture timer counts until the next unit period event.</span></li><li  class = 'S6'><span>Counters unaffected by suspend -  The position counter, watchdog counter, unit timer, and capture timer are all unaffected by an emulation suspend.</span></li></ul><h4  class = 'S4'><span>QMA Module Mode A </span></h4><div  class = 'S1'><span>This parameter sets up the quadrature mode adapter (QMA) module mode.</span></div><h4  class = 'S4'><span>QEPA Source</span></h4><div  class = 'S1'><span>Selects the source for QEPA signal.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Signal is 0</span></li><li  class = 'S6'><span>Signal comes from device pin</span></li><li  class = 'S6'><span>Signal comes fro PWMXBAR0-PWMXBAR31</span></li></ul><h4  class = 'S4'><span>QEPB Source</span></h4><div  class = 'S1'><span>Selects the source for QEPB signal.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Signal is 0</span></li><li  class = 'S6'><span>Signal comes from device pin</span></li><li  class = 'S6'><span>Signal comes fro PWMXBAR0-PWMXBAR31</span></li></ul><h4  class = 'S4'><span>QEPI / Index Source</span></h4><div  class = 'S1'><span>Selects the source for index signal.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Signal is 0</span></li><li  class = 'S6'><span>Signal comes from device pin</span></li><li  class = 'S6'><span>Signal comes fro PWMXBAR0-PWMXBAR31</span></li></ul><h4  class = 'S4'><span>Strobe Source</span></h4><div  class = 'S1'><span>Selects the strobe input source for EQEP module.</span></div><h4  class = 'S4'><span>Output Direction Flag</span></h4><div  class = 'S1'><span>Enables the direction flag as an output.</span></div><h4  class = 'S4'><span>Sample Time</span></h4><div  class = 'S1'><span>Frequency at which block reads output value.</span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>Quadrature Decoder Unit</span></h3><h4  class = 'S4'><span>Invert QEPA</span></h4><div  class = 'S1'><span>This is used to set the polarity of QEPA input to the EQEP module. Enabling this parameter will negate the QEPA input.</span></div><h4  class = 'S4'><span>Invert QEPB</span></h4><div  class = 'S1'><span>This is used to set the polarity of QEPB input to the EQEP module. Enabling this parameter will negate the QEPB input.</span></div><h4  class = 'S4'><span>Invert Index</span></h4><div  class = 'S1'><span>This is used to set the polarity of the index input to the EQEP module. Enabling this parameter will negate the index input.</span></div><h4  class = 'S4'><span>Invert Strobe</span></h4><div  class = 'S1'><span>This is used to set the polarity of the strobe input to the EQEP module. Enabling this parameter will negate the index input.</span></div><h4  class = 'S4'><span>Position Counter Source</span></h4><div  class = 'S1'><span>This specifies if quadrature signals are being provided on QEPA and QEPB, if a direction signal and a clock are being provided, or if the direction should be hard-wired for a single direction with QEPA used for input.</span></div><h4  class = 'S4'><span>Resolution</span></h4><div  class = 'S1'><span>This specifies if both rising and falling edges of the input signals should be counted or just rising edges.</span></div><h4  class = 'S4'><span>Swap QEPA and QEPB</span></h4><div  class = 'S1'><span>This specifies if the signals provided on QEPA and QEPB should be swapped before being processed.</span></div><h4  class = 'S4'><span>Enable direction change during index</span></h4><div  class = 'S1'><span>This function enables the enhancement mode for direction change during index event.</span></div><h3  class = 'S3'><span>Position Counter Control Unit</span></h3><h4  class = 'S4'><span>Position Counter Mode</span></h4><div  class = 'S1'><span>This determines the event on which the position counter gets reset.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Reset position on index pulse</span></li><li  class = 'S6'><span>Reset position on maximum position</span></li><li  class = 'S6'><span>Reset position on first index pulse</span></li><li  class = 'S6'><span>Reset position on unit time event</span></li></ul><h4  class = 'S4'><span>Maximum Position</span></h4><div  class = 'S1'><span>This is the maximum value of the position counter and is the value used to reset the position capture when moving in the reverse (negative) direction.</span></div><h4  class = 'S4'><span>Position Counter (QPOSCNT)</span></h4><div  class = 'S1'><span>This value is set as the current position of the encoder.</span></div><h4  class = 'S4'><span>QEP Capture Latch Mode</span></h4><div  class = 'S1'><span>This selects the event on which the position counter, capture period and capture timer are latched.</span></div><ul  class = 'S5'><li  class = 'S6'><span>On position counter read</span></li><li  class = 'S6'><span>On unit timeout event</span></li></ul><h4  class = 'S4'><span>Strobe Event Latch</span></h4><div  class = 'S1'><span>This specifies which strobe event will latch the position counter into strobe position latch register.</span></div><ul  class = 'S5'><li  class = 'S6'><span>On rising edge of strobe</span></li><li  class = 'S6'><span>On rising edge when clockwise, on falling edge when counter clockwise</span></li></ul><h4  class = 'S4'><span>Index Event Latch</span></h4><div  class = 'S1'><span>This specifies which index event will latch the position counter into index position latch register.</span></div><ul  class = 'S5'><li  class = 'S6'><span>On rising edge of index</span></li><li  class = 'S6'><span>On falling edge of index</span></li><li  class = 'S6'><span>On software index marker</span></li></ul><h4  class = 'S4'><span>Position Strobe Events</span></h4><div  class = 'S1'><span>Configures the strobe events on which the position count can be initialized.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Action is disabled</span></li><li  class = 'S6'><span>On rising edge of strobe</span></li><li  class = 'S6'><span>On rising edge when clockwise, on falling edge when counter clockwise</span></li></ul><h4  class = 'S4'><span>Position Index Events</span></h4><div  class = 'S1'><span>Configures the index events on which the position count can be initialized.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Action is disabled</span></li><li  class = 'S6'><span>On rising edge of index</span></li><li  class = 'S6'><span>On falling edge of index</span></li></ul><h4  class = 'S4'><span>Set software init position counter</span></h4><div  class = 'S1'><span>Sets the software initialization of the encoder position counter.</span></div><h4  class = 'S4'><span>Position counter init values</span></h4><div  class = 'S1'><span>Sets the init value of the encoder position counter.</span></div><h4  class = 'S4'><span>Enable position counter</span></h4><div  class = 'S1'><span>This checkbox enables the EQEP module.</span></div><h4  class = 'S4'><span>Configure position compare unit</span></h4><div  class = 'S1'><span>Enable configuration of EQEP module position-compare unit.</span></div><h4  class = 'S4'><span>Sync output pin selection</span></h4><div  class = 'S1'><span>This specifies if there is a sync output pulse and which pin should be used (index or strobe pin).</span></div><h4  class = 'S4'><span>Position compare of shadow load</span></h4><div  class = 'S1'><span>Specifies if a shadow load is enabled and when should the load occur.</span></div><ul  class = 'S5'><li  class = 'S6'><span>QPOSCNT = 0</span></li><li  class = 'S6'><span>QPOSCNT = QPOSCMP</span></li></ul><h4  class = 'S4'><span>Compare value</span></h4><div  class = 'S1'><span>The value to which the position count value is compared for a position-compare event.</span></div><h4  class = 'S4'><span>Compare cycles</span></h4><div  class = 'S1'><span>This specifies the width of the pulse that can be generated on a position-compare event.</span></div><h4  class = 'S4'><span>Enable position compare unit</span></h4><div  class = 'S1'><span>Enables the EQEP module position compare unit.</span></div><h4  class = 'S4'><span>Output Position Counter</span></h4><div  class = 'S1'><span>Outputs the position counter value through the output port (POS).</span></div><h4  class = 'S4'><span>Output position counter latch value</span></h4><div  class = 'S1'><span>Outputs the position counter latch value through the output port (POSL).</span></div><h4  class = 'S4'><span>Output index position latch</span></h4><div  class = 'S1'><span>Outputs the index positon latch value through the output port (IPOSL).</span></div><h4  class = 'S4'><span>Output strobe position latch</span></h4><div  class = 'S1'><span>Outputs the strobe position latch value through the output port (SPOSL).</span></div><div  class = 'S1'><span> </span></div><h4  class = 'S4'><span>Edge Capture Unit</span></h4><h4  class = 'S4'><span>Configure edge capture unit</span></h4><div  class = 'S1'><span>Enables configuration of EQEP module Edge Capture unit.</span></div><h4  class = 'S4'><span>Capture Prescaler</span></h4><div  class = 'S1'><span>This is the prescaler setting of the EQEP capture timer clock.  It determines by which power of 2 between 1 and 128 inclusive SYSCLKOUT is divided.</span></div><h4  class = 'S4'><span>Unit position event prescaler</span></h4><div  class = 'S1'><span>This is the prescaler setting of the EQEP module unit position event. This parameter determines how frequently a unit position event occurs</span></div><h4  class = 'S4'><span>Enable edge capture unit</span></h4><div  class = 'S1'><span>This enables the operation of the eQEP module's edge-capture unit.</span></div><h4  class = 'S4'><span>Enable unit timer</span></h4><div  class = 'S1'><span>This enables the operation of the eQEP module's peripheral unit timer.</span></div><h4  class = 'S4'><span>Unit Timer Period</span></h4><div  class = 'S1'><span>This is the epriod value at which the unit timeout interrupt is set.</span></div><h4  class = 'S4'><span>Output Capture timer value</span></h4><div  class = 'S1'><span>Outputs the capture timer value through the output port (CAPT).</span></div><h4  class = 'S4'><span>Output capture period value</span></h4><div  class = 'S1'><span>Outputs the capture period value through the output port (CAPP).</span></div><h4  class = 'S4'><span>Output capture timer latch value</span></h4><div  class = 'S1'><span>Outputs the capture timer latch value through the output port (CAPTL).</span></div><h4  class = 'S4'><span>Output capture period latch value</span></h4><div  class = 'S1'><span>Outputs the capture period latch value through the output port (CAPPL).</span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>EQEP Watchdog Timer</span></h3><h4  class = 'S4'><span>Enable EQEP Watchdog</span></h4><div  class = 'S1'><span>This parameter enables the EQEP module watchdog timer.</span></div><h4  class = 'S4'><span>EQEP Watchdog Timer Period</span></h4><div  class = 'S1'><span>This specifies the watchdog period value at which a time-out will occur if no quadrature clock event is detected.</span></div><h4  class = 'S4'><span>EQEP Watchdog Timer Value</span></h4><div  class = 'S1'><span>This sets the EQEP module watchdog timer value.</span></div><h4  class = 'S4'><span>Output watchdog timer value</span></h4><div  class = 'S1'><span>Outputs the watchdog timer value through the output port (WTCHD).</span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>Interrupt</span></h3><h4  class = 'S4'><span>Use Interrupt</span></h4><div  class = 'S1'><span>This parameter specifies whether or not to use interrupt mode.</span></div><h4  class = 'S4'><span>Enable Interrupt</span></h4><div  class = 'S1'><span>This enables EQEP module interrupt sources.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Enable global interrupt flag</span></li><li  class = 'S6'><span>Enable positon counter error interrupt</span></li><li  class = 'S6'><span>Enable quadrature phase error interrupt</span></li><li  class = 'S6'><span>Enable quadrature direction change interrupt</span></li><li  class = 'S6'><span>Enable watchdog timeout interrupt</span></li><li  class = 'S6'><span>Enable position counter underflow interrupt</span></li><li  class = 'S6'><span>Enable position counter overflow interrupt</span></li><li  class = 'S6'><span>Enable position compare ready interrupt</span></li><li  class = 'S6'><span>Enable position compare match interrupt</span></li><li  class = 'S6'><span>Enable strobe event latch interrupt</span></li><li  class = 'S6'><span>Enable index event latch interrupt</span></li><li  class = 'S6'><span>Enable unit timeout interrupt</span></li><li  class = 'S6'><span>Enable QMA error interrupt</span></li></ul><h3  class = 'S3'><span>Signal data types</span></h3><div  class = 'S1'><span>Specify the output data type for each of the outputs.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Double</span></li><li  class = 'S6'><span>Single</span></li><li  class = 'S6'><span>INT8</span></li><li  class = 'S6'><span>Unsigned INT8</span></li><li  class = 'S6'><span>INT16</span></li><li  class = 'S6'><span>Unsigned INT16</span></li><li  class = 'S6'><span>INT32</span></li><li  class = 'S6'><span>Unsigned INT32</span></li><li  class = 'S6'><span>Boolean</span></li></ul><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% EQEP
+% Enhanced Quadrature Encoder Pulse
+% 
+% 
+% Description
+% The Enhanced Quadrature Encoder Pulse module can interact with linear or rotatory 
+% incremental encoders to determine necessary motor information on position, speed 
+% and direction
+%% Ports
+% Output 
+% DIR - Direction flag of the quadrature module
+% 
+% 0 - counterclockwise direction
+% 
+% 1 - clockwise direction
+% 
+% POS - Position counter value from position counter and control unit. This 
+% port appears only when in the Position Counter Control Unit tab, *Output Position 
+% Counter is enabled*.
+% 
+% POSL - Position counter latched value.  This port appears only when in the 
+% Position Counter Control Unit tab, *Output position counter latch value is enabled*.
+% 
+% IPOSL - Latches position counter on index event. This port appears only when 
+% in the Position Counter Control Unit tab, *Output index position latch is enabled*.
+% 
+% SPOSL - Latches position counter on strobe event. This port appears only when 
+% in the Position Counter Control Unit tab, *Output strobe position latch is enabled*.
+% 
+% CAPT - Outputs the EQEP capture timer signal. This port appears only when 
+% in the Edge Capture Unit tab, *Output capture timer value is enabled*.
+% 
+% CAPP - Outputs the capture period signal, which holds the period count value 
+% between the last successive eQEP position events. This port appears only when 
+% in the Edge Capture Unit tab, *Output capture period value is enabled*.
+% 
+% CAPTL - Outputs the capture timer latched value. This port appears only when 
+% in the Edge Capture Unit tab, *Output capture timer latch value is enabled*.
+% 
+% CAPPL - Outputs the capture timer period latched value. This port appears 
+% only when in the Edge Capture Unit tab, *Output capture period latch value is 
+% enabled*.
+% 
+% WTCHD - Outputs the watchdog timer value. This port appears only when in EQEP 
+% Watchdog Timer tab, *Output watchdog timer value is enabled*.
+% 
+% 
+%% Parameters
+% General
+% EQEP Module
+% Specifies the EQEP module to use.
+% Emulation Mode
+% This parameter specifies the emulation mode of the EQEP module. The emulation 
+% mode determines how the timers are affected by an emulation suspend.
+%% 
+% * Counters stop immediately - The position counter, watchdog counter, unit 
+% timer, and capture timer all stop immediately.
+% * Counters stop at period roll over - The position counter, watchdog counter, 
+% unit timer all count until period rollover. The capture timer counts until the 
+% next unit period event.
+% * Counters unaffected by suspend -  The position counter, watchdog counter, 
+% unit timer, and capture timer are all unaffected by an emulation suspend.
+% QMA Module Mode A 
+% This parameter sets up the quadrature mode adapter (QMA) module mode.
+% QEPA Source
+% Selects the source for QEPA signal.
+%% 
+% * Signal is 0
+% * Signal comes from device pin
+% * Signal comes fro PWMXBAR0-PWMXBAR31
+% QEPB Source
+% Selects the source for QEPB signal.
+%% 
+% * Signal is 0
+% * Signal comes from device pin
+% * Signal comes fro PWMXBAR0-PWMXBAR31
+% QEPI / Index Source
+% Selects the source for index signal.
+%% 
+% * Signal is 0
+% * Signal comes from device pin
+% * Signal comes fro PWMXBAR0-PWMXBAR31
+% Strobe Source
+% Selects the strobe input source for EQEP module.
+% Output Direction Flag
+% Enables the direction flag as an output.
+% Sample Time
+% Frequency at which block reads output value.
+% 
+% 
+% Quadrature Decoder Unit
+% Invert QEPA
+% This is used to set the polarity of QEPA input to the EQEP module. Enabling 
+% this parameter will negate the QEPA input.
+% Invert QEPB
+% This is used to set the polarity of QEPB input to the EQEP module. Enabling 
+% this parameter will negate the QEPB input.
+% Invert Index
+% This is used to set the polarity of the index input to the EQEP module. Enabling 
+% this parameter will negate the index input.
+% Invert Strobe
+% This is used to set the polarity of the strobe input to the EQEP module. Enabling 
+% this parameter will negate the index input.
+% Position Counter Source
+% This specifies if quadrature signals are being provided on QEPA and QEPB, 
+% if a direction signal and a clock are being provided, or if the direction should 
+% be hard-wired for a single direction with QEPA used for input.
+% Resolution
+% This specifies if both rising and falling edges of the input signals should 
+% be counted or just rising edges.
+% Swap QEPA and QEPB
+% This specifies if the signals provided on QEPA and QEPB should be swapped 
+% before being processed.
+% Enable direction change during index
+% This function enables the enhancement mode for direction change during index 
+% event.
+% Position Counter Control Unit
+% Position Counter Mode
+% This determines the event on which the position counter gets reset.
+%% 
+% * Reset position on index pulse
+% * Reset position on maximum position
+% * Reset position on first index pulse
+% * Reset position on unit time event
+% Maximum Position
+% This is the maximum value of the position counter and is the value used to 
+% reset the position capture when moving in the reverse (negative) direction.
+% Position Counter (QPOSCNT)
+% This value is set as the current position of the encoder.
+% QEP Capture Latch Mode
+% This selects the event on which the position counter, capture period and capture 
+% timer are latched.
+%% 
+% * On position counter read
+% * On unit timeout event
+% Strobe Event Latch
+% This specifies which strobe event will latch the position counter into strobe 
+% position latch register.
+%% 
+% * On rising edge of strobe
+% * On rising edge when clockwise, on falling edge when counter clockwise
+% Index Event Latch
+% This specifies which index event will latch the position counter into index 
+% position latch register.
+%% 
+% * On rising edge of index
+% * On falling edge of index
+% * On software index marker
+% Position Strobe Events
+% Configures the strobe events on which the position count can be initialized.
+%% 
+% * Action is disabled
+% * On rising edge of strobe
+% * On rising edge when clockwise, on falling edge when counter clockwise
+% Position Index Events
+% Configures the index events on which the position count can be initialized.
+%% 
+% * Action is disabled
+% * On rising edge of index
+% * On falling edge of index
+% Set software init position counter
+% Sets the software initialization of the encoder position counter.
+% Position counter init values
+% Sets the init value of the encoder position counter.
+% Enable position counter
+% This checkbox enables the EQEP module.
+% Configure position compare unit
+% Enable configuration of EQEP module position-compare unit.
+% Sync output pin selection
+% This specifies if there is a sync output pulse and which pin should be used 
+% (index or strobe pin).
+% Position compare of shadow load
+% Specifies if a shadow load is enabled and when should the load occur.
+%% 
+% * QPOSCNT = 0
+% * QPOSCNT = QPOSCMP
+% Compare value
+% The value to which the position count value is compared for a position-compare 
+% event.
+% Compare cycles
+% This specifies the width of the pulse that can be generated on a position-compare 
+% event.
+% Enable position compare unit
+% Enables the EQEP module position compare unit.
+% Output Position Counter
+% Outputs the position counter value through the output port (POS).
+% Output position counter latch value
+% Outputs the position counter latch value through the output port (POSL).
+% Output index position latch
+% Outputs the index positon latch value through the output port (IPOSL).
+% Output strobe position latch
+% Outputs the strobe position latch value through the output port (SPOSL).
+% 
+% 
+% Edge Capture Unit
+% Configure edge capture unit
+% Enables configuration of EQEP module Edge Capture unit.
+% Capture Prescaler
+% This is the prescaler setting of the EQEP capture timer clock.  It determines 
+% by which power of 2 between 1 and 128 inclusive SYSCLKOUT is divided.
+% Unit position event prescaler
+% This is the prescaler setting of the EQEP module unit position event. This 
+% parameter determines how frequently a unit position event occurs
+% Enable edge capture unit
+% This enables the operation of the eQEP module's edge-capture unit.
+% Enable unit timer
+% This enables the operation of the eQEP module's peripheral unit timer.
+% Unit Timer Period
+% This is the epriod value at which the unit timeout interrupt is set.
+% Output Capture timer value
+% Outputs the capture timer value through the output port (CAPT).
+% Output capture period value
+% Outputs the capture period value through the output port (CAPP).
+% Output capture timer latch value
+% Outputs the capture timer latch value through the output port (CAPTL).
+% Output capture period latch value
+% Outputs the capture period latch value through the output port (CAPPL).
+% 
+% 
+% EQEP Watchdog Timer
+% Enable EQEP Watchdog
+% This parameter enables the EQEP module watchdog timer.
+% EQEP Watchdog Timer Period
+% This specifies the watchdog period value at which a time-out will occur if 
+% no quadrature clock event is detected.
+% EQEP Watchdog Timer Value
+% This sets the EQEP module watchdog timer value.
+% Output watchdog timer value
+% Outputs the watchdog timer value through the output port (WTCHD).
+% 
+% 
+% Interrupt
+% Use Interrupt
+% This parameter specifies whether or not to use interrupt mode.
+% Enable Interrupt
+% This enables EQEP module interrupt sources.
+%% 
+% * Enable global interrupt flag
+% * Enable positon counter error interrupt
+% * Enable quadrature phase error interrupt
+% * Enable quadrature direction change interrupt
+% * Enable watchdog timeout interrupt
+% * Enable position counter underflow interrupt
+% * Enable position counter overflow interrupt
+% * Enable position compare ready interrupt
+% * Enable position compare match interrupt
+% * Enable strobe event latch interrupt
+% * Enable index event latch interrupt
+% * Enable unit timeout interrupt
+% * Enable QMA error interrupt
+% Signal data types
+% Specify the output data type for each of the outputs.
+%% 
+% * Double
+% * Single
+% * INT8
+% * Unsigned INT8
+% * INT16
+% * Unsigned INT16
+% * INT32
+% * Unsigned INT32
+% * Boolean
+%% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>

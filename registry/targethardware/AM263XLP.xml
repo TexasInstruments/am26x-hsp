@@ -1,18 +1,23 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no" ?>
 <productinfo version="2.0">
   <name>AM263X LP</name>
-  <release>R2025a</release>
-  <baseproductid>4</baseproductid>
+  <release>R2026a</release>
+  <baseproductid>0</baseproductid>
   <displayname>AM263X LP</displayname>
   <deviceid>ARM Cortex-R5F</deviceid>
   <numofcores>1</numofcores>
   <productionhwdevicetype>ARM Compatible-&gt;ARM Cortex</productionhwdevicetype>
   <enableprodhwdevicetype>false</enableprodhwdevicetype>
   <supportsonlysimulation>false</supportsonlysimulation>
-  <toolchain loadcommand="matlabshared.target.am26x.am263x.loadAndRun" loadcommandargs="">
+  <toolchain loadcommand="matlabshared.target.am26x.am263x.loadAndRun" loadcommandargs="hCS">
     <name>TI ARM Clang Compiler AM263X | gmake</name>
     <IsLoadCommandMATLABFcn>true</IsLoadCommandMATLABFcn>
     <loadername>AM263X loader</loadername>
+  </toolchain>
+  <toolchain loadcommand="matlabshared.target.am26x.am263x.loadAndRun" loadcommandargs="hCS">
+    <name>TI ARM Clang Compiler AM263x FreeRTOS | gmake</name>
+    <IsLoadCommandMATLABFcn>true</IsLoadCommandMATLABFcn>
+    <loadername>AM263X FreeRTOS loader</loadername>
   </toolchain>
   <parameterinfo>$(TARGET_ROOT)/registry/parameters/AM263XLP.xml</parameterinfo>
   <attributeinfo>$(TARGET_ROOT)/registry/attributes/AM263XDeployerAM263XLP.xml</attributeinfo>

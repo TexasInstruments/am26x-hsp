@@ -3,7 +3,7 @@
   <name>FreeRTOS LegacyBuildConfiguration</name>
   <buildconfigurationinfo AssemblyFlags="" CPPCompileFlags="" CPPLinkFlags="" CompileFlags="" LinkFlags="">
     <Defines>USE_FREERTOS</Defines>
-    <IncludePaths>$(TARGET_ROOT)/+freertos/include</IncludePaths>
+    <IncludePaths>$(TARGET_ROOT)/+freeRTOS/include</IncludePaths>
     <Name>FreeRTOS LegacyBuildConfiguration</Name>
     <SourceFiles>$(TARGET_ROOT)/+freeRTOS/src/mw_freertos_init.c</SourceFiles>
     <SourceFiles>$(TARGET_ROOT)/+freeRTOS/src/mw_thread.c</SourceFiles>

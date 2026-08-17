@@ -3,7 +3,7 @@ classdef MCAN_READ_AM263X < matlab.System & ...
         coder.ExternalDependency
     %
     % System object template for a source block.
-    % 
+    %
     % This template includes most, but not all, possible properties,
     % attributes, and methods that you can implement for a System object in
     % Simulink.
@@ -11,15 +11,44 @@ classdef MCAN_READ_AM263X < matlab.System & ...
     % NOTE: When renaming the class name Source, the file name and
     % constructor name must be updated to use the class name.
     %
-    
-    
+
+    %  Copyright (C) 2024-2026 Texas Instruments Incorporated
+    %
+    %  Redistribution and use in source and binary forms, with or without
+    %  modification, are permitted provided that the following conditions
+    %  are met:
+    %
+    %    Redistributions of source code must retain the above copyright
+    %    notice, this list of conditions and the following disclaimer.
+    %
+    %    Redistributions in binary form must reproduce the above copyright
+    %    notice, this list of conditions and the following disclaimer in the
+    %    documentation and/or other materials provided with the
+    %    distribution.
+    %
+    %    Neither the name of Texas Instruments Incorporated nor the names of
+    %    its contributors may be used to endorse or promote products derived
+    %    from this software without specific prior written permission.
+    %
+    %  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    %  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    %  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    %  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    %  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    %  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    %  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    %  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    %  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
     %#codegen
     %#ok<*EMCA>
-    
+
     properties
         % Public, tunable properties.
     end
-    
+
     properties (Nontunable)
         % Public, non-tunable properties.
 
@@ -40,20 +69,20 @@ classdef MCAN_READ_AM263X < matlab.System & ...
     properties (Constant, Hidden)
         MCAN_InstanceSet = matlab.system.StringSet({'MCAN0', 'MCAN1', 'MCAN2', 'MCAN3'});
         Read_srcSet = matlab.system.StringSet({'Buffer', 'FIFO0', 'FIF01'});
-       
+
     end
-    
+
     properties (Dependent, Access=protected)
         MCAN_InstanceEnum;
         Read_srcEnum;
-        
+
     end
     properties (Access = private)
         % Pre-computed constants.
         baseaddr = 0;
         datalen = 0;
     end
-    
+
     methods
         % Constructor
         function obj = MCAN_READ_AM263X(varargin)
@@ -82,7 +111,7 @@ classdef MCAN_READ_AM263X < matlab.System & ...
                 ret = uint32(0);
             end
         end
-        
+
         function ret = get.Read_srcEnum(obj)
             if(isequal(obj.Read_src, 'Buffer'))
                 ret = uint32(0);
@@ -99,7 +128,7 @@ classdef MCAN_READ_AM263X < matlab.System & ...
             % Sample time must be a real scalar value or 2 element array.
             if isreal(newTime) && ...
                     (all(all(isfinite(newTime))) || all(all(isinf(newTime)))) && ... %need to work all dimensions to scalar logical
-                    (numel(newTime) == 1 || numel(newTime) == 2)
+                    (isscalar(newTime) || numel(newTime) == 2)
                 sampleTime = real(newTime);
             else
                 error('source:build:InvalidSampleTimeNeedScalar',...
@@ -125,11 +154,11 @@ classdef MCAN_READ_AM263X < matlab.System & ...
             end
             obj.SampleTime = sampleTime;
         end
-        
+
 
 
     end
-    
+
     methods (Access=protected)
 
         function st = getSampleTimeImpl(obj)
@@ -138,7 +167,7 @@ classdef MCAN_READ_AM263X < matlab.System & ...
             elseif isequal(obj.SampleTime, [0, 1])
                 st = matlab.system.SampleTimeSpecification('Type', 'Fixed In Minor Step');
             else
-                if numel(obj.SampleTime) == 1
+                if isscalar(obj.SampleTime)
                     sampleTime = obj.SampleTime;
                     offset = 0;
                 else
@@ -149,8 +178,8 @@ classdef MCAN_READ_AM263X < matlab.System & ...
                     'SampleTime', sampleTime, 'OffsetTime', offset);
             end
         end
-        
-        function setupImpl(obj) %#ok<MANU>
+
+        function setupImpl(obj)
             if isempty(coder.target)
                 % Place simulation setup code here
             else
@@ -160,52 +189,49 @@ classdef MCAN_READ_AM263X < matlab.System & ...
                 coder.cinclude('MW_CANREAD.h');
                 switch uint16(obj.MCAN_InstanceEnum)
                     case 0
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN0_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN0_MSG_RAM_U_BASE');
                     case 1
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN1_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN1_MSG_RAM_U_BASE');
                     case 2
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN2_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN2_MSG_RAM_U_BASE');
                     case 3
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN3_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN3_MSG_RAM_U_BASE');
                     case 4
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN4_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN4_MSG_RAM_U_BASE');
                     case 5
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN5_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN5_MSG_RAM_U_BASE');
                     case 6
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN6_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN6_MSG_RAM_U_BASE');
                     case 7
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN7_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN7_MSG_RAM_U_BASE');
                     otherwise
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_MCAN0_MSG_RAM_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_MCAN0_MSG_RAM_U_BASE');
                 end
 
-                
+
             end
         end
-        
-        function [varargout] = stepImpl(obj)   %#ok<MANU>
-            
+
+        function [varargout] = stepImpl(obj)
+            x = uint32(0);
+            a = uint8(zeros(64,1));
             if isempty(coder.target)
-                % Place simulation output code here
+                y = a;
             else
                 % Call C-function implementing device output
-                %y = coder.ceval('source_output');
-                x = uint32(0);
-                a = uint8(zeros(64,1));
                 can_read_step_struct = struct('base', obj.baseaddr, 'instance', uint32(obj.MCAN_InstanceEnum), 'Enable_blockingrx', uint32(obj.Enable_blockingrx), 'rxSource', uint32(obj.Read_srcEnum), 'buffernum', uint32(obj.Buffer_num));
                 coder.cstructname(can_read_step_struct, 'CANREAD_step_struct', 'extern', 'HeaderFile', 'MW_CANREAD.h');
-                coder.ceval('CANRead_Step', coder.ref(can_read_step_struct), coder.wref(x), coder.wref(a));
+                coder.ceval('CANRead_Step', coder.ref(can_read_step_struct), coder.ref(x), coder.wref(a));
                 obj.datalen = x;
                 y = uint8(a(1:uint8(obj.datalen)));
-                indx = 1;
-                if(obj.Enable_OutputPort)
-                    varargout{indx} = y;
-                end
-         
+            end
+            indx = 1;
+            if(obj.Enable_OutputPort)
+                varargout{indx} = y;
             end
         end
-        
-        function releaseImpl(obj) %#ok<MANU>
+
+        function releaseImpl(obj)
             if isempty(coder.target)
                 % Place simulation termination code here
             else
@@ -214,20 +240,20 @@ classdef MCAN_READ_AM263X < matlab.System & ...
             end
         end
     end
-    
+
     methods (Access=protected)
         %% Define output properties
         function num = getNumInputsImpl(~)
             num = 0;
         end
 
-         function num = getNumOutputsImpl(obj)
-             num = 0;
-             if(obj.Enable_OutputPort)
+        function num = getNumOutputsImpl(obj)
+            num = 0;
+            if(obj.Enable_OutputPort)
                 num = 1;
-             end
+            end
         end
-        
+
         function varargout = isOutputFixedSizeImpl(obj)
             indx = 1;
             num = getNumOutputsImpl(obj);
@@ -288,14 +314,14 @@ classdef MCAN_READ_AM263X < matlab.System & ...
                     varargout{indx} = 'Msg';
                 end
             end
-     end
-        
+        end
+
         function icon = getIconImpl(~)
             % Define a string as the icon for the System block in Simulink.
             icon = {'MCAN_READ'};
-        end    
+        end
     end
-    
+
     methods (Static, Access=protected)
 
         function header = getHeaderImpl()
@@ -308,7 +334,7 @@ classdef MCAN_READ_AM263X < matlab.System & ...
         function simMode = getSimulateUsingImpl(~)
             simMode = 'Interpreted execution';
         end
-        
+
         function isVisible = showSimulateUsingImpl
             isVisible = false;
         end
@@ -316,27 +342,27 @@ classdef MCAN_READ_AM263X < matlab.System & ...
         function groups = getPropertyGroupsImpl
 
             General = matlab.system.display.SectionGroup(...
-             'Title', 'General', ...
-             "PropertyList", {'MCAN_Instance', 'Enable_blockingrx', 'Read_src', 'Buffer_num', 'Enable_OutputPort', 'SampleTime'});
+                'Title', 'General', ...
+                "PropertyList", {'MCAN_Instance', 'Enable_blockingrx', 'Read_src', 'Buffer_num', 'Enable_OutputPort', 'SampleTime'});
 
-           
-            groups = [General];
+
+            groups = General;
         end
     end
-    
+
     methods (Static)
         function name = getDescriptiveName()
             name = 'MCAN_READ';
         end
-        
+
         function b = isSupportedContext(context)
             b = context.isCodeGenTarget('rtw');
         end
-        
+
         function updateBuildInfo(buildInfo, context)
             if context.isCodeGenTarget('rtw')
                 % Update buildInfo
-                srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+                srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
                 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
                 addIncludePaths(buildInfo,includeDir);
                 addIncludeFiles(buildInfo, 'MW_CANREAD.h', includeDir);

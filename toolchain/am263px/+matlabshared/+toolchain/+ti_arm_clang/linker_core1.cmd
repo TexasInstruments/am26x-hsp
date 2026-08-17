@@ -89,7 +89,7 @@ SECTIONS
         .undefinedstack: {. = . + __UNDEFINED_STACK_SIZE;} align(8)
     RUN_START(__UNDEFINED_STACK_START)
     RUN_END(__UNDEFINED_STACK_END)
-    } >> R5F_TCMA | R5F_TCMB | OCRAM
+    } > R5F_TCMA | R5F_TCMB | OCRAM
 
 
     GROUP {

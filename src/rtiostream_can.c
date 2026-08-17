@@ -1,38 +1,38 @@
 /*
- *  Copyright (C) 2025 Texas Instruments Incorporated
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted provided that the following conditions
- *  are met:
- *
- *    Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *
- *    Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the
- *    distribution.
- *
- *    Neither the name of Texas Instruments Incorporated nor the names of
- *    its contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */
+*  Copyright (C) 2025 Texas Instruments Incorporated
+*
+*  Redistribution and use in source and binary forms, with or without
+*  modification, are permitted provided that the following conditions
+*  are met:
+*
+*    Redistributions of source code must retain the above copyright
+*    notice, this list of conditions and the following disclaimer.
+*
+*    Redistributions in binary form must reproduce the above copyright
+*    notice, this list of conditions and the following disclaimer in the
+*    documentation and/or other materials provided with the
+*    distribution.
+*
+*    Neither the name of Texas Instruments Incorporated nor the names of
+*    its contributors may be used to endorse or promote products derived
+*    from this software without specific prior written permission.
+*
+*  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+*  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+*  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+*  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+*  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+*  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+*  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+*  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+*  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+*  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+*  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
 
 /*
- * Standard headers.
- */
+* Standard headers.
+*/
 
 #ifndef _rtiostreammcan
 #include "rtwtypes.h"
@@ -74,7 +74,7 @@ typedef struct {
     int  head;
     int tail;
     int dataLost;
-   
+
 } mw_fifo_t;
 
 MCAN_BitTimingParams gMcanBitTimingDefaultParams;
@@ -106,13 +106,13 @@ int rtIOStreamOpen(int argc, void * argv[])
     {
         if((strcmp(board, "AM263PX ControlCard") == 0))
         {
-        MCANAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
-        intNum = CSLR_R5FSS0_CORE0_INTR_MCAN4_MCAN_LVL_INT_0;
+            MCANAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
+            intNum = CSLR_R5FSS0_CORE0_INTR_MCAN4_MCAN_LVL_INT_0;
         }
         else if((strcmp(board, "AM263PX LP") == 0))
         {
-        MCANAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
-        intNum = CSLR_R5FSS0_CORE0_INTR_MCAN3_MCAN_LVL_INT_0;
+            MCANAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
+            intNum = CSLR_R5FSS0_CORE0_INTR_MCAN3_MCAN_LVL_INT_0;
         }
     }
     #endif
@@ -126,8 +126,8 @@ int rtIOStreamOpen(int argc, void * argv[])
         }
         else if((strcmp(board, "AM263X ControlCard") == 0))
         {
-        MCANAddr = (uint32_t)CSL_MCAN1_MSG_RAM_U_BASE;
-        intNum = CSLR_R5FSS0_CORE0_INTR_MCAN1_MCAN_LVL_INT_0;
+            MCANAddr = (uint32_t)CSL_MCAN1_MSG_RAM_U_BASE;
+            intNum = CSLR_R5FSS0_CORE0_INTR_MCAN1_MCAN_LVL_INT_0;
         }
     }
     #endif
@@ -145,7 +145,7 @@ void MCAN_initialize(uint32_t baseAddr)
 
     uint32_t i, j;
     int32_t  status = SystemP_SUCCESS;
-    
+
 
     MCAN_initOperModeParams(&XCPinitParams);
 
@@ -206,7 +206,7 @@ void MCAN_initialize(uint32_t baseAddr)
     MCAN_msgRAMConfig(baseAddr, &msgRAMXCPconfigParams);
     MCAN_setExtIDAndMask(baseAddr, MCAN_EXT_ID_MASK);
 
-                
+
     if(!MW_CONNECTIONINFO_CAN_ISCANIDEXTENDED)
     {
         for(j = 0; j < STD_FILT_CNT; j++)
@@ -214,7 +214,7 @@ void MCAN_initialize(uint32_t baseAddr)
             MCAN_addStdMsgIDFilter(baseAddr, j, &stdXCPFiltElem[j]);
         }
     }
-                        
+
     if(MW_CONNECTIONINFO_CAN_ISCANIDEXTENDED)
     {
         for(j = 0; j < EXT_FILT_CNT; j++)
@@ -265,7 +265,7 @@ void App_xcpmcanEnableIntr(uint32_t baseAddr, uint16_t intrNum)
 {
     HwiP_Params     hwiPrms;
     int32_t status;
-    // uint32_t baseAddr = (uint32_t)baseAddr; 
+    // uint32_t baseAddr = (uint32_t)baseAddr;
     HwiP_Object     gMcanHwiObject;
 
     MCAN_enableIntr(baseAddr, MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG , (uint32_t)TRUE);
@@ -275,7 +275,7 @@ void App_xcpmcanEnableIntr(uint32_t baseAddr, uint16_t intrNum)
 
     HwiP_Params_init(&hwiPrms);
     hwiPrms.intNum      = intrNum;
-    hwiPrms.priority    = 4U; 
+    hwiPrms.priority    = 4U;
     hwiPrms.callback    = &App_mcanUserISR;
     status              = HwiP_construct(&gMcanHwiObject, &hwiPrms);
 }
@@ -297,12 +297,12 @@ int rtIOStreamSend(int streamID, const void *src, size_t size, size_t *sizeSent)
     {
         if((strcmp(board, "AM263PX ControlCard") == 0))
         {
-        baseAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
-   
+            baseAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
+
         }
         else if((strcmp(board, "AM263PX LP") == 0))
         {
-        baseAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
+            baseAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
 
         }
     }
@@ -322,9 +322,9 @@ int rtIOStreamSend(int streamID, const void *src, size_t size, size_t *sizeSent)
         }
     }
     #endif
-  
 
-   if(!MW_CONNECTIONINFO_CAN_ISCANIDEXTENDED)
+
+    if(!MW_CONNECTIONINFO_CAN_ISCANIDEXTENDED)
         txMsg.id = (((uint32_t)(MW_CONNECTIONINFO_CAN_CANIDRESPONSE) & APP_MCAN_STD_ID_MASK) << APP_MCAN_STD_ID_SHIFT);
     else
         txMsg.id = ((uint32_t)(MW_CONNECTIONINFO_CAN_CANIDRESPONSE) & MCAN_EXT_ID_MASK);
@@ -355,13 +355,13 @@ int rtIOStreamSend(int streamID, const void *src, size_t size, size_t *sizeSent)
     }while((txStatus & bitPos) != bitPos);
 
     *sizeSent = size;
-    
+
     return RTIOSTREAM_NO_ERROR;
 
 }
 
 char gbl_recv_buf[FIFO_SIZE];
-uint16_t ReceErrorCnt = 0; 
+uint16_t ReceErrorCnt = 0;
 int gbl_recv_len=0;
 int gbl_idx=0;
 
@@ -371,7 +371,7 @@ int rtIOStreamRecv(int streamID, void *dst, size_t size, size_t *sizeRecvd)
     uint32_t bitPos;
     MCAN_RxNewDataStatus    newDataStatus;
     MCAN_RxBufElement       rxMsg;
-    
+
     uint32_t baseAddr;
 
     String board = STR(MW_TARGETHARDWARE);
@@ -381,13 +381,13 @@ int rtIOStreamRecv(int streamID, void *dst, size_t size, size_t *sizeRecvd)
     {
         if((strcmp(board, "AM263PX ControlCard") == 0))
         {
-        baseAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
-   
+            baseAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
+
         }
         else if((strcmp(board, "AM263PX LP") == 0))
         {
-        baseAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
-       
+            baseAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
+
         }
     }
     #endif
@@ -397,12 +397,12 @@ int rtIOStreamRecv(int streamID, void *dst, size_t size, size_t *sizeRecvd)
         if((strcmp(board, "AM263X LP") == 0))
         {
             baseAddr = (uint32_t)CSL_MCAN0_MSG_RAM_U_BASE;
-     
+
         }
         else if((strcmp(board, "AM263X ControlCard") == 0))
         {
             baseAddr = (uint32_t)CSL_MCAN1_MSG_RAM_U_BASE;
-       
+
         }
     }
     #endif
@@ -432,7 +432,7 @@ int rtIOStreamRecv(int streamID, void *dst, size_t size, size_t *sizeRecvd)
 
     return RTIOSTREAM_NO_ERROR;
 
-    
+
 
 }
 
@@ -452,12 +452,12 @@ static void App_mcanUserISR()
         if((strcmp(board, "AM263PX ControlCard") == 0))
         {
             baseAddr = (uint32_t)CSL_MCAN4_MSG_RAM_U_BASE;
-       
+
         }
         else if((strcmp(board, "AM263PX LP") == 0))
         {
             baseAddr = (uint32_t)CSL_MCAN3_MSG_RAM_U_BASE;
-  
+
         }
     }
     #endif
@@ -467,14 +467,14 @@ static void App_mcanUserISR()
         if((strcmp(board, "AM263X LP") == 0))
         {
             baseAddr = (uint32_t)CSL_MCAN0_MSG_RAM_U_BASE;
-          
+
         }
         else if((strcmp(board, "AM263X ControlCard") == 0))
         {
             baseAddr = (uint32_t)CSL_MCAN1_MSG_RAM_U_BASE;
-  
+
         }
-        
+
     }
     #endif
 
@@ -486,24 +486,24 @@ static void App_mcanUserISR()
     if((intrStatus & MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG) == MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG)
     {
         MCAN_getNewDataStatus(baseAddr, &newDataStatus);
-        MCAN_clearNewDataStatus(baseAddr, &newDataStatus); 
+        MCAN_clearNewDataStatus(baseAddr, &newDataStatus);
 
         bitPos = (1U << bufNum);
 
         while(bitPos == (newDataStatus.statusLow & bitPos))
         {
-            MCAN_readMsgRam(baseAddr, MCAN_MEM_TYPE_BUF, bufNum, fifoNum, &rxMsg); 
+            MCAN_readMsgRam(baseAddr, MCAN_MEM_TYPE_BUF, bufNum, fifoNum, &rxMsg);
             recvLength = rxMsg.dlc;
             cnt = 0U;
             while(cnt < recvLength)
             {
                 mw_push_fifo((char)(rxMsg.data[cnt]));
                 cnt++;
-            } 
+            }
 
             MCAN_getNewDataStatus(baseAddr, &newDataStatus);
-            MCAN_clearNewDataStatus(baseAddr, &newDataStatus);   
-        }   
+            MCAN_clearNewDataStatus(baseAddr, &newDataStatus);
+        }
     }
 
     return;
@@ -526,15 +526,15 @@ void mw_push_fifo(char rx)
 
 int mw_pop_fifo(char *rx)
 {
-   if (extRxFifo.head == extRxFifo.tail) {
-       *rx = '\0';
-       return FALSE;
-   }
-   else {
-       *rx = extRxFifo.buf[extRxFifo.head];
-       extRxFifo.head = (extRxFifo.head+1)%FIFO_SIZE;
-       return TRUE;
-   }     
+    if (extRxFifo.head == extRxFifo.tail) {
+        *rx = '\0';
+        return FALSE;
+    }
+    else {
+        *rx = extRxFifo.buf[extRxFifo.head];
+        extRxFifo.head = (extRxFifo.head+1)%FIFO_SIZE;
+        return TRUE;
+    }
 }
 
 int rtIOStreamClose(int streamID)

@@ -1,41 +1,42 @@
 
 /********************************************************************
- * Copyright (C) 2025 Texas Instruments Incorporated.
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted provided that the following conditions
- *  are met:
- *
- *    Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *
- *    Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the
- *    distribution.
- *
- *    Neither the name of Texas Instruments Incorporated nor the names of
- *    its contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
+* Copyright (C) 2025 Texas Instruments Incorporated.
+*
+*  Redistribution and use in source and binary forms, with or without
+*  modification, are permitted provided that the following conditions
+*  are met:
+*
+*    Redistributions of source code must retain the above copyright
+*    notice, this list of conditions and the following disclaimer.
+*
+*    Redistributions in binary form must reproduce the above copyright
+*    notice, this list of conditions and the following disclaimer in the
+*    documentation and/or other materials provided with the
+*    distribution.
+*
+*    Neither the name of Texas Instruments Incorporated nor the names of
+*    its contributors may be used to endorse or promote products derived
+*    from this software without specific prior written permission.
+*
+*  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+*  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+*  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+*  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+*  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+*  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+*  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+*  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+*  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+*  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+*  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*
 */
 
 
 
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 
 #include "am261x_main.h"
 
@@ -92,7 +93,7 @@ const CacheP_Config gCacheConfig RODATA_CFG_SECTION = {
 };
 
 /* ----------- MpuP_armv7 ----------- */
-#define CONFIG_MPU_NUM_REGIONS  (4u)
+#define CONFIG_MPU_NUM_REGIONS  (5u)
 
 const MpuP_Config gMpuConfig RODATA_CFG_SECTION = {
     .numRegions = CONFIG_MPU_NUM_REGIONS,
@@ -114,7 +115,7 @@ const MpuP_RegionConfig gMpuRegionConfig[CONFIG_MPU_NUM_REGIONS] RODATA_CFG_SECT
             .tex = 0,
             .accessPerm = MpuP_AP_S_RW_U_R,
             .subregionDisableMask = 0x0u
-        },
+            },
     },
     {
         .baseAddr = 0x0u,
@@ -128,7 +129,7 @@ const MpuP_RegionConfig gMpuRegionConfig[CONFIG_MPU_NUM_REGIONS] RODATA_CFG_SECT
             .tex = 1,
             .accessPerm = MpuP_AP_S_RW_U_R,
             .subregionDisableMask = 0x0u
-        },
+            },
     },
     {
         .baseAddr = 0x80000u,
@@ -142,7 +143,7 @@ const MpuP_RegionConfig gMpuRegionConfig[CONFIG_MPU_NUM_REGIONS] RODATA_CFG_SECT
             .tex = 1,
             .accessPerm = MpuP_AP_S_RW_U_R,
             .subregionDisableMask = 0x0u
-        },
+            },
     },
     {
         .baseAddr = 0x70000000u,
@@ -156,7 +157,7 @@ const MpuP_RegionConfig gMpuRegionConfig[CONFIG_MPU_NUM_REGIONS] RODATA_CFG_SECT
             .tex = 1,
             .accessPerm = MpuP_AP_S_RW_U_R,
             .subregionDisableMask = 0x0u
-        },
+            },
     },
     {
         .baseAddr = 0x50000000u,
@@ -170,7 +171,7 @@ const MpuP_RegionConfig gMpuRegionConfig[CONFIG_MPU_NUM_REGIONS] RODATA_CFG_SECT
             .tex = 1,
             .accessPerm = MpuP_AP_ALL_RW,
             .subregionDisableMask = 0x0u
-        },
+            },
     },
 };
 
@@ -182,7 +183,7 @@ const MpuP_RegionConfig gMpuRegionConfig[CONFIG_MPU_NUM_REGIONS] RODATA_CFG_SECT
 uint32_t gR5ClockFrequency = SOC_RCM_R5_FREQ_500MHZ;
 
 ClockP_Config gClockConfig = {
-    .timerBaseAddr = RTI0_BASE_ADDR, 
+    .timerBaseAddr = RTI0_BASE_ADDR,
     .timerHwiIntNum = 124,
     .timerInputClkHz = 25000000,
     .timerInputPreScaler = 1,
@@ -194,10 +195,10 @@ ClockP_Config gClockConfig = {
 #define BOOT_SECTION __attribute__((section(".text.boot"), do_not_share))
 
 /* This function is called by _c_int00 */
-void BOOT_SECTION __mpu_init() 
+void BOOT_SECTION __mpu_init()
 {
     MpuP_init();
-    
+
     CacheP_init();
 }
 
@@ -213,8 +214,8 @@ typedef struct Pinmux_Cfg{
 
 
 /*
- * UART
- */
+* UART
+*/
 
 
 // /* UART objects - initialized by the driver */
@@ -229,7 +230,7 @@ Pinmux_PerCfg_t gPinMuxMainDomainCfg_init[140];
 
 void Drivers_uartClose(void)
 {
-  
+
 }
 
 
@@ -375,7 +376,7 @@ static PinmuxCfg gPinMuxMainDomainCfg[] = {
     {PIN_GPIO136, ( PIN_MODE(MW_PIN_UART1_RTSN_IOMUX) | PIN_PULL_DISABLE | PIN_SLEW_RATE_LOW ), MW_PINMUX136_ENABLE_SEL },
     {PIN_GPIO137, ( PIN_MODE(MW_PIN_UART2_RTSN_IOMUX) | PIN_PULL_DISABLE | PIN_SLEW_RATE_LOW ), MW_PINMUX137_ENABLE_SEL },
     {PIN_GPIO138, ( PIN_MODE(MW_PIN_CLKOUT0_IOMUX) | PIN_PULL_DISABLE | PIN_SLEW_RATE_LOW ), MW_PINMUX138_ENABLE_SEL },
-    
+
     {PINMUX_END, PINMUX_END, 1}
 };
 
@@ -400,18 +401,18 @@ void SOCModulesInit(void)
 {
     uint8_t indx = 0;
 
-    
-        gSocModules[indx] = SOC_RcmPeripheralId_LIN0_UART0; 
-        gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_LIN0_UART0;
-        gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
-        gSocModulesClockFrequency[indx].clkRate = 48000000;
-        indx++;
-           
-    
+
+    gSocModules[indx] = SOC_RcmPeripheralId_LIN0_UART0;
+    gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_LIN0_UART0;
+    gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
+    gSocModulesClockFrequency[indx].clkRate = 48000000;
+    indx++;
+
+
 
     if(MW_UART1_ENABLE_SEL == 1)
     {
-        gSocModules[indx] = SOC_RcmPeripheralId_LIN1_UART1; 
+        gSocModules[indx] = SOC_RcmPeripheralId_LIN1_UART1;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_LIN1_UART1;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
         gSocModulesClockFrequency[indx].clkRate = 48000000;
@@ -420,7 +421,7 @@ void SOCModulesInit(void)
 
     if(MW_UART2_ENABLE_SEL == 1)
     {
-        gSocModules[indx] = SOC_RcmPeripheralId_LIN2_UART2; 
+        gSocModules[indx] = SOC_RcmPeripheralId_LIN2_UART2;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_LIN2_UART2;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
         gSocModulesClockFrequency[indx].clkRate = 48000000;
@@ -429,7 +430,7 @@ void SOCModulesInit(void)
 
     if(MW_UART3_ENABLE_SEL == 1)
     {
-        gSocModules[indx] = SOC_RcmPeripheralId_LIN3_UART3; 
+        gSocModules[indx] = SOC_RcmPeripheralId_LIN3_UART3;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_LIN3_UART3;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
         gSocModulesClockFrequency[indx].clkRate = 48000000;
@@ -439,7 +440,7 @@ void SOCModulesInit(void)
 
     if(MW_ENABLE_MCAN0_SEL == 1)
     {
-        gSocModules[indx] = SOC_RcmPeripheralId_MCAN0; 
+        gSocModules[indx] = SOC_RcmPeripheralId_MCAN0;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_MCAN0;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
         gSocModulesClockFrequency[indx].clkRate = 80000000;
@@ -448,7 +449,7 @@ void SOCModulesInit(void)
 
     if(MW_ENABLE_MCAN1_SEL == 1)
     {
-        gSocModules[indx] = SOC_RcmPeripheralId_MCAN1; 
+        gSocModules[indx] = SOC_RcmPeripheralId_MCAN1;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_MCAN1;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT0;
         gSocModulesClockFrequency[indx].clkRate = 80000000;
@@ -460,7 +461,7 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_MCSPI0;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_MCSPI0;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_SYS_CLK;
-        gSocModulesClockFrequency[indx].clkRate = 50000000; 
+        gSocModulesClockFrequency[indx].clkRate = 50000000;
         indx++;
     }
 
@@ -469,7 +470,7 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_MCSPI1;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_MCSPI1;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_SYS_CLK;
-        gSocModulesClockFrequency[indx].clkRate = 50000000; 
+        gSocModulesClockFrequency[indx].clkRate = 50000000;
         indx++;
     }
 
@@ -478,7 +479,7 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_MCSPI2;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_MCSPI2;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_SYS_CLK;
-        gSocModulesClockFrequency[indx].clkRate = 50000000; 
+        gSocModulesClockFrequency[indx].clkRate = 50000000;
         indx++;
     }
 
@@ -487,7 +488,7 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_MCSPI3;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_MCSPI3;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_SYS_CLK;
-        gSocModulesClockFrequency[indx].clkRate = 50000000; 
+        gSocModulesClockFrequency[indx].clkRate = 50000000;
         indx++;
     }
 
@@ -496,7 +497,7 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_CONTROLSS_PLL;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_CONTROLSS_PLL;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT2;
-        gSocModulesClockFrequency[indx].clkRate = 500000000; 
+        gSocModulesClockFrequency[indx].clkRate = 500000000;
         indx++;
     }
 
@@ -505,7 +506,7 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_CONTROLSS_PLL;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_CONTROLSS_PLL;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_CORE_HSDIV0_CLKOUT2;
-        gSocModulesClockFrequency[indx].clkRate = 500000000; 
+        gSocModulesClockFrequency[indx].clkRate = 500000000;
         indx++;
     }
     if(MW_ENABLE_I2C_SEL == 1)
@@ -513,16 +514,16 @@ void SOCModulesInit(void)
         gSocModules[indx] = SOC_RcmPeripheralId_I2C;
         gSocModulesClockFrequency[indx].moduleId = SOC_RcmPeripheralId_I2C;
         gSocModulesClockFrequency[indx].clkId = SOC_RcmPeripheralClockSource_DPLL_PER_HSDIV0_CLKOUT0;
-        gSocModulesClockFrequency[indx].clkRate = 48000000; 
+        gSocModulesClockFrequency[indx].clkRate = 48000000;
         indx++;
 
     }
 
     gSocModules[indx] = SOC_MODULES_END;
-    gSocModulesClockFrequency[indx].moduleId = SOC_MODULES_END; 
+    gSocModulesClockFrequency[indx].moduleId = SOC_MODULES_END;
     gSocModulesClockFrequency[indx].clkId = SOC_MODULES_END;
     gSocModulesClockFrequency[indx].clkRate = SOC_MODULES_END;
-   
+
 }
 
 void Module_clockEnable(void)
@@ -546,10 +547,10 @@ void Module_clockSetFrequency(void)
     while(gSocModulesClockFrequency[i].moduleId!=SOC_MODULES_END)
     {
         status = SOC_moduleSetClockFrequency(
-                    gSocModulesClockFrequency[i].moduleId,
-                    gSocModulesClockFrequency[i].clkId,
-                    gSocModulesClockFrequency[i].clkRate
-                    );
+            gSocModulesClockFrequency[i].moduleId,
+            gSocModulesClockFrequency[i].clkId,
+            gSocModulesClockFrequency[i].clkRate
+        );
         DebugP_assertNoLog(status == SystemP_SUCCESS);
         i++;
     }
@@ -568,21 +569,18 @@ UARTLLD_InitObject gUartInitObject[CONFIG_UART_NUM_LLD_INSTANCES];
 
 void Drivers_uartOpen(void)
 {
-        
-    int32_t status = UART_STATUS_SUCCESS;
-    uint32_t baudRate, intrNum, baseAddr, BaudRateSel;
+    uint32_t baudRate, baseAddr, BaudRateSel;
     uint32_t i;
-    
+
     for(i = 0; i<CONFIG_UART_NUM_LLD_INSTANCES; i++)
     {
-        status = UART_STATUS_SUCCESS;
         intrNumUART0 = 73U;
         gUartInitObject[i].inputClkFreq       = 48000000U;
         gUartInitObject[i].hwFlowControl      = FALSE;
         gUartInitObject[i].hwFlowControlThr   = UART_RXTRIGLVL_16;
         gUartInitObject[i].clockP_get         = ClockP_getTicks;
         gUartInitObject[i].clockP_usecToTick  = ClockP_usecToTicks;
-        
+
 
         if(i == 0)
         {
@@ -632,12 +630,12 @@ void Drivers_uartOpen(void)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_32;
             else if(MW_UART0_TX_TRIGGER_SEL == 4)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_56;
-           
+
             gUartInitObject[i].writeCompleteCallbackFxn = NULL;
             gUartInitObject[i].readCompleteCallbackFxn  = NULL;
-           
 
-    
+
+
         }
         else if(i == 1)
         {
@@ -687,10 +685,10 @@ void Drivers_uartOpen(void)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_32;
             else if(MW_UART1_TX_TRIGGER_SEL == 4)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_56;
-            
+
             gUartInitObject[i].writeCompleteCallbackFxn = NULL;
             gUartInitObject[i].readCompleteCallbackFxn  = NULL;
-            
+
         }
         else if(i == 2)
         {
@@ -740,10 +738,10 @@ void Drivers_uartOpen(void)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_32;
             else if(MW_UART2_TX_TRIGGER_SEL == 4)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_56;
-         
-                gUartInitObject[i].writeCompleteCallbackFxn = NULL;
-                gUartInitObject[i].readCompleteCallbackFxn  = NULL;
-           
+
+            gUartInitObject[i].writeCompleteCallbackFxn = NULL;
+            gUartInitObject[i].readCompleteCallbackFxn  = NULL;
+
         }
         else if(i == 3)
         {
@@ -793,10 +791,10 @@ void Drivers_uartOpen(void)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_32;
             else if(MW_UART3_TX_TRIGGER_SEL == 4)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_56;
-           
+
             gUartInitObject[i].writeCompleteCallbackFxn = NULL;
             gUartInitObject[i].readCompleteCallbackFxn  = NULL;
-           
+
         }
         else if(i == 4)
         {
@@ -846,10 +844,10 @@ void Drivers_uartOpen(void)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_32;
             else if(MW_UART4_TX_TRIGGER_SEL == 4)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_56;
-          
+
             gUartInitObject[i].writeCompleteCallbackFxn = NULL;
             gUartInitObject[i].readCompleteCallbackFxn  = NULL;
-           
+
         }
         else if(i == 5)
         {
@@ -899,234 +897,171 @@ void Drivers_uartOpen(void)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_32;
             else if(MW_UART5_TX_TRIGGER_SEL == 4)
                 gUartInitObject[i].txTrigLvl      = UART_TXTRIGLVL_56;
-           
+
             gUartInitObject[i].writeCompleteCallbackFxn = NULL;
             gUartInitObject[i].readCompleteCallbackFxn  = NULL;
-            
-          
+
+
         }
-        
-            if(BaudRateSel == 0)
-                baudRate = 110;
-            else if(BaudRateSel == 1)
-                baudRate = 300;
-            else if(BaudRateSel == 2)
-                baudRate = 600;
-            else if(BaudRateSel == 3)
-                baudRate = 1200;
-            else if(BaudRateSel == 4)
-                baudRate = 2400;
-            else if(BaudRateSel == 5)
-                baudRate = 4800;
-            else if(BaudRateSel == 6)
-                baudRate = 9600;
-            else if(BaudRateSel == 7)
-                baudRate = 14400;
-            else if(BaudRateSel == 8)
-                baudRate = 19200;
-            else if(BaudRateSel == 9)
-                baudRate = 38400;
-            else if(BaudRateSel == 10)
-                baudRate = 57600;
-            else if(BaudRateSel == 11)
-                baudRate = 115200;
-            else if(BaudRateSel == 12)
-                baudRate = 230400;
-            else if(BaudRateSel == 13)
-                baudRate = 460800;
-            else if(BaudRateSel == 14)
-                baudRate = 921600;
 
-            gUartInitObject[i].baudRate   = baudRate;
-            gUartHandleLld[i]             = &gUartObject[i];
-            gUartHandleLld[i]->state      = UART_STATE_RESET;
-            gUartHandleLld[i]->baseAddr   = baseAddr;
-            gUartHandleLld[i]->hUartInit = &gUartInitObject[i];
+        if(BaudRateSel == 0)
+            baudRate = 110;
+        else if(BaudRateSel == 1)
+            baudRate = 300;
+        else if(BaudRateSel == 2)
+            baudRate = 600;
+        else if(BaudRateSel == 3)
+            baudRate = 1200;
+        else if(BaudRateSel == 4)
+            baudRate = 2400;
+        else if(BaudRateSel == 5)
+            baudRate = 4800;
+        else if(BaudRateSel == 6)
+            baudRate = 9600;
+        else if(BaudRateSel == 7)
+            baudRate = 14400;
+        else if(BaudRateSel == 8)
+            baudRate = 19200;
+        else if(BaudRateSel == 9)
+            baudRate = 38400;
+        else if(BaudRateSel == 10)
+            baudRate = 57600;
+        else if(BaudRateSel == 11)
+            baudRate = 115200;
+        else if(BaudRateSel == 12)
+            baudRate = 230400;
+        else if(BaudRateSel == 13)
+            baudRate = 460800;
+        else if(BaudRateSel == 14)
+            baudRate = 921600;
 
+        gUartInitObject[i].baudRate   = baudRate;
+        gUartHandleLld[i]             = &gUartObject[i];
+        gUartHandleLld[i]->state      = UART_STATE_RESET;
+        gUartHandleLld[i]->baseAddr   = baseAddr;
+        gUartHandleLld[i]->hUartInit = &gUartInitObject[i];
 
-            if((i==0) && MW_UART0_ENABLE_SEL == 1)
-            {
-                  status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==1) && MW_UART1_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==2) && MW_UART2_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==3) && MW_UART3_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==4) && MW_UART4_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==5) && MW_UART5_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
+        if(i == 0 && (MW_UART0_TRANSFER_MODE_SEL == 1))
+        {
 
-            DebugP_assert(status == UART_STATUS_SUCCESS);
+            if(MW_UART0_CTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_CTS);
+            if(MW_UART0_RTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_RTS);
+            if(MW_UART0_XOFFINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_XOFF);
+            if(MW_UART0_SLEEPMODEINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_SLEEPMODE);
+            if(MW_UART0_INTLINESTATUS_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_LINE_STAT);
+            if(MW_UART0_MODEMSTATUSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_MODEM_STAT);
+            if(MW_UART0_RHRINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_RHR_CTI);
+            if(MW_UART0_THREINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_THR);
 
-            int32_t status = UART_STATUS_SUCCESS;
+        }
+        else if(i == 1 && (MW_UART1_TRANSFER_MODE_SEL == 1))
+        {
+            if(MW_UART1_CTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);
+            if(MW_UART1_RTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS);
+            if(MW_UART1_XOFFINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF);
+            if(MW_UART1_SLEEPMODEINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE);
+            if(MW_UART1_INTLINESTATUS_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
+            if(MW_UART1_MODEMSTATUSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
+            if(MW_UART1_RHRINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
+            if(MW_UART1_THREINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
 
-            gUartInitObject[i].baudRate   = baudRate;
-            gUartHandleLld[i]             = &gUartObject[i];
-            gUartHandleLld[i]->state      = UART_STATE_RESET;
-            gUartHandleLld[i]->baseAddr   = baseAddr;
-            gUartHandleLld[i]->hUartInit = &gUartInitObject[i];
+        }
+        else if(i == 2 && (MW_UART2_TRANSFER_MODE_SEL == 1))
+        {
+            if(MW_UART2_CTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);
+            if(MW_UART2_RTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS);
+            if(MW_UART2_XOFFINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF);
+            if(MW_UART2_SLEEPMODEINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE);
+            if(MW_UART2_INTLINESTATUS_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
+            if(MW_UART2_MODEMSTATUSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
+            if(MW_UART2_RHRINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
+            if(MW_UART2_THREINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
+        }
+        else if(i == 3 && (MW_UART3_TRANSFER_MODE_SEL == 1))
+        {
+            if(MW_UART3_CTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);
+            if(MW_UART3_RTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS);
+            if(MW_UART3_XOFFINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF);
+            if(MW_UART3_SLEEPMODEINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE);
+            if(MW_UART3_INTLINESTATUS_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
+            if(MW_UART3_MODEMSTATUSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
+            if(MW_UART3_RHRINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
+            if(MW_UART3_THREINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
+        }
+        else if(i == 4 && (MW_UART4_TRANSFER_MODE_SEL == 1))
+        {
+            if(MW_UART4_CTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);
+            if(MW_UART4_RTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS);
+            if(MW_UART4_XOFFINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF);
+            if(MW_UART4_SLEEPMODEINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE);
+            if(MW_UART4_INTLINESTATUS_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
+            if(MW_UART4_MODEMSTATUSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
+            if(MW_UART4_RHRINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
+            if(MW_UART4_THREINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
+        }
+        else if(i == 5 && (MW_UART5_TRANSFER_MODE_SEL == 1))
+        {
 
+            if(MW_UART5_CTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);
+            if(MW_UART5_RTSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS);
+            if(MW_UART5_XOFFINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF);
+            if(MW_UART5_SLEEPMODEINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE);
+            if(MW_UART5_INTLINESTATUS_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
+            if(MW_UART5_MODEMSTATUSINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
+            if(MW_UART5_RHRINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
+            if(MW_UART5_THREINT_SEL == 1)
+                UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
+        }
+        UART_lld_init(gUartHandleLld[i]);
 
-            if((i==0) && MW_UART0_ENABLE_SEL == 1)
-            {
-                  status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==1) && MW_UART1_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==2) && MW_UART2_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==3) && MW_UART3_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==4) && MW_UART4_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-            else if((i==5) && MW_UART5_ENABLE_SEL == 1)
-            {
-                status += UART_lld_init(gUartHandleLld[i]);
-            }
-
-            DebugP_assert(status == UART_STATUS_SUCCESS);
-
-            if(i == 0 && (MW_UART0_TRANSFER_MODE_SEL == 1))
-            {
-               
-                if(MW_UART0_CTSINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_CTS);  
-                if(MW_UART0_RTSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_RTS); 
-                if(MW_UART0_XOFFINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_XOFF); 
-                if(MW_UART0_SLEEPMODEINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_SLEEPMODE); 
-                if(MW_UART0_INTLINESTATUS_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_LINE_STAT);
-                if(MW_UART0_MODEMSTATUSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_MODEM_STAT);
-                if(MW_UART0_RHRINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_RHR_CTI);
-                if(MW_UART0_THREINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[0]->baseAddr, UART_INTR_THR);
-                   
-            }
-            else if(i == 1 && (MW_UART1_TRANSFER_MODE_SEL == 1))
-            {
-                if(MW_UART1_CTSINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);  
-                if(MW_UART1_RTSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS); 
-                if(MW_UART1_XOFFINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF); 
-                if(MW_UART1_SLEEPMODEINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE); 
-                if(MW_UART1_INTLINESTATUS_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
-                if(MW_UART1_MODEMSTATUSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
-                if(MW_UART1_RHRINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
-                if(MW_UART1_THREINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
-                
-            }
-            else if(i == 2 && (MW_UART2_TRANSFER_MODE_SEL == 1))
-            {
-                if(MW_UART2_CTSINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);  
-                if(MW_UART2_RTSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS); 
-                if(MW_UART2_XOFFINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF); 
-                if(MW_UART2_SLEEPMODEINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE); 
-                if(MW_UART2_INTLINESTATUS_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
-                if(MW_UART2_MODEMSTATUSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
-                if(MW_UART2_RHRINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
-                if(MW_UART2_THREINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
-            }
-            else if(i == 3 && (MW_UART3_TRANSFER_MODE_SEL == 1))
-            {
-                if(MW_UART3_CTSINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);  
-                if(MW_UART3_RTSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS); 
-                if(MW_UART3_XOFFINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF); 
-                if(MW_UART3_SLEEPMODEINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE); 
-                if(MW_UART3_INTLINESTATUS_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
-                if(MW_UART3_MODEMSTATUSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
-                if(MW_UART3_RHRINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
-                if(MW_UART3_THREINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
-            }
-            else if(i == 4 && (MW_UART4_TRANSFER_MODE_SEL == 1))
-            {
-                if(MW_UART4_CTSINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);  
-                if(MW_UART4_RTSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS); 
-                if(MW_UART4_XOFFINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF); 
-                if(MW_UART4_SLEEPMODEINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE); 
-                if(MW_UART4_INTLINESTATUS_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
-                if(MW_UART4_MODEMSTATUSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
-                if(MW_UART4_RHRINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
-                if(MW_UART4_THREINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);
-            }
-            else if(i == 5 && (MW_UART5_TRANSFER_MODE_SEL == 1))
-            {
-                
-                if(MW_UART5_CTSINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_CTS);  
-                if(MW_UART5_RTSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RTS); 
-                if(MW_UART5_XOFFINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_XOFF); 
-                if(MW_UART5_SLEEPMODEINT_SEL == 1)
-                   UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_SLEEPMODE); 
-                if(MW_UART5_INTLINESTATUS_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_LINE_STAT);
-                if(MW_UART5_MODEMSTATUSINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_MODEM_STAT);
-                if(MW_UART5_RHRINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_RHR_CTI);
-                if(MW_UART5_THREINT_SEL == 1)
-                    UART_intrEnable(gUartHandleLld[i]->baseAddr, UART_INTR_THR);         
-            }
-
-}
+    }
 }
 
 
@@ -1148,12 +1083,12 @@ void Pinmux_init(void)
         }
     }
     Pinmux_config(gPinMuxMainDomainCfg_init, PINMUX_DOMAIN_ID_MAIN);
-    
+
 }
 
 void PowerClock_init(void)
 {
-    SOCModulesInit();   
+    SOCModulesInit();
     Module_clockEnable();
     Module_clockSetFrequency();
 }
@@ -1189,8 +1124,8 @@ void Dpl_init(void)
 void Drivers_intXbarOpen(void)
 {
     /* Interrupt XBAR*/
-    
-   uint32_t group0_mask[32];
+
+    uint32_t group0_mask[32];
     uint32_t group1_mask[32];
     uint32_t group2_mask[32];
     uint32_t group3_mask[32];
@@ -1299,7 +1234,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[10] = (uint32_t)MW_INTXBAR10_ECAPINT_SEL;
     group6_mask[10] = (uint32_t)MW_INTXBAR10_EQEPINT_SEL;
     group7_mask[10] = (uint32_t)MW_INTXBAR10_CMPSSAINT_SEL;
-    
+
     group0_mask[11] = (uint32_t)MW_INTXBAR11_EPWMINT_SEL;
     group1_mask[11] = (uint32_t)MW_INTXBAR11_EPWMTZINT_SEL;
     group2_mask[11] = (uint32_t)MW_INTXBAR11_ADCINT_SEL;
@@ -1308,7 +1243,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[11] = (uint32_t)MW_INTXBAR11_ECAPINT_SEL;
     group6_mask[11] = (uint32_t)MW_INTXBAR11_EQEPINT_SEL;
     group7_mask[11] = (uint32_t)MW_INTXBAR11_CMPSSAINT_SEL;
-    
+
     group0_mask[12] = (uint32_t)MW_INTXBAR12_EPWMINT_SEL;
     group1_mask[12] = (uint32_t)MW_INTXBAR12_EPWMTZINT_SEL;
     group2_mask[12] = (uint32_t)MW_INTXBAR12_ADCINT_SEL;
@@ -1317,7 +1252,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[12] = (uint32_t)MW_INTXBAR12_ECAPINT_SEL;
     group6_mask[12] = (uint32_t)MW_INTXBAR12_EQEPINT_SEL;
     group7_mask[12] = (uint32_t)MW_INTXBAR12_CMPSSAINT_SEL;
-    
+
     group0_mask[13] = (uint32_t)MW_INTXBAR13_EPWMINT_SEL;
     group1_mask[13] = (uint32_t)MW_INTXBAR13_EPWMTZINT_SEL;
     group2_mask[13] = (uint32_t)MW_INTXBAR13_ADCINT_SEL;
@@ -1326,7 +1261,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[13] = (uint32_t)MW_INTXBAR13_ECAPINT_SEL;
     group6_mask[13] = (uint32_t)MW_INTXBAR13_EQEPINT_SEL;
     group7_mask[13] = (uint32_t)MW_INTXBAR13_CMPSSAINT_SEL;
-    
+
     group0_mask[14] = (uint32_t)MW_INTXBAR14_EPWMINT_SEL;
     group1_mask[14] = (uint32_t)MW_INTXBAR14_EPWMTZINT_SEL;
     group2_mask[14] = (uint32_t)MW_INTXBAR14_ADCINT_SEL;
@@ -1335,7 +1270,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[14] = (uint32_t)MW_INTXBAR14_ECAPINT_SEL;
     group6_mask[14] = (uint32_t)MW_INTXBAR14_EQEPINT_SEL;
     group7_mask[14] = (uint32_t)MW_INTXBAR14_CMPSSAINT_SEL;
-    
+
     group0_mask[15] = (uint32_t)MW_INTXBAR15_EPWMINT_SEL;
     group1_mask[15] = (uint32_t)MW_INTXBAR15_EPWMTZINT_SEL;
     group2_mask[15] = (uint32_t)MW_INTXBAR15_ADCINT_SEL;
@@ -1344,7 +1279,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[15] = (uint32_t)MW_INTXBAR15_ECAPINT_SEL;
     group6_mask[15] = (uint32_t)MW_INTXBAR15_EQEPINT_SEL;
     group7_mask[15] = (uint32_t)MW_INTXBAR15_CMPSSAINT_SEL;
-    
+
     group0_mask[16] = (uint32_t)MW_INTXBAR16_EPWMINT_SEL;
     group1_mask[16] = (uint32_t)MW_INTXBAR16_EPWMTZINT_SEL;
     group2_mask[16] = (uint32_t)MW_INTXBAR16_ADCINT_SEL;
@@ -1353,7 +1288,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[16] = (uint32_t)MW_INTXBAR16_ECAPINT_SEL;
     group6_mask[16] = (uint32_t)MW_INTXBAR16_EQEPINT_SEL;
     group7_mask[16] = (uint32_t)MW_INTXBAR16_CMPSSAINT_SEL;
-    
+
     group0_mask[17] = (uint32_t)MW_INTXBAR17_EPWMINT_SEL;
     group1_mask[17] = (uint32_t)MW_INTXBAR17_EPWMTZINT_SEL;
     group2_mask[17] = (uint32_t)MW_INTXBAR17_ADCINT_SEL;
@@ -1362,7 +1297,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[17] = (uint32_t)MW_INTXBAR17_ECAPINT_SEL;
     group6_mask[17] = (uint32_t)MW_INTXBAR17_EQEPINT_SEL;
     group7_mask[17] = (uint32_t)MW_INTXBAR17_CMPSSAINT_SEL;
-    
+
     group0_mask[18] = (uint32_t)MW_INTXBAR18_EPWMINT_SEL;
     group1_mask[18] = (uint32_t)MW_INTXBAR18_EPWMTZINT_SEL;
     group2_mask[18] = (uint32_t)MW_INTXBAR18_ADCINT_SEL;
@@ -1371,7 +1306,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[18] = (uint32_t)MW_INTXBAR18_ECAPINT_SEL;
     group6_mask[18] = (uint32_t)MW_INTXBAR18_EQEPINT_SEL;
     group7_mask[18] = (uint32_t)MW_INTXBAR18_CMPSSAINT_SEL;
-    
+
     group0_mask[19] = (uint32_t)MW_INTXBAR19_EPWMINT_SEL;
     group1_mask[19] = (uint32_t)MW_INTXBAR19_EPWMTZINT_SEL;
     group2_mask[19] = (uint32_t)MW_INTXBAR19_ADCINT_SEL;
@@ -1380,7 +1315,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[19] = (uint32_t)MW_INTXBAR19_ECAPINT_SEL;
     group6_mask[19] = (uint32_t)MW_INTXBAR19_EQEPINT_SEL;
     group7_mask[19] = (uint32_t)MW_INTXBAR19_CMPSSAINT_SEL;
-    
+
     group0_mask[20] = (uint32_t)MW_INTXBAR20_EPWMINT_SEL;
     group1_mask[20] = (uint32_t)MW_INTXBAR20_EPWMTZINT_SEL;
     group2_mask[20] = (uint32_t)MW_INTXBAR20_ADCINT_SEL;
@@ -1389,7 +1324,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[20] = (uint32_t)MW_INTXBAR20_ECAPINT_SEL;
     group6_mask[20] = (uint32_t)MW_INTXBAR20_EQEPINT_SEL;
     group7_mask[20] = (uint32_t)MW_INTXBAR20_CMPSSAINT_SEL;
-    
+
     group0_mask[21] = (uint32_t)MW_INTXBAR21_EPWMINT_SEL;
     group1_mask[21] = (uint32_t)MW_INTXBAR21_EPWMTZINT_SEL;
     group2_mask[21] = (uint32_t)MW_INTXBAR21_ADCINT_SEL;
@@ -1398,7 +1333,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[21] = (uint32_t)MW_INTXBAR21_ECAPINT_SEL;
     group6_mask[21] = (uint32_t)MW_INTXBAR21_EQEPINT_SEL;
     group7_mask[21] = (uint32_t)MW_INTXBAR21_CMPSSAINT_SEL;
-    
+
     group0_mask[22] = (uint32_t)MW_INTXBAR22_EPWMINT_SEL;
     group1_mask[22] = (uint32_t)MW_INTXBAR22_EPWMTZINT_SEL;
     group2_mask[22] = (uint32_t)MW_INTXBAR22_ADCINT_SEL;
@@ -1407,7 +1342,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[22] = (uint32_t)MW_INTXBAR22_ECAPINT_SEL;
     group6_mask[22] = (uint32_t)MW_INTXBAR22_EQEPINT_SEL;
     group7_mask[22] = (uint32_t)MW_INTXBAR22_CMPSSAINT_SEL;
-    
+
     group0_mask[23] = (uint32_t)MW_INTXBAR23_EPWMINT_SEL;
     group1_mask[23] = (uint32_t)MW_INTXBAR23_EPWMTZINT_SEL;
     group2_mask[23] = (uint32_t)MW_INTXBAR23_ADCINT_SEL;
@@ -1416,7 +1351,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[23] = (uint32_t)MW_INTXBAR23_ECAPINT_SEL;
     group6_mask[23] = (uint32_t)MW_INTXBAR23_EQEPINT_SEL;
     group7_mask[23] = (uint32_t)MW_INTXBAR23_CMPSSAINT_SEL;
-    
+
     group0_mask[24] = (uint32_t)MW_INTXBAR24_EPWMINT_SEL;
     group1_mask[24] = (uint32_t)MW_INTXBAR24_EPWMTZINT_SEL;
     group2_mask[24] = (uint32_t)MW_INTXBAR24_ADCINT_SEL;
@@ -1425,7 +1360,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[24] = (uint32_t)MW_INTXBAR24_ECAPINT_SEL;
     group6_mask[24] = (uint32_t)MW_INTXBAR24_EQEPINT_SEL;
     group7_mask[24] = (uint32_t)MW_INTXBAR24_CMPSSAINT_SEL;
-    
+
     group0_mask[25] = (uint32_t)MW_INTXBAR25_EPWMINT_SEL;
     group1_mask[25] = (uint32_t)MW_INTXBAR25_EPWMTZINT_SEL;
     group2_mask[25] = (uint32_t)MW_INTXBAR25_ADCINT_SEL;
@@ -1434,7 +1369,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[25] = (uint32_t)MW_INTXBAR25_ECAPINT_SEL;
     group6_mask[25] = (uint32_t)MW_INTXBAR25_EQEPINT_SEL;
     group7_mask[25] = (uint32_t)MW_INTXBAR25_CMPSSAINT_SEL;
-    
+
     group0_mask[26] = (uint32_t)MW_INTXBAR26_EPWMINT_SEL;
     group1_mask[26] = (uint32_t)MW_INTXBAR26_EPWMTZINT_SEL;
     group2_mask[26] = (uint32_t)MW_INTXBAR26_ADCINT_SEL;
@@ -1443,7 +1378,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[26] = (uint32_t)MW_INTXBAR26_ECAPINT_SEL;
     group6_mask[26] = (uint32_t)MW_INTXBAR26_EQEPINT_SEL;
     group7_mask[26] = (uint32_t)MW_INTXBAR26_CMPSSAINT_SEL;
-    
+
     group0_mask[27] = (uint32_t)MW_INTXBAR27_EPWMINT_SEL;
     group1_mask[27] = (uint32_t)MW_INTXBAR27_EPWMTZINT_SEL;
     group2_mask[27] = (uint32_t)MW_INTXBAR27_ADCINT_SEL;
@@ -1452,7 +1387,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[27] = (uint32_t)MW_INTXBAR27_ECAPINT_SEL;
     group6_mask[27] = (uint32_t)MW_INTXBAR27_EQEPINT_SEL;
     group7_mask[27] = (uint32_t)MW_INTXBAR27_CMPSSAINT_SEL;
-    
+
     group0_mask[28] = (uint32_t)MW_INTXBAR28_EPWMINT_SEL;
     group1_mask[28] = (uint32_t)MW_INTXBAR28_EPWMTZINT_SEL;
     group2_mask[28] = (uint32_t)MW_INTXBAR28_ADCINT_SEL;
@@ -1461,7 +1396,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[28] = (uint32_t)MW_INTXBAR28_ECAPINT_SEL;
     group6_mask[28] = (uint32_t)MW_INTXBAR28_EQEPINT_SEL;
     group7_mask[28] = (uint32_t)MW_INTXBAR28_CMPSSAINT_SEL;
-    
+
     group0_mask[29] = (uint32_t)MW_INTXBAR29_EPWMINT_SEL;
     group1_mask[29] = (uint32_t)MW_INTXBAR29_EPWMTZINT_SEL;
     group2_mask[29] = (uint32_t)MW_INTXBAR29_ADCINT_SEL;
@@ -1470,7 +1405,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[29] = (uint32_t)MW_INTXBAR29_ECAPINT_SEL;
     group6_mask[29] = (uint32_t)MW_INTXBAR29_EQEPINT_SEL;
     group7_mask[29] = (uint32_t)MW_INTXBAR29_CMPSSAINT_SEL;
-    
+
     group0_mask[30] = (uint32_t)MW_INTXBAR30_EPWMINT_SEL;
     group1_mask[30] = (uint32_t)MW_INTXBAR30_EPWMTZINT_SEL;
     group2_mask[30] = (uint32_t)MW_INTXBAR30_ADCINT_SEL;
@@ -1479,7 +1414,7 @@ void Drivers_intXbarOpen(void)
     group5_mask[30] = (uint32_t)MW_INTXBAR30_ECAPINT_SEL;
     group6_mask[30] = (uint32_t)MW_INTXBAR30_EQEPINT_SEL;
     group7_mask[30] = (uint32_t)MW_INTXBAR30_CMPSSAINT_SEL;
-    
+
     group0_mask[31] = (uint32_t)MW_INTXBAR31_EPWMINT_SEL;
     group1_mask[31] = (uint32_t)MW_INTXBAR31_EPWMTZINT_SEL;
     group2_mask[31] = (uint32_t)MW_INTXBAR31_ADCINT_SEL;
@@ -1488,16 +1423,16 @@ void Drivers_intXbarOpen(void)
     group5_mask[31] = (uint32_t)MW_INTXBAR31_ECAPINT_SEL;
     group6_mask[31] = (uint32_t)MW_INTXBAR31_EQEPINT_SEL;
     group7_mask[31] = (uint32_t)MW_INTXBAR31_CMPSSAINT_SEL;
-    
+
 
     for( out = 0 ; out < 32 ; out++ )
     {
-        SOC_xbarSelectInterruptXBarInputSource_ext(CSL_CONTROLSS_INTXBAR_U_BASE, out, 
-                                               group0_mask[out], group1_mask[out], 
-                                               group2_mask[out], group3_mask[out], 
-                                               group4_mask[out], group5_mask[out], 
-                                               group6_mask[out], group7_mask[out], 0, 0);
-        
+        SOC_xbarSelectInterruptXBarInputSource_ext(CSL_CONTROLSS_INTXBAR_U_BASE, out,
+                                                   group0_mask[out], group1_mask[out],
+                                                   group2_mask[out], group3_mask[out],
+                                                   group4_mask[out], group5_mask[out],
+                                                   group6_mask[out], group7_mask[out], 0, 0);
+
     }
 
 }
@@ -1510,106 +1445,106 @@ void Drivers_gpioIntXbarOpen()
     {
         switch(out)
         {
-        case 0:
-            output_val = MW_GPIO_INT_XBAR0_OUTPUT_SEL;
-            break;
-        case 1:
-            output_val = MW_GPIO_INT_XBAR1_OUTPUT_SEL;
-            break;
-        case 2:
-            output_val = MW_GPIO_INT_XBAR2_OUTPUT_SEL;
-            break;
-        case 3:
-            output_val = MW_GPIO_INT_XBAR3_OUTPUT_SEL;
-            break;
-        case 4:
-            output_val = MW_GPIO_INT_XBAR_DMA0_OUTPUT_SEL;
-            break;
-        case 5:
-            output_val = MW_GPIO_INT_XBAR_DMA1_OUTPUT_SEL;
-            break;
-        case 6:
-            output_val = MW_GPIO_INT_XBAR_DMA2_OUTPUT_SEL;
-            break;
-        case 7:
-            output_val = MW_GPIO_INT_XBAR_DMA3_OUTPUT_SEL;
-            break;
-        case 8:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC10_OUTPUT_SEL;
-            break;
-        case 9:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC11_OUTPUT_SEL;
-            break;
-        case 10:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC12_OUTPUT_SEL;
-            break;
-        case 11:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC13_OUTPUT_SEL;
-            break;
-        case 12:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC14_OUTPUT_SEL;
-            break;
-        case 13:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC15_OUTPUT_SEL;
-            break;
-        case 14:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS10_OUTPUT_SEL;
-            break;
-        case 15:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS11_OUTPUT_SEL;
-            break;
-        case 16:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS12_OUTPUT_SEL;
-            break;
-        case 17:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS13_OUTPUT_SEL;
-            break;
-        case 18:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS14_OUTPUT_SEL;
-            break;
-        case 19:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS15_OUTPUT_SEL;
-            break;
-        case 20:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS16_OUTPUT_SEL;
-            break;
-        case 21:
-            output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS17_OUTPUT_SEL;
-            break;
-        case 22:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE00_SEL;
-            break;
-        case 23:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE01_SEL;
-            break;
-        case 24:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE02_SEL;
-            break;
-        case 25:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE03_SEL;
-            break;
-        case 26:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE10_SEL;
-            break;
-        case 27:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE11_SEL;
-            break;
-        case 28:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE12_SEL;
-            break;
-        case 29:
-            output_val = MW_GPIO_INT_XBAR_VIM_MODULE13_SEL;
-            break;
-        default:
-            output_val = 0;
-            break;
+            case 0:
+                output_val = MW_GPIO_INT_XBAR0_OUTPUT_SEL;
+                break;
+            case 1:
+                output_val = MW_GPIO_INT_XBAR1_OUTPUT_SEL;
+                break;
+            case 2:
+                output_val = MW_GPIO_INT_XBAR2_OUTPUT_SEL;
+                break;
+            case 3:
+                output_val = MW_GPIO_INT_XBAR3_OUTPUT_SEL;
+                break;
+            case 4:
+                output_val = MW_GPIO_INT_XBAR_DMA0_OUTPUT_SEL;
+                break;
+            case 5:
+                output_val = MW_GPIO_INT_XBAR_DMA1_OUTPUT_SEL;
+                break;
+            case 6:
+                output_val = MW_GPIO_INT_XBAR_DMA2_OUTPUT_SEL;
+                break;
+            case 7:
+                output_val = MW_GPIO_INT_XBAR_DMA3_OUTPUT_SEL;
+                break;
+            case 8:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC10_OUTPUT_SEL;
+                break;
+            case 9:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC11_OUTPUT_SEL;
+                break;
+            case 10:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC12_OUTPUT_SEL;
+                break;
+            case 11:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC13_OUTPUT_SEL;
+                break;
+            case 12:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC14_OUTPUT_SEL;
+                break;
+            case 13:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNC15_OUTPUT_SEL;
+                break;
+            case 14:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS10_OUTPUT_SEL;
+                break;
+            case 15:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS11_OUTPUT_SEL;
+                break;
+            case 16:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS12_OUTPUT_SEL;
+                break;
+            case 17:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS13_OUTPUT_SEL;
+                break;
+            case 18:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS14_OUTPUT_SEL;
+                break;
+            case 19:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS15_OUTPUT_SEL;
+                break;
+            case 20:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS16_OUTPUT_SEL;
+                break;
+            case 21:
+                output_val = MW_GPIO_INT_XBAR_SOC_TIMESYNCICSS17_OUTPUT_SEL;
+                break;
+            case 22:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE00_SEL;
+                break;
+            case 23:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE01_SEL;
+                break;
+            case 24:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE02_SEL;
+                break;
+            case 25:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE03_SEL;
+                break;
+            case 26:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE10_SEL;
+                break;
+            case 27:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE11_SEL;
+                break;
+            case 28:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE12_SEL;
+                break;
+            case 29:
+                output_val = MW_GPIO_INT_XBAR_VIM_MODULE13_SEL;
+                break;
+            default:
+                output_val = 0;
+                break;
         }
 
         SOC_xbarSelectGpioIntrXbarInputSource(CSL_GPIO_INTR_XBAR_U_BASE, out, output_val);
-      
+
     }
 
-   
+
 }
 void Drivers_inputXbarOpen(void)
 {
@@ -1714,7 +1649,7 @@ void Drivers_inputXbarOpen(void)
     GPIOInputXBAR_mask[31] = MW_INPUTXBAR31GPIO_SEL;
     ICSSGPIOInputXBAR_mask[31] = MW_INPUTXBAR31ICSSGPIO_SEL;
     OutputXBAR_mask[31] = MW_INPUTXBAR31OUTPUTXBAR_SEL;
-  
+
     for(int i = 0; i < 32; i++)
     {
         if(GPIOInputXBAR_mask[i]!=0)
@@ -1725,7 +1660,7 @@ void Drivers_inputXbarOpen(void)
             SOC_xbarSelectInputXBarInputSource_ext(CSL_CONTROLSS_INPUTXBAR_U_BASE, i, 2, 0, 0, OutputXBAR_mask[i]);
     }
 
- 
+
 }
 
 void Drivers_EPWMXbarOpen()
@@ -2066,7 +2001,7 @@ void Drivers_outputXbarOpen(void)
     uint32_t group7_outputxbar[16];
     uint32_t group8_outputxbar[16];
     uint32_t group9_outputxbar[16];
-    
+
 
     uint32_t invertOutputBeforeLatch[16];
     uint32_t invertOutput[16];
@@ -2370,41 +2305,73 @@ void Drivers_outputXbarOpen(void)
                 break;
             default:
                 break;
-        } 
-
-    }
-
-    uint32_t keyFactor = 0;
-    for(int i=0;i<=15;i++)
-    {
-        keyFactor = pow(2, i);
-        if(((group0_outputxbar[i]!=0) | (group1_outputxbar[i]!=0) | (group2_outputxbar[i]!=0) | (group3_outputxbar[i]!=0) | (group4_outputxbar[i]!=0) | (group5_outputxbar[i]!=0) | (group6_outputxbar[i]!=0) | (group7_outputxbar[i]!=0) | (group8_outputxbar[i]!=0) | (group9_outputxbar[i]!=0)))
-        {
-            SOC_xbarSelectOutputXBarInputSource(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, i, group0_outputxbar[i], group1_outputxbar[i], group2_outputxbar[i], group3_outputxbar[i], group4_outputxbar[i], group5_outputxbar[i], group6_outputxbar[i], group7_outputxbar[i], group8_outputxbar[i], group9_outputxbar[i], 0);
-            if(invertOutputBeforeLatch[i] == 0)
-                SOC_xbarInvertOutputXBarOutputSignalBeforeLatch(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, 0);
-            else
-                SOC_xbarInvertOutputXBarOutputSignalBeforeLatch(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, keyFactor);
-            if(invertOutput[i] == 0)
-                SOC_xbarInvertOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, keyFactor);
-            else
-                SOC_xbarInvertOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, 0);
-            if(latchSignalSource[i] == 0)
-                SOC_xbarSelectLatchOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, 0);
-            else
-                SOC_xbarSelectLatchOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, keyFactor);
-            if(stretchedPulseOutput[i] == 0)
-                SOC_xbarSelectStretchedPulseOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, 0);
-            else
-                SOC_xbarSelectStretchedPulseOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, keyFactor);
-            if(stretchedPulseLength[i] == 0)
-                SOC_xbarSelectStretchedPulseLengthOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, 0);
-            else
-                SOC_xbarSelectStretchedPulseLengthOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, keyFactor);
         }
 
     }
 
+    uint32_t keyFactor = 0;
+
+    // Initialize global bitmasks to 0
+    uint32_t invertBeforeLatchMask = 0;
+    uint32_t invertOutputMask      = 0;
+    uint32_t latchSignalMask       = 0;
+    uint32_t stretchedPulseMask    = 0;
+    uint32_t stretchedPulseLenMask = 0;
+
+    for(int i = 0; i <= 15; i++)
+    {
+        keyFactor = (1U << i); // Fast and safe bit shift
+
+        // Check if any Mux configuration is active for this XBAR channel
+        if((group0_outputxbar[i] != 0)  || (group1_outputxbar[i] != 0)  ||
+           (group2_outputxbar[i] != 0)  || (group3_outputxbar[i] != 0)  ||
+           (group4_outputxbar[i] != 0)  || (group5_outputxbar[i] != 0)  ||
+           (group6_outputxbar[i] != 0)  || (group7_outputxbar[i] != 0)  ||
+           (group8_outputxbar[i] != 0)  || (group9_outputxbar[i] != 0) )
+        {
+            // 1. Configure Mux sources (Safe inside loop because it takes the index 'i')
+            SOC_xbarSelectOutputXBarInputSource(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, i,
+                                                group0_outputxbar[i],  group1_outputxbar[i],
+                                                group2_outputxbar[i],  group3_outputxbar[i],
+                                                group4_outputxbar[i],  group5_outputxbar[i],
+                                                group6_outputxbar[i],  group7_outputxbar[i],
+                                                group8_outputxbar[i],  group9_outputxbar[i],
+                                                group9_outputxbar[i]); /*group9 is added in added the end as dummy to match with SDK API*/
+
+            // 2. Aggregate bitmasks for global registers instead of calling functions here
+            if(invertOutputBeforeLatch[i] != 0)
+            {
+                invertBeforeLatchMask |= keyFactor;
+            }
+
+            if(invertOutput[i] != 0)
+            {
+                invertOutputMask |= keyFactor;
+            }
+
+            if(latchSignalSource[i] != 0)
+            {
+                latchSignalMask |= keyFactor;
+            }
+
+            if(stretchedPulseOutput[i] != 0)
+            {
+                stretchedPulseMask |= keyFactor;
+            }
+
+            if(stretchedPulseLength[i] != 0)
+            {
+                stretchedPulseLenMask |= keyFactor;
+            }
+        }
+    }
+
+    // 3. Apply the final aggregated masks ONCE. This preserves all 16 channels perfectly.
+    SOC_xbarInvertOutputXBarOutputSignalBeforeLatch(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, invertBeforeLatchMask);
+    SOC_xbarInvertOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, invertOutputMask);
+    SOC_xbarSelectLatchOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, latchSignalMask);
+    SOC_xbarSelectStretchedPulseOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, stretchedPulseMask);
+    SOC_xbarSelectStretchedPulseLengthOutputXBarOutputSignal(CSL_CONTROLSS_OUTPUTXBAR_U_BASE, stretchedPulseLenMask);
 
     Drivers_EPWMSyncOutputXBAR();
 
@@ -2412,187 +2379,186 @@ void Drivers_outputXbarOpen(void)
 }
 void Drivers_EPWMSyncOutputXBAR()
 {
-    uint32_t groupEPWMSyncOutputXbar[16];
     for(int i=0;i<=15;i++)
     {
 
         if((i==0) && (MW_OUTPUTXBAR0_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR0_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR0_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR0_GROUP9_SEL);
             else if(MW_OUTPUTXBAR0_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR0_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR0_GROUP9_SEL);
             else if(MW_OUTPUTXBAR0_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR0_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR0_GROUP9_SEL);
             else if(MW_OUTPUTXBAR0_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR0_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR0_GROUP9_SEL);
         }
         else if((i==1) && (MW_OUTPUTXBAR1_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR1_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR1_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR1_GROUP9_SEL);
             else if(MW_OUTPUTXBAR1_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR1_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR1_GROUP9_SEL);
             else if(MW_OUTPUTXBAR1_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR1_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR1_GROUP9_SEL);
             else if(MW_OUTPUTXBAR1_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR1_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR1_GROUP9_SEL);
         }
         else if((i==2) && (MW_OUTPUTXBAR2_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR2_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR2_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR2_GROUP9_SEL);
             else if(MW_OUTPUTXBAR2_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR2_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR2_GROUP9_SEL);
             else if(MW_OUTPUTXBAR2_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR2_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR2_GROUP9_SEL);
             else if(MW_OUTPUTXBAR2_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR2_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR2_GROUP9_SEL);
         }
         else if((i==3) && (MW_OUTPUTXBAR3_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR3_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR3_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR3_GROUP9_SEL);
             else if(MW_OUTPUTXBAR3_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR3_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR3_GROUP9_SEL);
             else if(MW_OUTPUTXBAR3_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR3_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR3_GROUP9_SEL);
             else if(MW_OUTPUTXBAR3_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR3_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR3_GROUP9_SEL);
         }
         else if((i==4) && (MW_OUTPUTXBAR4_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR4_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR4_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR4_GROUP9_SEL);
             else if(MW_OUTPUTXBAR4_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR4_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR4_GROUP9_SEL);
             else if(MW_OUTPUTXBAR4_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR4_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR4_GROUP9_SEL);
             else if(MW_OUTPUTXBAR4_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR4_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR4_GROUP9_SEL);
         }
         else if((i==5) && (MW_OUTPUTXBAR5_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR5_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR5_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR5_GROUP9_SEL);
             else if(MW_OUTPUTXBAR5_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR5_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR5_GROUP9_SEL);
             else if(MW_OUTPUTXBAR5_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR5_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR5_GROUP9_SEL);
             else if(MW_OUTPUTXBAR5_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR5_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR5_GROUP9_SEL);
         }
         else if((i==6) && (MW_OUTPUTXBAR6_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR6_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR6_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR6_GROUP9_SEL);
             else if(MW_OUTPUTXBAR6_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR6_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR6_GROUP9_SEL);
             else if(MW_OUTPUTXBAR6_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR6_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR6_GROUP9_SEL);
             else if(MW_OUTPUTXBAR6_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR6_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR6_GROUP9_SEL);
         }
         else if((i==7) && (MW_OUTPUTXBAR7_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR7_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR7_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR7_GROUP9_SEL);
             else if(MW_OUTPUTXBAR7_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR7_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR7_GROUP9_SEL);
             else if(MW_OUTPUTXBAR7_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR7_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR7_GROUP9_SEL);
             else if(MW_OUTPUTXBAR7_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR7_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR7_GROUP9_SEL);
         }
         else if((i==8) && (MW_OUTPUTXBAR8_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR8_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR8_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR8_GROUP9_SEL);
             else if(MW_OUTPUTXBAR8_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR8_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR8_GROUP9_SEL);
             else if(MW_OUTPUTXBAR8_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR8_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR8_GROUP9_SEL);
             else if(MW_OUTPUTXBAR8_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR8_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR8_GROUP9_SEL);
         }
         else if((i==9) && (MW_OUTPUTXBAR9_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR9_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR9_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR9_GROUP9_SEL);
             else if(MW_OUTPUTXBAR9_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR9_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR9_GROUP9_SEL);
             else if(MW_OUTPUTXBAR9_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR9_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR9_GROUP9_SEL);
             else if(MW_OUTPUTXBAR9_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR9_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR9_GROUP9_SEL);
         }
         else if((i==10) && (MW_OUTPUTXBAR10_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR10_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR10_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR10_GROUP9_SEL);
             else if(MW_OUTPUTXBAR10_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR10_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR10_GROUP9_SEL);
             else if(MW_OUTPUTXBAR10_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR10_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR10_GROUP9_SEL);
             else if(MW_OUTPUTXBAR10_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR10_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR10_GROUP9_SEL);
         }
         else if((i==11) && (MW_OUTPUTXBAR11_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR11_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR11_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR11_GROUP9_SEL);
             else if(MW_OUTPUTXBAR11_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR11_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR11_GROUP9_SEL);
             else if(MW_OUTPUTXBAR11_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR11_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR11_GROUP9_SEL);
             else if(MW_OUTPUTXBAR11_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR11_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR11_GROUP9_SEL);
         }
         else if((i==12) && (MW_OUTPUTXBAR12_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR12_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR12_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR12_GROUP9_SEL);
             else if(MW_OUTPUTXBAR12_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR12_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR12_GROUP9_SEL);
             else if(MW_OUTPUTXBAR12_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR12_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR12_GROUP9_SEL);
             else if(MW_OUTPUTXBAR12_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR12_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR12_GROUP9_SEL);
         }
         else if((i==13) && (MW_OUTPUTXBAR13_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR13_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR13_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR13_GROUP9_SEL);
             else if(MW_OUTPUTXBAR13_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR13_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR13_GROUP9_SEL);
             else if(MW_OUTPUTXBAR13_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR13_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR13_GROUP9_SEL);
             else if(MW_OUTPUTXBAR13_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR13_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR13_GROUP9_SEL);
         }
         else if((i==14) && (MW_OUTPUTXBAR14_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR14_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR14_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR14_GROUP9_SEL);
             else if(MW_OUTPUTXBAR14_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR14_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR14_GROUP9_SEL);
             else if(MW_OUTPUTXBAR14_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR14_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR14_GROUP9_SEL);
             else if(MW_OUTPUTXBAR14_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR14_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR14_GROUP9_SEL);
         }
         else if((i==15) && (MW_OUTPUTXBAR15_GROUP9_SEL != 0))
         {
             if(MW_OUTPUTXBAR15_EPWM0SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR15_GROUP9_SEL);    
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 0, MW_OUTPUTXBAR15_GROUP9_SEL);
             else if(MW_OUTPUTXBAR15_EPWM1SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR15_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 1, MW_OUTPUTXBAR15_GROUP9_SEL);
             else if(MW_OUTPUTXBAR15_EPWM2SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR15_GROUP9_SEL);  
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 2, MW_OUTPUTXBAR15_GROUP9_SEL);
             else if(MW_OUTPUTXBAR15_EPWM3SYNCOUT_INSTANCE_SEL == 1)
-                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR15_GROUP9_SEL); 
+                SOC_xbarSelectPWMSyncOutXBarInput(CSL_CONTROLSS_PWMSYNCOUTXBAR_U_BASE, 3, MW_OUTPUTXBAR15_GROUP9_SEL);
         }
-   
+
     }
 }
 
@@ -2675,7 +2641,7 @@ void Drivers_mdlXbar()
     for(uint32_t i=0; i<16; i++)
     {
         if(((group0MDLXbar[i]!=0) | (group1MDLXbar[i]!=0) | (group2MDLXbar[i]!=0)))
-            SOC_xbarSelectMinimumDeadBandLogicXBarInputSource(CSL_CONTROLSS_MDLXBAR_U_BASE, i, group0MDLXbar[i], group1MDLXbar[i], group2MDLXbar[i]);   
+            SOC_xbarSelectMinimumDeadBandLogicXBarInputSource(CSL_CONTROLSS_MDLXBAR_U_BASE, i, group0MDLXbar[i], group1MDLXbar[i], group2MDLXbar[i]);
     }
 
 }
@@ -2737,11 +2703,11 @@ void Drivers_iclXbar()
 
     for(uint32_t i=0; i<16; i++)
     {
-        if(group0ICLXbar[i]!=0 | (group1ICLXbar[i]!=0) | (group2ICLXbar[i]!=0))
+        if((group0ICLXbar[i]!=0) | (group1ICLXbar[i]!=0) | (group2ICLXbar[i]!=0))
             SOC_xbarSelectIllegalComboLogicXBarInputSource(CSL_CONTROLSS_ICLXBAR_U_BASE, i, group0ICLXbar[i], group1ICLXbar[i], group2ICLXbar[i]);
     }
 
-   
+
 }
 
 MCAN_BitTimingParams gMcanBitTimingDefaultParams;
@@ -2749,8 +2715,8 @@ MCAN_InitParams            initParams = {0U};
 MCAN_ConfigParams          configParams = {0U};
 MCAN_MsgRAMConfigParams    msgRAMConfigParams = {0U};
 MCAN_BitTimingParams       bitTimes = {0U};
-MCAN_ExtMsgIDFilterElement extFiltElem[MW_ELEMCNT_EXTFILT_MCAN0_SEL] = {0U};
-MCAN_StdMsgIDFilterElement stdFiltElem[MW_ELEMCNT_STDFILT_MCAN0_SEL] = {0U};
+MCAN_ExtMsgIDFilterElement extFiltElem[MW_ELEMCNT_EXTFILT_MCAN0_SEL];
+MCAN_StdMsgIDFilterElement stdFiltElem[MW_ELEMCNT_STDFILT_MCAN0_SEL];
 uint32_t filter_cnt;
 #define MCAN_COUNT                               (2)
 #define APP_MCAN_EXT_ID_MASK                     (0x1FFFFFFFU)
@@ -2763,7 +2729,7 @@ void Board_eepromClose(void);
 
 void Driver_mcanOpen(void)
 {
-    
+
     gMcanBitTimingDefaultParams.nomRatePrescalar = MW_PRESCALER_NOM_BITRATE_SEL;
     gMcanBitTimingDefaultParams.nomTimeSeg1 = MW_TIMESEG1_NOM_BITRATE_SEL;
     gMcanBitTimingDefaultParams.nomTimeSeg2 = MW_TIMESEG2_NOM_BITRATE_SEL;
@@ -2789,7 +2755,7 @@ void mcanEnableTransceiverLP(void)
     GPIO_pinWriteLow(gpioBaseAddr, pinNum);
 }
 
-
+void mcanEnableTransceiverCC(void);
 
 
 
@@ -2810,12 +2776,12 @@ void App_mcanEnableIntr(uint32_t instance)
             intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO0_MSG_LOST;
         if(MW_RX_FIFO1_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_NEW_MSG;
-        if(MW_RX_FIFO1_WTRMARK_INTR_MCAN0_SEL == 1)     
-            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_WATERMARK; 
+        if(MW_RX_FIFO1_WTRMARK_INTR_MCAN0_SEL == 1)
+            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_WATERMARK;
         if(MW_RX_FIFO1_FULL_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_FULL;
         if(MW_RX_FIFO1_MSGLOST_INTR_MCAN0_SEL == 1)
-            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_MSG_LOST; 
+            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_MSG_LOST;
         if(MW_HIGH_PRIOTYMSG_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_HIGH_PRIO_MSG;
         if(MW_TX_COMPLETED_INTR_MCAN0_SEL == 1)
@@ -2837,7 +2803,7 @@ void App_mcanEnableIntr(uint32_t instance)
         if(MW_MSGRAM_ACSFAIL_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_MSG_RAM_ACCESS_FAILURE;
         if(MW_TIMEOUT_INTR_MCAN0_SEL == 1)
-            intrMask = intrMask | MCAN_INTR_SRC_TIMEOUT;  
+            intrMask = intrMask | MCAN_INTR_SRC_TIMEOUT;
         if(MW_MSGSTR_DEDRXBUF_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG;
         if(MW_BITERR_CORR_INTR_MCAN0_SEL == 1)
@@ -2847,7 +2813,7 @@ void App_mcanEnableIntr(uint32_t instance)
         if(MW_ERRLOGGING_OVF_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_ERR_LOG_OVRFLW;
         if(MW_ERRPASSIVE_INTR_MCAN0_SEL == 1)
-            intrMask = intrMask | MCAN_INTR_SRC_ERR_PASSIVE; 
+            intrMask = intrMask | MCAN_INTR_SRC_ERR_PASSIVE;
         if(MW_WARNINGSTS_INTR_MCAN0_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_WARNING_STATUS;
         if(MW_BUSOFFSTS_INTR_MCAN0_SEL == 1)
@@ -2864,7 +2830,7 @@ void App_mcanEnableIntr(uint32_t instance)
         MCAN_enableIntr(CSL_MCAN0_MSG_RAM_U_BASE, intrMask, (uint32_t)TRUE);
         MCAN_enableIntr(CSL_MCAN0_MSG_RAM_U_BASE, MCAN_INTR_SRC_RES_ADDR_ACCESS, (uint32_t)FALSE);
         MCAN_selectIntrLine(CSL_MCAN0_MSG_RAM_U_BASE, intrMask, MCAN_INTR_LINE_NUM_0);
-        MCAN_enableIntrLine(CSL_MCAN0_MSG_RAM_U_BASE, MCAN_INTR_LINE_NUM_0, (uint32_t)TRUE);       
+        MCAN_enableIntrLine(CSL_MCAN0_MSG_RAM_U_BASE, MCAN_INTR_LINE_NUM_0, (uint32_t)TRUE);
 
     }
     else if(instance == 1)
@@ -2879,12 +2845,12 @@ void App_mcanEnableIntr(uint32_t instance)
             intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO0_MSG_LOST;
         if(MW_RX_FIFO1_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_NEW_MSG;
-        if(MW_RX_FIFO1_WTRMARK_INTR_MCAN1_SEL == 1)     
-            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_WATERMARK; 
+        if(MW_RX_FIFO1_WTRMARK_INTR_MCAN1_SEL == 1)
+            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_WATERMARK;
         if(MW_RX_FIFO1_FULL_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_FULL;
         if(MW_RX_FIFO1_MSGLOST_INTR_MCAN1_SEL == 1)
-            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_MSG_LOST; 
+            intrMask = intrMask | MCAN_INTR_SRC_RX_FIFO1_MSG_LOST;
         if(MW_HIGH_PRIOTYMSG_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_HIGH_PRIO_MSG;
         if(MW_TX_COMPLETED_INTR_MCAN1_SEL == 1)
@@ -2906,7 +2872,7 @@ void App_mcanEnableIntr(uint32_t instance)
         if(MW_MSGRAM_ACSFAIL_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_MSG_RAM_ACCESS_FAILURE;
         if(MW_TIMEOUT_INTR_MCAN1_SEL == 1)
-            intrMask = intrMask | MCAN_INTR_SRC_TIMEOUT;  
+            intrMask = intrMask | MCAN_INTR_SRC_TIMEOUT;
         if(MW_MSGSTR_DEDRXBUF_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_DEDICATED_RX_BUFF_MSG;
         if(MW_BITERR_CORR_INTR_MCAN1_SEL == 1)
@@ -2916,7 +2882,7 @@ void App_mcanEnableIntr(uint32_t instance)
         if(MW_ERRLOGGING_OVF_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_ERR_LOG_OVRFLW;
         if(MW_ERRPASSIVE_INTR_MCAN1_SEL == 1)
-            intrMask = intrMask | MCAN_INTR_SRC_ERR_PASSIVE; 
+            intrMask = intrMask | MCAN_INTR_SRC_ERR_PASSIVE;
         if(MW_WARNINGSTS_INTR_MCAN1_SEL == 1)
             intrMask = intrMask | MCAN_INTR_SRC_WARNING_STATUS;
         if(MW_BUSOFFSTS_INTR_MCAN1_SEL == 1)
@@ -2933,9 +2899,9 @@ void App_mcanEnableIntr(uint32_t instance)
         MCAN_enableIntr(CSL_MCAN1_MSG_RAM_U_BASE, intrMask, (uint32_t)TRUE);
         MCAN_enableIntr(CSL_MCAN1_MSG_RAM_U_BASE, MCAN_INTR_SRC_RES_ADDR_ACCESS, (uint32_t)FALSE);
         MCAN_selectIntrLine(CSL_MCAN1_MSG_RAM_U_BASE, intrMask, MCAN_INTR_LINE_NUM_0);
-        MCAN_enableIntrLine(CSL_MCAN1_MSG_RAM_U_BASE, MCAN_INTR_LINE_NUM_0, (uint32_t)TRUE); 
+        MCAN_enableIntrLine(CSL_MCAN1_MSG_RAM_U_BASE, MCAN_INTR_LINE_NUM_0, (uint32_t)TRUE);
     }
-    
+
 
 }
 
@@ -2943,14 +2909,14 @@ void MCAN_initialization(void)
 {
     if(MW_ENABLE_MCAN0_SEL | MW_ENABLE_MCAN1_SEL | MW_ENABLE_MCAN2_SEL | MW_ENABLE_MCAN3_SEL)
     {
-        
+
         uint32_t                   i, j;
         int32_t                 status = SystemP_SUCCESS;
-        
+
 
         for(i = 0; i < MCAN_COUNT; i++)
         {
-           
+
             if(((i == 0) && (MW_ENABLE_MCAN0_SEL == 1)))
             {
                 if((MW_ENABLE_INTLOOPBACK_MCAN0_SEL == 0) && (MW_ENABLE_GPIO_TCV_MCAN0_SEL == 1))
@@ -2960,10 +2926,10 @@ void MCAN_initialization(void)
 
                 MCAN_initOperModeParams(&initParams);
                 if(MW_PROTOCOL_MCAN0_SEL == 0)
-                     initParams.fdMode = TRUE;
+                    initParams.fdMode = TRUE;
                 else
-                     initParams.fdMode = FALSE;    
-                
+                    initParams.fdMode = FALSE;
+
                 if(MW_ENABLE_BRS_MCAN0_SEL == 1)
                     initParams.brsEnable = TRUE;
                 else
@@ -2981,13 +2947,13 @@ void MCAN_initialization(void)
                 msgRAMConfigParams.txEventFIFOCnt = MW_ELEMCNT_TXEVENTFIFO_MCAN0_SEL;
                 msgRAMConfigParams.rxFIFO0Cnt = MW_ELEMCNT_RXFIFO0_MCAN0_SEL;
                 msgRAMConfigParams.rxFIFO1Cnt = MW_ELEMCNT_RXFIFO1_MCAN0_SEL;
-               
+
 
                 if(MW_ENABLE_BLOCKINGFIFO0_MCAN0_SEL == 1)
                     msgRAMConfigParams.rxFIFO0OpMode = MCAN_RX_FIFO_OPERATION_MODE_BLOCKING;
 
                 if(MW_ENABLE_BLOCKINGFIFO1_MCAN0_SEL == 1)
-                    msgRAMConfigParams.rxFIFO1OpMode = MCAN_RX_FIFO_OPERATION_MODE_BLOCKING;  
+                    msgRAMConfigParams.rxFIFO1OpMode = MCAN_RX_FIFO_OPERATION_MODE_BLOCKING;
 
                 status = MCAN_calcMsgRamParamsStartAddr(&msgRAMConfigParams);
                 DebugP_assert(status == CSL_PASS);
@@ -2997,46 +2963,46 @@ void MCAN_initialization(void)
                 else if(MW_ELEMCNT_EXTFILT_MCAN0_SEL == 1)
                     filter_cnt = (uint32_t)MW_ELEMCNT_EXTFILT_MCAN0_SEL;
 
-                
-                    if(MW_ENABLE_STDFILT_MCAN0_SEL == 1)
+
+                if(MW_ENABLE_STDFILT_MCAN0_SEL == 1)
+                {
+                    for(j = 0; j < MW_ELEMCNT_STDFILT_MCAN0_SEL; j++)
                     {
-                        for(j = 0; j < MW_ELEMCNT_STDFILT_MCAN0_SEL; j++)
-                        {
-                            stdFiltElem[j].sfid1 = (uint32_t)(MW_STDFILT_ID1_MCAN0_SEL) + j;
-                            if(MW_STDFILT_CONFIG_MCAN0_SEL != 7)
-                                stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN0_SEL);
-                            else
-                                stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN0_SEL) + j;
-                            if(MW_STDFILT_CONFIG_MCAN0_SEL == 7)
-                                stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_BUFFER;
-                            else if(MW_STDFILT_CONFIG_MCAN0_SEL == 1 | MW_STDFILT_CONFIG_MCAN0_SEL == 5)
-                                stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO0;
-                            else if(MW_STDFILT_CONFIG_MCAN0_SEL == 2 | MW_STDFILT_CONFIG_MCAN0_SEL == 6)  
-                                stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO1;
-                            stdFiltElem[j].sft = MW_STDFILT_TYPE_MCAN0_SEL;
-                        }
+                        stdFiltElem[j].sfid1 = (uint32_t)(MW_STDFILT_ID1_MCAN0_SEL) + j;
+                        if(MW_STDFILT_CONFIG_MCAN0_SEL != 7)
+                            stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN0_SEL);
+                        else
+                            stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN0_SEL) + j;
+                        if(MW_STDFILT_CONFIG_MCAN0_SEL == 7)
+                            stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_BUFFER;
+                        else if(MW_STDFILT_CONFIG_MCAN0_SEL == 1 | MW_STDFILT_CONFIG_MCAN0_SEL == 5)
+                            stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO0;
+                        else if(MW_STDFILT_CONFIG_MCAN0_SEL == 2 | MW_STDFILT_CONFIG_MCAN0_SEL == 6)
+                            stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO1;
+                        stdFiltElem[j].sft = MW_STDFILT_TYPE_MCAN0_SEL;
+                    }
+                }
+
+                if(MW_ENABLE_EXTFILT_MCAN0_SEL == 1)
+                {
+                    for(j = 0; j < MW_ELEMCNT_EXTFILT_MCAN0_SEL; j++)
+                    {
+                        extFiltElem[j].efid1 = (uint32_t)(MW_EXTFILT_ID1_MCAN0_SEL) + j;
+                        if(MW_EXTFILT_CONFIG_MCAN0_SEL != 7)
+                            extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN0_SEL);
+                        else
+                            extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN0_SEL) + j;
+                        if(MW_EXTFILT_CONFIG_MCAN0_SEL  == 7)
+                            extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_BUFFER;
+                        else if(MW_EXTFILT_CONFIG_MCAN0_SEL == 1 | MW_EXTFILT_CONFIG_MCAN0_SEL == 5)
+                            extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO0;
+                        else if(MW_EXTFILT_CONFIG_MCAN0_SEL == 2 | MW_EXTFILT_CONFIG_MCAN0_SEL == 6)
+                            extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO1;
+                        extFiltElem[j].eft = MW_EXTFILT_TYPE_MCAN0_SEL;
                     }
 
-                    if(MW_ENABLE_EXTFILT_MCAN0_SEL == 1)
-                    {
-                        for(j = 0; j < MW_ELEMCNT_EXTFILT_MCAN0_SEL; j++)
-                        {
-                            extFiltElem[j].efid1 = (uint32_t)(MW_EXTFILT_ID1_MCAN0_SEL) + j;
-                            if(MW_EXTFILT_CONFIG_MCAN0_SEL != 7)
-                                extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN0_SEL);
-                            else
-                                extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN0_SEL) + j;
-                            if(MW_EXTFILT_CONFIG_MCAN0_SEL  == 7)
-                                extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_BUFFER;
-                            else if(MW_EXTFILT_CONFIG_MCAN0_SEL == 1 | MW_EXTFILT_CONFIG_MCAN0_SEL == 5)
-                                extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO0;
-                            else if(MW_EXTFILT_CONFIG_MCAN0_SEL == 2 | MW_EXTFILT_CONFIG_MCAN0_SEL == 6)    
-                                extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO1;
-                            extFiltElem[j].eft = MW_EXTFILT_TYPE_MCAN0_SEL;
-                        }
+                }
 
-                    }
-                
 
                 while (FALSE == MCAN_isMemInitDone(CSL_MCAN0_MSG_RAM_U_BASE))
                 {}
@@ -3050,8 +3016,8 @@ void MCAN_initialization(void)
                 MCAN_msgRAMConfig(CSL_MCAN0_MSG_RAM_U_BASE, &msgRAMConfigParams);
                 MCAN_setExtIDAndMask(CSL_MCAN0_MSG_RAM_U_BASE, APP_MCAN_EXT_ID_MASK);
 
-                
-                    
+
+
                 if(MW_ENABLE_STDFILT_MCAN0_SEL == 1)
                 {
                     for(j = 0; j < MW_ELEMCNT_STDFILT_MCAN0_SEL; j++)
@@ -3059,7 +3025,7 @@ void MCAN_initialization(void)
                         MCAN_addStdMsgIDFilter(CSL_MCAN0_MSG_RAM_U_BASE, j, &stdFiltElem[j]);
                     }
                 }
-                        
+
                 if(MW_ENABLE_EXTFILT_MCAN0_SEL == 1)
                 {
                     for(j = 0; j < MW_ELEMCNT_EXTFILT_MCAN0_SEL; j++)
@@ -3078,11 +3044,11 @@ void MCAN_initialization(void)
                 while (MCAN_OPERATION_MODE_NORMAL != MCAN_getOpMode(CSL_MCAN0_MSG_RAM_U_BASE))
                 {}
 
-            App_mcanEnableIntr(i);
+                App_mcanEnableIntr(i);
 
-        }
-        else if(((i == 1) && (MW_ENABLE_MCAN1_SEL == 1)))
-       {
+            }
+            else if(((i == 1) && (MW_ENABLE_MCAN1_SEL == 1)))
+            {
                 if((MW_ENABLE_INTLOOPBACK_MCAN1_SEL == 0) && (MW_ENABLE_GPIO_TCV_MCAN1_SEL == 1))
                     mcanEnableTransceiverLP();
                 else if((MW_ENABLE_INTLOOPBACK_MCAN1_SEL == 0) && (MW_ENABLE_I2C_TCV_MCAN1_SEL == 1))
@@ -3090,10 +3056,10 @@ void MCAN_initialization(void)
 
                 MCAN_initOperModeParams(&initParams);
                 if(MW_PROTOCOL_MCAN1_SEL == 0)
-                     initParams.fdMode = TRUE;
+                    initParams.fdMode = TRUE;
                 else
-                     initParams.fdMode = FALSE;    
-                
+                    initParams.fdMode = FALSE;
+
                 if(MW_ENABLE_BRS_MCAN1_SEL == 1)
                     initParams.brsEnable = TRUE;
                 else
@@ -3111,13 +3077,13 @@ void MCAN_initialization(void)
                 msgRAMConfigParams.txEventFIFOCnt = MW_ELEMCNT_TXEVENTFIFO_MCAN1_SEL;
                 msgRAMConfigParams.rxFIFO0Cnt = MW_ELEMCNT_RXFIFO0_MCAN1_SEL;
                 msgRAMConfigParams.rxFIFO1Cnt = MW_ELEMCNT_RXFIFO1_MCAN1_SEL;
-               
+
 
                 if(MW_ENABLE_BLOCKINGFIFO0_MCAN1_SEL == 1)
                     msgRAMConfigParams.rxFIFO0OpMode = MCAN_RX_FIFO_OPERATION_MODE_BLOCKING;
 
                 if(MW_ENABLE_BLOCKINGFIFO1_MCAN1_SEL == 1)
-                    msgRAMConfigParams.rxFIFO1OpMode = MCAN_RX_FIFO_OPERATION_MODE_BLOCKING;  
+                    msgRAMConfigParams.rxFIFO1OpMode = MCAN_RX_FIFO_OPERATION_MODE_BLOCKING;
 
                 status = MCAN_calcMsgRamParamsStartAddr(&msgRAMConfigParams);
                 DebugP_assert(status == CSL_PASS);
@@ -3127,46 +3093,46 @@ void MCAN_initialization(void)
                 else if(MW_ELEMCNT_EXTFILT_MCAN1_SEL == 1)
                     filter_cnt = (uint32_t)MW_ELEMCNT_EXTFILT_MCAN1_SEL;
 
-                
-                    if(MW_ENABLE_STDFILT_MCAN1_SEL == 1)
+
+                if(MW_ENABLE_STDFILT_MCAN1_SEL == 1)
+                {
+                    for(j = 0; j < MW_ELEMCNT_STDFILT_MCAN1_SEL; j++)
                     {
-                        for(j = 0; j < MW_ELEMCNT_STDFILT_MCAN1_SEL; j++)
-                        {
-                            stdFiltElem[j].sfid1 = (uint32_t)(MW_STDFILT_ID1_MCAN1_SEL) + j;
-                            if(MW_STDFILT_CONFIG_MCAN1_SEL != 7)
-                                stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN1_SEL);
-                            else
-                                stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN1_SEL) + j;
-                            if(MW_STDFILT_CONFIG_MCAN1_SEL == 7)
-                                stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_BUFFER;
-                            else if(MW_STDFILT_CONFIG_MCAN1_SEL == 1 | MW_STDFILT_CONFIG_MCAN1_SEL == 5)
-                                stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO0;
-                            else if(MW_STDFILT_CONFIG_MCAN1_SEL == 2 | MW_STDFILT_CONFIG_MCAN1_SEL == 6)  
-                                stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO1;
-                            stdFiltElem[j].sft = MW_STDFILT_TYPE_MCAN1_SEL;
-                        }
+                        stdFiltElem[j].sfid1 = (uint32_t)(MW_STDFILT_ID1_MCAN1_SEL) + j;
+                        if(MW_STDFILT_CONFIG_MCAN1_SEL != 7)
+                            stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN1_SEL);
+                        else
+                            stdFiltElem[j].sfid2 = (uint32_t)(MW_STDFILT_ID2_MCAN1_SEL) + j;
+                        if(MW_STDFILT_CONFIG_MCAN1_SEL == 7)
+                            stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_BUFFER;
+                        else if(MW_STDFILT_CONFIG_MCAN1_SEL == 1 | MW_STDFILT_CONFIG_MCAN1_SEL == 5)
+                            stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO0;
+                        else if(MW_STDFILT_CONFIG_MCAN1_SEL == 2 | MW_STDFILT_CONFIG_MCAN1_SEL == 6)
+                            stdFiltElem[j].sfec = MCAN_STD_FILT_ELEM_FIFO1;
+                        stdFiltElem[j].sft = MW_STDFILT_TYPE_MCAN1_SEL;
+                    }
+                }
+
+                if(MW_ENABLE_EXTFILT_MCAN1_SEL == 1)
+                {
+                    for(j = 0; j < MW_ELEMCNT_EXTFILT_MCAN1_SEL; j++)
+                    {
+                        extFiltElem[j].efid1 = (uint32_t)(MW_EXTFILT_ID1_MCAN1_SEL) + j;
+                        if(MW_EXTFILT_CONFIG_MCAN1_SEL != 7)
+                            extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN1_SEL);
+                        else
+                            extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN1_SEL) + j;
+                        if(MW_EXTFILT_CONFIG_MCAN1_SEL  == 7)
+                            extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_BUFFER;
+                        else if(MW_EXTFILT_CONFIG_MCAN1_SEL == 1 | MW_EXTFILT_CONFIG_MCAN1_SEL == 5)
+                            extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO0;
+                        else if(MW_EXTFILT_CONFIG_MCAN1_SEL == 2 | MW_EXTFILT_CONFIG_MCAN1_SEL == 6)
+                            extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO1;
+                        extFiltElem[j].eft = MW_EXTFILT_TYPE_MCAN1_SEL;
                     }
 
-                    if(MW_ENABLE_EXTFILT_MCAN1_SEL == 1)
-                    {
-                        for(j = 0; j < MW_ELEMCNT_EXTFILT_MCAN1_SEL; j++)
-                        {
-                            extFiltElem[j].efid1 = (uint32_t)(MW_EXTFILT_ID1_MCAN1_SEL) + j;
-                            if(MW_EXTFILT_CONFIG_MCAN1_SEL != 7)
-                                extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN1_SEL);
-                            else
-                                extFiltElem[j].efid2 = (uint32_t)(MW_EXTFILT_ID2_MCAN1_SEL) + j;
-                            if(MW_EXTFILT_CONFIG_MCAN1_SEL  == 7)
-                                extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_BUFFER;
-                            else if(MW_EXTFILT_CONFIG_MCAN1_SEL == 1 | MW_EXTFILT_CONFIG_MCAN1_SEL == 5)
-                                extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO0;
-                            else if(MW_EXTFILT_CONFIG_MCAN1_SEL == 2 | MW_EXTFILT_CONFIG_MCAN1_SEL == 6)    
-                                extFiltElem[j].efec = MCAN_EXT_FILT_ELEM_FIFO1;
-                            extFiltElem[j].eft = MW_EXTFILT_TYPE_MCAN1_SEL;
-                        }
+                }
 
-                    }
-                
 
                 while (FALSE == MCAN_isMemInitDone(CSL_MCAN1_MSG_RAM_U_BASE))
                 {}
@@ -3180,8 +3146,8 @@ void MCAN_initialization(void)
                 MCAN_msgRAMConfig(CSL_MCAN1_MSG_RAM_U_BASE, &msgRAMConfigParams);
                 MCAN_setExtIDAndMask(CSL_MCAN1_MSG_RAM_U_BASE, APP_MCAN_EXT_ID_MASK);
 
-                
-                    
+
+
                 if(MW_ENABLE_STDFILT_MCAN1_SEL == 1)
                 {
                     for(j = 0; j < MW_ELEMCNT_STDFILT_MCAN1_SEL; j++)
@@ -3189,7 +3155,7 @@ void MCAN_initialization(void)
                         MCAN_addStdMsgIDFilter(CSL_MCAN1_MSG_RAM_U_BASE, j, &stdFiltElem[j]);
                     }
                 }
-                        
+
                 if(MW_ENABLE_EXTFILT_MCAN1_SEL == 1)
                 {
                     for(j = 0; j < MW_ELEMCNT_EXTFILT_MCAN1_SEL; j++)
@@ -3208,13 +3174,13 @@ void MCAN_initialization(void)
                 while (MCAN_OPERATION_MODE_NORMAL != MCAN_getOpMode(CSL_MCAN1_MSG_RAM_U_BASE))
                 {}
 
-            App_mcanEnableIntr(i);
+                App_mcanEnableIntr(i);
+
+            }
+
 
         }
-        
-
     }
-}
 }
 
 #define MCSPI_NUM_INSTANCES (4U)
@@ -3239,7 +3205,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi0ChCfg[j].frameFormat = MW_MCSPI0_CH0_FRAME_FORMAT_SEL;
                 gConfigMcspi0ChCfg[j].bitRate = MW_MCSPI0_CH0_CLK_FREQ_SEL;
                 if(MW_MCSPI0_CH0_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi0ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi0ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI0_CH0_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi0ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI0_TR_MODE_SEL == 0)
@@ -3255,35 +3221,35 @@ void MCSPI_channel_init(void)
                 if(MW_MCSPI0_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi0ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI0_ENABLE_D0TX_SEL == 1)
-                    gConfigMcspi0ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi0ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI0_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI0_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI0_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi0ChCfg[j].txFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI0_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi0ChCfg[j].txFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi0ChCfg[j].txFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI0_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi0ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi0ChCfg[j].startBitEnable = MW_MCSPI0_CH0_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI0_CH0_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi0ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI0_CH0_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi0ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI0_CH0_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi0ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi0ChCfg[j].turboEnable = MW_MCSPI0_CH0_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi0ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi0ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI0_CH0_DEFAULT_TX_DATA_SEL);
 
-                
+
 
             }
             else if((i == 0) && (j == 1) && (MW_MCSPI0_ENABLE_CH1_SEL == TRUE))
@@ -3293,7 +3259,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi0ChCfg[j].frameFormat = MW_MCSPI0_CH1_FRAME_FORMAT_SEL;
                 gConfigMcspi0ChCfg[j].bitRate = MW_MCSPI0_CH1_CLK_FREQ_SEL;
                 if(MW_MCSPI0_CH1_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi0ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi0ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI0_CH1_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi0ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI0_TR_MODE_SEL == 0)
@@ -3303,36 +3269,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI0_TR_MODE_SEL == 2)
                     gConfigMcspi0ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI0_INPUT_SELECT_SEL == 0)
-                gConfigMcspi0ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi0ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI0_INPUT_SELECT_SEL == 1)
                     gConfigMcspi0ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI0_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi0ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI0_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi0ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi0ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI0_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI0_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi0ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI0_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi0ChCfg[j].txFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI0_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi0ChCfg[j].txFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi0ChCfg[j].txFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI0_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi0ChCfg[j].rxFifoTrigLvl = MW_MCSPI0_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi0ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi0ChCfg[j].startBitEnable = MW_MCSPI0_CH1_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI0_CH1_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi0ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI0_CH1_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi0ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI0_CH1_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi0ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi0ChCfg[j].turboEnable = MW_MCSPI0_CH1_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi0ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi0ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI0_CH1_DEFAULT_TX_DATA_SEL);
@@ -3344,7 +3310,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi1ChCfg[j].frameFormat = MW_MCSPI1_CH0_FRAME_FORMAT_SEL;
                 gConfigMcspi1ChCfg[j].bitRate = MW_MCSPI1_CH0_CLK_FREQ_SEL;
                 if(MW_MCSPI1_CH0_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi1ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi1ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI1_CH0_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi1ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI1_TR_MODE_SEL == 0)
@@ -3354,36 +3320,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI1_TR_MODE_SEL == 2)
                     gConfigMcspi1ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI1_INPUT_SELECT_SEL == 0)
-                gConfigMcspi1ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi1ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI1_INPUT_SELECT_SEL == 1)
                     gConfigMcspi1ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI1_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi1ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI1_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi1ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi1ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI1_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI1_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI1_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi1ChCfg[j].txFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI1_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi1ChCfg[j].txFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi1ChCfg[j].txFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI1_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi1ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi1ChCfg[j].startBitEnable = MW_MCSPI1_CH0_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI1_CH0_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi1ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI1_CH0_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi1ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI1_CH0_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi1ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi1ChCfg[j].turboEnable = MW_MCSPI1_CH0_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi1ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi1ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI1_CH0_DEFAULT_TX_DATA_SEL);
@@ -3396,7 +3362,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi1ChCfg[j].frameFormat = MW_MCSPI1_CH1_FRAME_FORMAT_SEL;
                 gConfigMcspi1ChCfg[j].bitRate = MW_MCSPI1_CH1_CLK_FREQ_SEL;
                 if(MW_MCSPI1_CH1_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi1ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi1ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI1_CH1_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi1ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI1_TR_MODE_SEL == 0)
@@ -3406,36 +3372,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI1_TR_MODE_SEL == 2)
                     gConfigMcspi1ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI1_INPUT_SELECT_SEL == 0)
-                gConfigMcspi1ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi1ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI1_INPUT_SELECT_SEL == 1)
                     gConfigMcspi1ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI1_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi1ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI1_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi1ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi1ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI1_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI1_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi1ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI1_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi1ChCfg[j].txFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI1_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi1ChCfg[j].txFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi1ChCfg[j].txFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI1_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi1ChCfg[j].rxFifoTrigLvl = MW_MCSPI1_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi1ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi1ChCfg[j].startBitEnable = MW_MCSPI1_CH1_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI1_CH1_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi1ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI1_CH1_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi1ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI1_CH1_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi1ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi1ChCfg[j].turboEnable = MW_MCSPI1_CH1_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi1ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi1ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI1_CH1_DEFAULT_TX_DATA_SEL);
@@ -3447,7 +3413,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi2ChCfg[j].frameFormat = MW_MCSPI2_CH0_FRAME_FORMAT_SEL;
                 gConfigMcspi2ChCfg[j].bitRate = MW_MCSPI2_CH0_CLK_FREQ_SEL;
                 if(MW_MCSPI2_CH0_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi2ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi2ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI2_CH0_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi2ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI2_TR_MODE_SEL == 0)
@@ -3457,36 +3423,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI2_TR_MODE_SEL == 2)
                     gConfigMcspi2ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI2_INPUT_SELECT_SEL == 0)
-                gConfigMcspi2ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi2ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI2_INPUT_SELECT_SEL == 1)
                     gConfigMcspi2ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI2_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi2ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI2_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi2ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi2ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI2_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI2_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI2_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi2ChCfg[j].txFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI2_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi2ChCfg[j].txFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi2ChCfg[j].txFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI2_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi2ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi2ChCfg[j].startBitEnable = MW_MCSPI2_CH0_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI2_CH0_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi2ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI2_CH0_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi2ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI2_CH0_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi2ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi2ChCfg[j].turboEnable = MW_MCSPI2_CH0_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi2ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi2ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI2_CH0_DEFAULT_TX_DATA_SEL);
@@ -3499,7 +3465,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi2ChCfg[j].frameFormat = MW_MCSPI2_CH1_FRAME_FORMAT_SEL;
                 gConfigMcspi2ChCfg[j].bitRate = MW_MCSPI2_CH1_CLK_FREQ_SEL;
                 if(MW_MCSPI2_CH1_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi2ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi2ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI2_CH1_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi2ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI2_TR_MODE_SEL == 0)
@@ -3509,36 +3475,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI2_TR_MODE_SEL == 2)
                     gConfigMcspi2ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI2_INPUT_SELECT_SEL == 0)
-                gConfigMcspi2ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi2ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI2_INPUT_SELECT_SEL == 1)
                     gConfigMcspi2ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI2_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi2ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI2_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi2ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi2ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI2_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI2_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi2ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI2_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi2ChCfg[j].txFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI2_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi2ChCfg[j].txFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi2ChCfg[j].txFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI2_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi2ChCfg[j].rxFifoTrigLvl = MW_MCSPI2_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi2ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi2ChCfg[j].startBitEnable = MW_MCSPI2_CH1_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI2_CH1_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi2ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI2_CH1_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi2ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI2_CH1_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi2ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi2ChCfg[j].turboEnable = MW_MCSPI2_CH1_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi2ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi2ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI2_CH1_DEFAULT_TX_DATA_SEL);
@@ -3550,7 +3516,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi3ChCfg[j].frameFormat = MW_MCSPI3_CH0_FRAME_FORMAT_SEL;
                 gConfigMcspi3ChCfg[j].bitRate = MW_MCSPI3_CH0_CLK_FREQ_SEL;
                 if(MW_MCSPI3_CH0_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi3ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi3ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI3_CH0_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi3ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI3_TR_MODE_SEL == 0)
@@ -3560,36 +3526,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI3_TR_MODE_SEL == 2)
                     gConfigMcspi3ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI3_INPUT_SELECT_SEL == 0)
-                gConfigMcspi3ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi3ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI3_INPUT_SELECT_SEL == 1)
                     gConfigMcspi3ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI3_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi3ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI3_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi3ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi3ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI3_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI3_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI3_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi3ChCfg[j].txFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI3_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi3ChCfg[j].txFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi3ChCfg[j].txFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI3_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi3ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi3ChCfg[j].startBitEnable = MW_MCSPI3_CH0_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI3_CH0_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi3ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI3_CH0_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi3ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI3_CH0_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi3ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi3ChCfg[j].turboEnable = MW_MCSPI3_CH0_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi3ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi3ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI3_CH0_DEFAULT_TX_DATA_SEL);
@@ -3602,7 +3568,7 @@ void MCSPI_channel_init(void)
                 gConfigMcspi3ChCfg[j].frameFormat = MW_MCSPI3_CH1_FRAME_FORMAT_SEL;
                 gConfigMcspi3ChCfg[j].bitRate = MW_MCSPI3_CH1_CLK_FREQ_SEL;
                 if(MW_MCSPI3_CH1_CHIP_SELECT_POLARITY_SEL == 0)
-                gConfigMcspi3ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
+                    gConfigMcspi3ChCfg[j].csPolarity = MCSPI_CS_POL_LOW;
                 else if(MW_MCSPI3_CH1_CHIP_SELECT_POLARITY_SEL == 1)
                     gConfigMcspi3ChCfg[j].csPolarity = MCSPI_CS_POL_HIGH;
                 if(MW_MCSPI3_TR_MODE_SEL == 0)
@@ -3612,36 +3578,36 @@ void MCSPI_channel_init(void)
                 else if(MW_MCSPI3_TR_MODE_SEL == 2)
                     gConfigMcspi3ChCfg[j].trMode = MCSPI_TR_MODE_RX_ONLY;
                 if(MW_MCSPI3_INPUT_SELECT_SEL == 0)
-                gConfigMcspi3ChCfg[j].inputSelect = MCSPI_IS_D0;
+                    gConfigMcspi3ChCfg[j].inputSelect = MCSPI_IS_D0;
                 else if(MW_MCSPI3_INPUT_SELECT_SEL == 1)
                     gConfigMcspi3ChCfg[j].inputSelect = MCSPI_IS_D1;
                 if(MW_MCSPI3_ENABLE_D0TX_SEL == 0)
                     gConfigMcspi3ChCfg[j].dpe0 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI3_ENABLE_D0TX_SEL == 1)
-                gConfigMcspi3ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi3ChCfg[j].dpe0 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI3_ENABLE_D1TX_SEL == 0)
-                gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
+                    gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_DISABLE;
                 else if(MW_MCSPI3_ENABLE_D1TX_SEL == 1)
-                    gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;   
+                    gConfigMcspi3ChCfg[j].dpe1 =  MCSPI_DPE_ENABLE;
                 if(MW_MCSPI3_TR_MODE_SEL == 0)
                 {
                     gConfigMcspi3ChCfg[j].txFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLTX_SEL;
-                    gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL;   
+                    gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL;
                 }
                 else if(MW_MCSPI3_TR_MODE_SEL == 1)
                 {
-                    gConfigMcspi3ChCfg[j].txFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLTX_SEL;    
+                    gConfigMcspi3ChCfg[j].txFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLTX_SEL;
                 }
                 else if(MW_MCSPI3_TR_MODE_SEL == 1)
                 {
-                gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL; 
+                    gConfigMcspi3ChCfg[j].rxFifoTrigLvl = MW_MCSPI3_FIFO_TRIGLVLRX_SEL;
                 }
                 gConfigMcspi3ChCfg[j].slvCsSelect = MCSPI_SLV_CS_SELECT_0;
                 gConfigMcspi3ChCfg[j].startBitEnable = MW_MCSPI3_CH1_ENABLE_START_BIT_SEL;
                 if(MW_MCSPI3_CH1_START_BIT_POLARITY_SEL == 0)
                     gConfigMcspi3ChCfg[j].startBitPolarity = MCSPI_SB_POL_LOW;
-                else if(MW_MCSPI3_CH1_START_BIT_POLARITY_SEL == 1)  
-                    gConfigMcspi3ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH; 
+                else if(MW_MCSPI3_CH1_START_BIT_POLARITY_SEL == 1)
+                    gConfigMcspi3ChCfg[j].startBitPolarity = MCSPI_SB_POL_HIGH;
                 gConfigMcspi3ChCfg[j].turboEnable = MW_MCSPI3_CH1_ENABLE_TURBO_MODE_SEL;
                 gConfigMcspi3ChCfg[j].csIdleTime = MCSPI_TCS0_0_CLK;
                 gConfigMcspi3ChCfg[j].defaultTxData = (uint32_t)(MW_MCSPI3_CH1_DEFAULT_TX_DATA_SEL);
@@ -3675,12 +3641,12 @@ void MCSPI_object_init(void)
             gMcspiInitObject[i].intrNum = CSLR_R5FSS0_CORE0_INTR_MCSPI0_INTR;
             if((MW_MCSPI0_MODE_OPERATION_SEL == 0) | (MW_MCSPI0_MODE_OPERATION_SEL == 2))
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_SINGLE;
-            else if(MW_MCSPI0_MODE_OPERATION_SEL == 1)  
+            else if(MW_MCSPI0_MODE_OPERATION_SEL == 1)
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_MULTI;
             if(MW_MCSPI0_PIN_MODE_SEL == 0)
                 gMcspiInitObject[i].pinMode = MCSPI_PINMODE_3PIN;
             else if(MW_MCSPI0_PIN_MODE_SEL == 1)
-                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN; 
+                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN;
             if(MW_MCSPI0_INIT_DELAY_SEL == 0)
                 gMcspiInitObject[i].initDelay = MCSPI_INITDLY_0;
             else if(MW_MCSPI0_INIT_DELAY_SEL == 1)
@@ -3715,25 +3681,25 @@ void MCSPI_object_init(void)
                 gMcspiInitObject[i].chObj[0].dmaChCfg = NULL;
                 gMcspiInitObject[i].chObj[0].dmaChConfigNum = 0;
 
-            }   
+            }
 
-            gMcspiInitObject[i].chEnabled[0] = channel0_enable; 
+            gMcspiInitObject[i].chEnabled[0] = channel0_enable;
             gMcspiInitObject[i].chEnabled[1] = channel1_enable;
             gMcspiInitObject[i].chEnabled[2] = FALSE;
-            gMcspiInitObject[i].chEnabled[3] = FALSE; 
+            gMcspiInitObject[i].chEnabled[3] = FALSE;
 
-        }     
+        }
         else if(i==1)
         {
             gMcspiInitObject[i].intrNum = CSLR_R5FSS0_CORE0_INTR_MCSPI1_INTR;
             if((MW_MCSPI1_MODE_OPERATION_SEL == 0) | (MW_MCSPI1_MODE_OPERATION_SEL == 2))
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_SINGLE;
-            else if(MW_MCSPI1_MODE_OPERATION_SEL == 1)  
+            else if(MW_MCSPI1_MODE_OPERATION_SEL == 1)
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_MULTI;
             if(MW_MCSPI1_PIN_MODE_SEL == 0)
                 gMcspiInitObject[i].pinMode = MCSPI_PINMODE_3PIN;
             else if(MW_MCSPI1_PIN_MODE_SEL == 1)
-                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN; 
+                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN;
             if(MW_MCSPI1_INIT_DELAY_SEL == 0)
                 gMcspiInitObject[i].initDelay = MCSPI_INITDLY_0;
             else if(MW_MCSPI1_INIT_DELAY_SEL == 1)
@@ -3769,9 +3735,9 @@ void MCSPI_object_init(void)
                 gMcspiInitObject[i].chObj[0].dmaChCfg = NULL;
                 gMcspiInitObject[i].chObj[0].dmaChConfigNum = 0;
 
-            }  
+            }
 
-            gMcspiInitObject[i].chEnabled[0] = channel0_enable; 
+            gMcspiInitObject[i].chEnabled[0] = channel0_enable;
             gMcspiInitObject[i].chEnabled[1] = channel1_enable;
             gMcspiInitObject[i].chEnabled[2] = false;
             gMcspiInitObject[i].chEnabled[3] = false;
@@ -3781,12 +3747,12 @@ void MCSPI_object_init(void)
             gMcspiInitObject[i].intrNum = CSLR_R5FSS0_CORE0_INTR_MCSPI2_INTR;
             if((MW_MCSPI2_MODE_OPERATION_SEL == 0) | (MW_MCSPI2_MODE_OPERATION_SEL == 2))
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_SINGLE;
-            else if(MW_MCSPI2_MODE_OPERATION_SEL == 1)  
+            else if(MW_MCSPI2_MODE_OPERATION_SEL == 1)
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_MULTI;
             if(MW_MCSPI2_PIN_MODE_SEL == 0)
                 gMcspiInitObject[i].pinMode = MCSPI_PINMODE_3PIN;
             else if(MW_MCSPI2_PIN_MODE_SEL == 1)
-                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN; 
+                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN;
             if(MW_MCSPI2_INIT_DELAY_SEL == 0)
                 gMcspiInitObject[i].initDelay = MCSPI_INITDLY_0;
             else if(MW_MCSPI2_INIT_DELAY_SEL == 1)
@@ -3821,8 +3787,8 @@ void MCSPI_object_init(void)
                 gMcspiInitObject[i].chObj[0].dmaChCfg = NULL;
                 gMcspiInitObject[i].chObj[0].dmaChConfigNum = 0;
 
-            }  
-            gMcspiInitObject[i].chEnabled[0] = channel0_enable; 
+            }
+            gMcspiInitObject[i].chEnabled[0] = channel0_enable;
             gMcspiInitObject[i].chEnabled[1] = channel1_enable;
             gMcspiInitObject[i].chEnabled[2] = false;
             gMcspiInitObject[i].chEnabled[3] = false;
@@ -3832,12 +3798,12 @@ void MCSPI_object_init(void)
             gMcspiInitObject[i].intrNum = CSLR_R5FSS0_CORE0_INTR_MCSPI3_INTR;
             if((MW_MCSPI3_MODE_OPERATION_SEL == 0) | (MW_MCSPI3_MODE_OPERATION_SEL == 2))
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_SINGLE;
-            else if(MW_MCSPI3_MODE_OPERATION_SEL == 1)  
+            else if(MW_MCSPI3_MODE_OPERATION_SEL == 1)
                 gMcspiInitObject[i].chMode = MCSPI_CH_MODE_MULTI;
             if(MW_MCSPI3_PIN_MODE_SEL == 0)
                 gMcspiInitObject[i].pinMode = MCSPI_PINMODE_3PIN;
             else if(MW_MCSPI3_PIN_MODE_SEL == 1)
-                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN; 
+                gMcspiInitObject[i].pinMode = MCSPI_PINMODE_4PIN;
             if(MW_MCSPI3_INIT_DELAY_SEL == 0)
                 gMcspiInitObject[i].initDelay = MCSPI_INITDLY_0;
             else if(MW_MCSPI3_INIT_DELAY_SEL == 1)
@@ -3873,7 +3839,7 @@ void MCSPI_object_init(void)
                 gMcspiInitObject[i].chObj[0].dmaChConfigNum = 0;
 
             }
-            gMcspiInitObject[i].chEnabled[0] = channel0_enable; 
+            gMcspiInitObject[i].chEnabled[0] = channel0_enable;
             gMcspiInitObject[i].chEnabled[1] = channel1_enable;
             gMcspiInitObject[i].chEnabled[2] = false;
             gMcspiInitObject[i].chEnabled[3] = false;
@@ -3911,11 +3877,11 @@ void Drivers_mcspiOpen()
         else if((i==3) && (MW_ENABLE_MCSPI3_SEL == 1))
             status = MCSPI_lld_init(gMcspiHandle[3]);
 
-        DebugP_assert(status == MCSPI_STATUS_SUCCESS);   
+        DebugP_assert(status == MCSPI_STATUS_SUCCESS);
     }
 
     return;
-}  
+}
 
 #define MSS_MBOX_MEM                (CSL_MBOX_SRAM_U_BASE)
 #define MSS_MBOX_MEM_SIZE           (16U*1024U)
@@ -3936,7 +3902,7 @@ uint16_t TotalVringCount = 0U;
 /* This function is called within IpcNotify_init, this function returns core specific IPC config */
 void IpcNotify_getConfig(IpcNotify_InterruptConfig **interruptConfig, uint32_t *interruptConfigNum)
 {
-//     /* extern globals that are specific to this core */
+    //     /* extern globals that are specific to this core */
     extern IpcNotify_InterruptConfig gIpcNotifyInterruptConfig_r5fss0_0[];
     extern uint32_t gIpcNotifyInterruptConfigNum_r5fss0_0;
     extern IpcNotify_InterruptConfig gIpcNotifyInterruptConfig_r5fss0_1[];
@@ -3965,7 +3931,7 @@ void IpcNotify_allocSwQueue(IpcNotify_MailboxConfig *mailboxConfig)
     {
         if(MW_R5FSS0CORE1_ENABLE_SEL == 1)
         {
-            mailboxConfigPtr[CSL_CORE_ID_R5FSS0_0][CSL_CORE_ID_R5FSS0_1].swQ = R5FSS0_0_TO_R5FSS0_1_SW_QUEUE;   
+            mailboxConfigPtr[CSL_CORE_ID_R5FSS0_0][CSL_CORE_ID_R5FSS0_1].swQ = R5FSS0_0_TO_R5FSS0_1_SW_QUEUE;
             mailboxConfigPtr[CSL_CORE_ID_R5FSS0_1][CSL_CORE_ID_R5FSS0_0].swQ = R5FSS0_1_TO_R5FSS0_0_SW_QUEUE;
         }
 
@@ -4001,7 +3967,7 @@ void RPMemory_init()
 
     uint16_t VringSize = RPMESSAGE_VRING_SIZE(MW_RP_NUM_BUFFERS_SEL, MW_RP_BUFFER_SIZE_SEL);
 
-    
+
     if(((MW_CPUINFO_CORESELECTION == 0) && (MW_R5FSS0CORE0_ENABLE_SELFCORE_SEL == 1)))
     {
         if((MW_R5FSS0CORE0_ENABLE_SELFCORE_SEL == 1) && (MW_R5FSS0CORE1_ENABLE_SEL == 1))
@@ -4043,7 +4009,7 @@ void RPMemory_init()
 
         if(MW_R5FSS0CORE0_ENABLE_SEL == 1)
         {
-            Core0_Tx_Core1_Rx_Core0 = offSetRx; 
+            Core0_Tx_Core1_Rx_Core0 = offSetRx;
             offSetRx += (IPCCores * VringSize);
             offSetRx += VringSize;
             offSetRx += (IPCCores * VringSize);
@@ -4104,38 +4070,29 @@ void RPMemory_init()
 
 
 void Board_ioexpInit();
-void Board_init(void);
 void Board_deinit(void);
+int32_t Board_ioexpOpen(void);
 
 
 int32_t Board_driversOpen(void)
 {
-    
+
     int32_t status = SystemP_SUCCESS;
     if(MW_ENABLE_IO_EXPANDER1_SEL | MW_ENABLE_IO_EXPANDER0_SEL)
     {
-        if(status==SystemP_SUCCESS)
+        status = Board_ioexpOpen();
+        if(status == SystemP_FAILURE)
         {
-            status = Board_ioexpOpen();
-            if(status == SystemP_FAILURE)
-            {
-                DebugP_log("IO Expander Configuration Failed!!\r\n");
-            }
+            DebugP_log("IO Expander Configuration Failed!!\r\n");
         }
     }
-
 
     return status;
 }
 
-void Board_driversClose(void)
-{
-
-}
-
 /*
- * IOEXP
- */
+* IOEXP
+*/
 int32_t Board_ioexpOpen()
 {
     int32_t  status = SystemP_SUCCESS;
@@ -4198,7 +4155,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_LED_DRIVER_EN_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4217,7 +4174,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_MCAN_MUX_SEL_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4235,7 +4192,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_BO_MUX_EN_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4253,7 +4210,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_MUX_SW_S1_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4272,7 +4229,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_BO_MUX_EN_N_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4291,7 +4248,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_MUX_SW_SO_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4355,7 +4312,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_ETH1_CPSW1_RST_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4374,7 +4331,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_MDIO_MDC_MUX_SEL1_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4392,7 +4349,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_MDIO_MDC_MUX_SEL2_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4410,7 +4367,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_CPSW_ICSS_BRD_CONN_DET2_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4429,7 +4386,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_FSI_EQEP_MUX_SEL_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4448,7 +4405,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_OSPI1_MUX_SEL_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4517,7 +4474,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_LED_DRIVER_EN_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4536,7 +4493,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_MCAN_MUX_SEL_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4554,7 +4511,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_BO_MUX_EN_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4572,7 +4529,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_MUX_SW_S1_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4591,7 +4548,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_BO_MUX_EN_N_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4610,7 +4567,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_BP_MUX_SW_SO_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4674,7 +4631,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_ETH1_CPSW1_RST_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4693,7 +4650,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_MDIO_MDC_MUX_SEL1_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4711,7 +4668,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_MDIO_MDC_MUX_SEL2_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4729,7 +4686,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_CPSW_ICSS_BRD_CONN_DET2_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4748,7 +4705,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_FSI_EQEP_MUX_SEL_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4767,7 +4724,7 @@ int32_t Board_ioexpOpen()
                 status += TCA6408_config(
                     &gTCA6408_Config,
                     IO_EXP_OSPI1_MUX_SEL_LINE,
-                    TCA6408_MODE_OUTPUT); 
+                    TCA6408_MODE_OUTPUT);
 
                 if(status != SystemP_SUCCESS)
                 {
@@ -4803,7 +4760,7 @@ I2C_Config gI2cConfig[CONFIG_I2C_HLD_NUM_INSTANCES] =
     {
         .object = &gI2cObjects[CONFIG_I2C0],
         .hwAttrs = &gI2cHwAttrs[CONFIG_I2C0]
-    },
+        },
 };
 
 uint32_t gI2cConfigNum = CONFIG_I2C_HLD_NUM_INSTANCES;
@@ -4831,7 +4788,7 @@ void Drivers_i2cOpen(void)
     {
         for(instCnt = 0U; instCnt < CONFIG_I2C_HLD_NUM_INSTANCES; instCnt++)
         {
-            gI2cHandle[instCnt] = NULL;   
+            gI2cHandle[instCnt] = NULL;
         }
 
 
@@ -4848,7 +4805,7 @@ void Drivers_i2cOpen(void)
 
         if(SystemP_SUCCESS != status)
         {
-            Drivers_i2cClose();  
+            Drivers_i2cClose();
         }
     }
     return;
@@ -4875,12 +4832,12 @@ void Drivers_i2cClose(void)
 void System_init(void)
 {
     /* DPL init sets up address transalation unit, on some CPUs this is needed
-     * to access SCICLIENT services, hence this needs to happen first
-     */
+    * to access SCICLIENT services, hence this needs to happen first
+    */
     // String str2 = STR(MW_TARGETHARDWARE);
     Dpl_init();
 
-    
+
     /* initialize PMU */
     CycleCounterP_init(SOC_getSelfCpuClk());
 
@@ -4890,7 +4847,6 @@ void System_init(void)
     Pinmux_init();
     I2C_init();
 
-    uint16_t offSetTx = 0U;
     uint8_t numRemoteCores = 0;
 
     {
@@ -4905,7 +4861,7 @@ void System_init(void)
                 /* Monitor control is enabled for buffer 1 */
                 SOC_enableAdcReferenceMonitor(0, TRUE);
                 /* Wait for  ClockP_sleep */
-                ClockP_usleep(1);
+                ClockP_usleep(1000);
                 /* Assert the monitor status! */
                 DebugP_assert(SOC_getAdcReferenceStatus(0) == true);
             }
@@ -4917,7 +4873,7 @@ void System_init(void)
                 /* Monitor control is enabled for buffer 0 */
                 SOC_enableAdcReferenceMonitor(1, TRUE);
                 /* Wait for  ClockP_sleep */
-                ClockP_usleep(1);
+                ClockP_usleep(1000);
                 /* Assert the monitor status! */
                 DebugP_assert(SOC_getAdcReferenceStatus(1) == true);
             }
@@ -4929,7 +4885,7 @@ void System_init(void)
                 /* Monitor control is enabled for buffer 1 */
                 SOC_enableAdcReferenceMonitor(2, TRUE);
                 /* Wait for  ClockP_sleep */
-                ClockP_usleep(1);
+                ClockP_usleep(1000);
                 /* Assert the monitor status! */
                 DebugP_assert(SOC_getAdcReferenceStatus(2) == true);
             }
@@ -4944,12 +4900,12 @@ void System_init(void)
                 SOC_enableAdcGlobalForce(0, FALSE);
             if(MW_ENABLE_ADC1_SEL == 1)
                 SOC_enableAdcGlobalForce(1, FALSE);
-            if(MW_ENABLE_ADC2_SEL == 1)    
+            if(MW_ENABLE_ADC2_SEL == 1)
                 SOC_enableAdcGlobalForce(2, FALSE);
         }
     }
 
- 
+
 
     {
         IpcNotify_Params notifyParams_core0, notifyParams_core1;
@@ -5037,7 +4993,7 @@ void System_init(void)
 
             /* initialize the IPC Notify module */
             status = IpcNotify_init(&notifyParams_core1);
-            DebugP_assert(status==SystemP_SUCCESS);    
+            DebugP_assert(status==SystemP_SUCCESS);
 
             RPMessage_Params rpmsgParamsCore1;
             // int32_t status;
@@ -5049,11 +5005,11 @@ void System_init(void)
 
             if(MW_R5FSS0CORE0_ENABLE_SEL == 1)
                 rpmsgParamsCore1.vringTxBaseAddr[CSL_CORE_ID_R5FSS0_0] = (uintptr_t)(&gIpcSharedMem[Core1_Tx_Core0_Rx_Core1]);
-            
+
             /* RX VRINGs */
             if(MW_R5FSS0CORE0_ENABLE_SEL == 1)
                 rpmsgParamsCore1.vringRxBaseAddr[CSL_CORE_ID_R5FSS0_0] = (uintptr_t)(&gIpcSharedMem[Core0_Tx_Core1_Rx_Core0]);
-           
+
             rpmsgParamsCore1.vringSize = IPC_RPMESSAGE_VRING_SIZE;
             rpmsgParamsCore1.vringNumBuf = MW_RP_NUM_BUFFERS_SEL;
             rpmsgParamsCore1.vringMsgSize = MW_RP_BUFFER_SIZE_SEL;
@@ -5065,9 +5021,9 @@ void System_init(void)
         }
 
 
-   
 
-}
+
+    }
 }
 
 void Drivers_open(void)
@@ -5095,7 +5051,7 @@ void Drivers_open(void)
         Drivers_mcspiOpen();
     }
 
-    
+
 }
 
 
@@ -5106,6 +5062,6 @@ void am261x_HardwareInit_Fcn(void)
     Drivers_open();
     Board_driversOpen();
 
-	return;
+    return;
 }
 

@@ -1,34 +1,34 @@
 /*
- *  Copyright (C) 2018-2023 Texas Instruments Incorporated
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted provided that the following conditions
- *  are met:
- *
- *    Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *
- *    Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the
- *    distribution.
- *
- *    Neither the name of Texas Instruments Incorporated nor the names of
- *    its contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- */
+*  Copyright (C) 2018-2025 Texas Instruments Incorporated
+*
+*  Redistribution and use in source and binary forms, with or without
+*  modification, are permitted provided that the following conditions
+*  are met:
+*
+*    Redistributions of source code must retain the above copyright
+*    notice, this list of conditions and the following disclaimer.
+*
+*    Redistributions in binary form must reproduce the above copyright
+*    notice, this list of conditions and the following disclaimer in the
+*    documentation and/or other materials provided with the
+*    distribution.
+*
+*    Neither the name of Texas Instruments Incorporated nor the names of
+*    its contributors may be used to endorse or promote products derived
+*    from this software without specific prior written permission.
+*
+*  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+*  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+*  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+*  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+*  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+*  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+*  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+*  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+*  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+*  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+*  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*/
 
 #include <kernel/dpl/TaskP.h>
 #include <kernel/dpl/ClockP.h>
@@ -164,9 +164,9 @@ void TaskP_Params_init(TaskP_Params *params)
     params->priority = ((TaskP_PRIORITY_HIGHEST - TaskP_PRIORITY_LOWEST) /(uint32_t) 2);
     params->args = NULL;
     params->taskMain = NULL;
-#ifdef SMP_FREERTOS
+    #ifdef SMP_FREERTOS
     params->coreAffinity = (uintptr_t)(~0);
-#endif
+    #endif
 }
 
 int32_t TaskP_construct(TaskP_Object *obj, TaskP_Params *params)
@@ -201,21 +201,21 @@ int32_t TaskP_construct(TaskP_Object *obj, TaskP_Params *params)
     TaskP_addToRegistry(taskObj);
 
     taskObj->taskHndl = xTaskCreateStatic( params->taskMain, /* Pointer to the function that implements the task. */
-                                  params->name,              /* Text name for the task.  This is to facilitate debugging only. */
-                                  params->stackSize/(sizeof(configSTACK_DEPTH_TYPE)),  /* Stack depth in units of StackType_t typically uint32_t on 32b CPUs */
-                                  params->args,       /* task specific args */
-                                  params->priority,   /* task priority, 0 is lowest priority, configMAX_PRIORITIES-1 is highest */
-                                  (StackType_t*)params->stack,      /* pointer to stack base */
-                                  &taskObj->taskObj); /* pointer to statically allocated task object memory */
+                                          params->name,              /* Text name for the task.  This is to facilitate debugging only. */
+                                          params->stackSize/(sizeof(configSTACK_DEPTH_TYPE)),  /* Stack depth in units of StackType_t typically uint32_t on 32b CPUs */
+                                          params->args,       /* task specific args */
+                                          params->priority,   /* task priority, 0 is lowest priority, configMAX_PRIORITIES-1 is highest */
+                                          (StackType_t*)params->stack,      /* pointer to stack base */
+                                          &taskObj->taskObj); /* pointer to statically allocated task object memory */
     if(taskObj->taskHndl == NULL)
     {
         status = SystemP_FAILURE;
     }
 
-#ifdef SMP_FREERTOS
+    #ifdef SMP_FREERTOS
     /* Set core affinity in case of SMP FreeRTOS */
     vTaskCoreAffinitySet(taskObj->taskHndl, params->coreAffinity);
-#endif
+    #endif
 
     return status;
 }
@@ -306,14 +306,14 @@ void TaskP_loadResetAll(void)
         }
     }
 
-#ifdef SMP_FREERTOS
+    #ifdef SMP_FREERTOS
     gTaskP_ctrl.idleTsk1AccRunTime = 0;
     gTaskP_ctrl.idleTsk2AccRunTime = 0;
     gTaskP_ctrl.accTotalTime = 0;
-#else
+    #else
     gTaskP_ctrl.idleTskAccRunTime = 0;
     gTaskP_ctrl.accTotalTime = 0;
-#endif
+    #endif
 
     (void)xTaskResumeAll();
 }
@@ -323,11 +323,11 @@ void TaskP_loadUpdateAll(void)
     TaskP_Struct *taskObj;
     TaskStatus_t taskStatus;
     uint32_t i, delta, curTotalTime;
-#ifdef SMP_FREERTOS
+    #ifdef SMP_FREERTOS
     TaskHandle_t* idleTskHndl;
-#else
+    #else
     TaskHandle_t idleTskHndl;
-#endif
+    #endif
 
     vTaskSuspendAll();
 
@@ -349,7 +349,7 @@ void TaskP_loadUpdateAll(void)
     idleTskHndl = xTaskGetIdleTaskHandle();
     if(idleTskHndl != NULL)
     {
-#ifdef SMP_FREERTOS
+        #ifdef SMP_FREERTOS
 
         vTaskGetInfo(idleTskHndl[0], &taskStatus, pdFALSE, eReady);
 
@@ -365,14 +365,14 @@ void TaskP_loadUpdateAll(void)
         gTaskP_ctrl.idleTsk2AccRunTime += delta;
         gTaskP_ctrl.idleTsk2LastRunTime = taskStatus.ulRunTimeCounter;
 
-#else
+        #else
         vTaskGetInfo(idleTskHndl, &taskStatus, pdFALSE, eReady);
 
         delta = TaskP_calcCounterDiff(taskStatus.ulRunTimeCounter, gTaskP_ctrl.idleTskLastRunTime);
 
         gTaskP_ctrl.idleTskAccRunTime += delta;
         gTaskP_ctrl.idleTskLastRunTime = taskStatus.ulRunTimeCounter;
-#endif
+        #endif
     }
 
     curTotalTime = portGET_RUN_TIME_COUNTER_VALUE();

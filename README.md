@@ -1,6 +1,22 @@
+<div align="center">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://www.ti.com/content/dam/ticom/images/identities/ti-brand/ti-logo-hz-1c-white.svg" width="300">
+  <img alt="Texas Instruments Logo" src="https://www.ti.com/content/dam/ticom/images/identities/ti-brand/ti-hz-2c-pos-rgb.svg" width="300">
+</picture>
+
+# Embedded Coder Support Package for Texas Instruments AM26x Microcontroller
+
+This repository contains TI's Embedded Coder Support Package for AM26x Microcontroller.
+
+[Summary](#summary) | [Requirements](#requirements) | [Installation](#installation) | [Setup](#setup) | [Documentation](#documentation) | [Licensing](#licensing) | [Contributions](#contributions) | [Developer Resources](#developer-resources)
+</div>
+
+
+### Summary
 Design models in Simulink, generate code using Embedded Coder, and run the executables on AM263x, AM263Px, AM261x hardware platforms designed for real-time control applications without using manual programming. Apply industry-proven techniques for Model-Based Design to verify that the algorithms work during simulation and then implement the algorithms as standalone applications on the AM26X platforms using automatic code generation. By default, the generated code is ANSI/ISO C/C++.
 
-Embedded Coder Support Package for Texas Instruments AM26X Processors supports:
+Embedded Coder Support Package for Texas Instruments AM26X Microcontroller supports:
 
 - Library of Simulink blocks that connect to AM263x, AM263Px, AM261x I/O such as ADC, DAC, CMPSS, EPWM, ECAP, EQEP, SDFM, GPIO, UART, MCAN, SPI, HWI
 - Rapid prototyping of algorithms on-chip using automated build, deploy and execution
@@ -13,43 +29,41 @@ Supported hardware:
 - LaunchPad: AM263x, AM263Px, AM261x
 - Custom boards: AM263x based, AM263Px based
 
-## Getting Started
-
 ### Requirements:
 
 1. MATLAB, Simulink, MATLAB Coder, Simulink Coder, Embedded Coder
-R2025a
+R2024b and above
 2. Code Composer Studio (select AM2x support)
-12.8.1
+20.5.0
 3. MCU PLUS SDK AM263x
-10_02_00_13
+26_00_00_06
 4. MCU PLUS SDK AM263Px
-10_02_00_15
+26_00_00_06
 5. MCU PLUS SDK AM2631x
-10_02_00_15
+26_00_00_06
 
-Please note: It is not mandatory to install both AM263x MCUSDK, AM263Px MCUSDK and AM261x MCUSDK. You may install the MCUSDK for atleast one device (AM263x or AM263Px or AM261x).
+Please note: You may install the MCUSDK for atleast one device (AM263x or AM263Px or AM261x).
 
 
 ### Installation:
 #### Download and install the pre-requisites:
 
-MATLAB/Simulink - Download and install R2025a with the following products: MATLAB Coder, Simulink Coder, Embedded Coder
+MATLAB/Simulink - Download and install R2024b or above (preferred R2026a) with the following products: MATLAB Coder, Simulink Coder, Embedded Coder
 
-Code Composer Studio - Download and install CCS 12.8.1
+Code Composer Studio - Download and install CCS 20.5.0
 
-- Obtain CCS12.8.1.00005_win64.zip from https://www.ti.com/tool/download/CCSTUDIO
-- Extract the zip and run the executable ccs_setup_12.8.1.00005.exe
-- Use Installation Directory as C:\ti\ccs1281
+- Obtain CCS_20.5.0.00028_win.zip from https://www.ti.com/tool/download/CCSTUDIO
+- Extract the zip and run the executable ccs_setup_20.5.0.00028.exe
+- Use Installation Directory as C:\ti\ccs2050
 - Use 'Custom Installation' -> 'Select Sitara AM2x MCUs'
 - Wait for completion of the installation (approx. 10mins) and click 'Finish'
 
 MCU PLUS SDK AM263x / MCU PLUS SDK AM263Px / MCU PLUS SDK AM261x – Download and install the version mentioned above
 
 - Please note: It is not mandatory to install both MCU PLUS SDK AM263x, MCU PLUS SDK AM263Px and MCU PLUS SDK AM261x. You may install the MCU PLUS SDK for atleast one device (AM263x or AM263Px or AM261x or both).
-- Obtain mcu_plus_sdk_am263x_10_02_00_13-windows-x64-installer.exe from https://www.ti.com/tool/download/MCU-PLUS-SDK-AM263X
-- Obtain mcu_plus_sdk_am263px_10_02_00_15-windows-x64-installer.exe from https://www.ti.com/tool/download/MCU-PLUS-SDK-AM263PX
-- Obtain mcu_plus_sdk_am261x_10_02_00_15-windows-x64-installer.exe from https://www.ti.com/tool/download/MCU-PLUS-SDK-AM261X
+- Obtain mcu_plus_sdk_am263x_26_00_00_06-windows-x64-installer.exe from https://www.ti.com/tool/download/MCU-PLUS-SDK-AM263X
+- Obtain mcu_plus_sdk_am263px_26_00_00_06-windows-x64-installer.exe from https://www.ti.com/tool/download/MCU-PLUS-SDK-AM263PX
+- Obtain mcu_plus_sdk_am261x_26_00_00_06-windows-x64-installer.exe from https://www.ti.com/tool/download/MCU-PLUS-SDK-AM261X
 - Run the executable
 - Use Installation Directory as C:\ti
 - Wait for completion of the installation (approx. 5 mins) and click 'Finish'
@@ -90,7 +104,7 @@ Method 2:
     - Installed TI ARM CLANG toolchain!
     - Complete!
 
-### Use:
+### Setup:
 
 Steps for AM263x:
 
@@ -101,8 +115,23 @@ Steps for AM263x:
 
 Uninstall:
 
-- Step 1: Run command hsp_am26x_uninstall from MATLAB command window.
-    - Expect following messages in MATLAB command window: 
+- Step 1: Run command hsp_am26x_remove from MATLAB command window.
+    - Expect following messages in MATLAB command window:
         - Uninstalled AM26x HSP and device driver blocks!
         - Uninstalled TI ARM CLANG toolchain!
 - Step 2: Delete the contents of the installation folder. For example: C:\workarea\AddOns\am26x-hsp-xxxxxxx
+
+## Documentation
+After downloading the package, click on TI_AM26X_HSP_USER_GUIDE.html file at the root level, or directly go to the doc\html\chapter_1_introduction\intro_am26x.html path to open the detailed documentation
+
+## Licensing
+
+Please refer to the LICENSE file included with this package.
+
+## Contributions
+
+Please refer to the CONTRIBUTING file included with this package.
+
+---
+## Developer Resources
+[TI E2E™ design support forums](https://e2e.ti.com) | [Learn about software development at TI](https://www.ti.com/design-development/software-development.html) | [Training Academies](https://www.ti.com/design-development/ti-developer-zone.html#ti-developer-zone-tab-1) | [TI Developer Zone](https://dev.ti.com/)

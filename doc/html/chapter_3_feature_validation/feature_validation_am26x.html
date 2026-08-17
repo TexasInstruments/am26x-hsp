@@ -1,0 +1,367 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin-bottom: 20px; padding-bottom: 4px;  }
+.S3 { margin: 0px; padding: 10px 0px 10px 5px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 700; text-align: start;  }
+.S4 { margin: -1px 0px 0px; padding: 10px 0px 10px 7px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: start;  }
+.S5 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S6 { margin: 3px; border: 1px solid rgb(191, 191, 191); border-collapse: collapse;  }
+.S7 { background-color: rgba(0, 0, 0, 0);  }
+.S8 { border: 1px solid rgb(191, 191, 191); vertical-align: top;  }
+.S9 { margin: 2px 10px 2px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: break-spaces; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S10 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S11 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }
+.S12 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S13 { margin: 10px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 15px; font-weight: 700; text-align: left;  }</style></head><body><div class = rtcContent><h1  class = 'S0' id = 'T_2211' ><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S2'><div  class = 'S3'><span style=' font-weight: bold;'>Table of Contents</span></div><div  class = 'S4'><a href = "#H_8486"><span>Release notes
+</span></a><a href = "#H_043f"><span>Feature/Improvements in 26.0.0
+</span></a><span>    </span><a href = "#H_8f21"><span>Limitations
+</span></a><span>    </span><a href = "#H_89f0"><span>Fixes list
+</span></a><a href = "#H_2953"><span>Supported in the 25.1.0 release
+</span></a><span>        </span><a href = "#H_2f35"><span>Not supported in this release
+</span></a><span>    </span><a href = "#H_7f82"><span>Bug fixes
+</span></a><span>        </span><a href = "#H_00bd"><span>EVM
+</span></a><span>        </span><a href = "#H_51bc"><span>CPU
+</span></a><span>        </span><a href = "#H_4f6b"><span>Host PC
+</span></a><span>        </span><a href = "#H_527b"><span>Tools
+</span></a><span>        </span><a href = "#H_55c4"><span>SDK
+</span></a><span>        </span><a href = "#H_64b9"><span>OS
+</span></a><a href = "#TMP_9dde"><span>Documentation</span></a></div></div><div  class = 'S1'><span></span></div><h2  class = 'S5' id = 'H_8486' ><span>Release notes</span></h2><table  class = 'S6'><col/><col/><col/><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>Release</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Version</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Date</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>General Access Release 4</span></div></td><td  class = 'S8'><div  class = 'S9'><span>26.0.0</span></div><div  class = 'S9'><span>Build/package: PACKAGE_0015</span></div></td><td  class = 'S8'><div  class = 'S9'><span>17 August 2026</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>General Access Release 3</span></div></td><td  class = 'S8'><div  class = 'S9'><span>25.1.0</span></div><div  class = 'S9'><span>Build/package: PACKAGE_0014</span></div></td><td  class = 'S8'><div  class = 'S9'><span>28 June 2025</span></div></td></tr></table><div  class = 'S1'><span></span></div><h2  class = 'S5' id = 'H_043f' ><span>Feature/Improvements in 26.0.0</span></h2><ul  class = 'S10'><li  class = 'S11'><span>Integrated for latest SDKs 26.00.00</span></li><li  class = 'S11'><span>Updated TMU examples using PIL</span></li><li  class = 'S11'><span>code_replacement_example_am261x</span></li><li  class = 'S11'><span>code_replacement_example_am263px</span></li><li  class = 'S11'><span>Support Package will work in any MATLAB release from R2024b to latest</span></li><li  class = 'S11'><span>Performance optimized for model load time</span></li><li  class = 'S11'><span>PWM block refactored to improve block mask open time and code generation time</span></li><li  class = 'S11'><span>Performance optimized for  Model Settings (Target Hardware Resource section)</span></li><li  class = 'S11'><span>New examples added for AM261x</span></li><li  class = 'S11'><span>Setup metadata is made persistent</span></li></ul><h3  class = 'S12' id = 'H_8f21' ><span>Limitations</span></h3><ul  class = 'S10'><li  class = 'S11'><span>No support for custom linker</span></li><li  class = 'S11'><span>No support for run from flash</span></li></ul><h3  class = 'S12' id = 'H_89f0' ><span>Fixes list</span></h3><ul  class = 'S10'><li  class = 'S11'><span>MATLAB 25b/26a support </span><a href = "https://github.com/TexasInstruments/am26x-hsp/issues/1#issuecomment-3997639963"><span style=' text-decoration: underline;'>Error while trying to setup · Issue #1 · TexasInstruments/am26x-hsp</span></a><span> and </span><a href = "https://github.com/TexasInstruments/am26x-hsp/issues/1"><span style=' text-decoration: underline;'>Error while trying to setup · Issue #1 · TexasInstruments/am26x-hsp</span></a></li><li  class = 'S11'><span>Model load time improvement</span></li><li  class = 'S11'><span>LED Blinky example for AM261x LP and AM263Px CC</span></li><li  class = 'S11'><span>Broken library link in motor control example </span><a href = "https://in.mathworks.com/matlabcentral/fileexchange/174295-embedded-coder-hardware-support-package-for-ti-am26x?tab=discussions#discussions_2624623"><span style=' text-decoration: underline;'>https://in.mathworks.com/matlabcentral/fileexchange/174295-embedded-coder-hardware-support-package-for-ti-am26x?tab=discussions#discussions_2624623</span></a></li></ul><h2  class = 'S5' id = 'H_2953' ><span>Supported in the 25.1.0 release</span></h2><div  class = 'S1'><span></span></div><div  class = 'S1'><span>Target features</span></div><table  class = 'S6'><col/><col/><col/><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>ID</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Feature</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Platform</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10488</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Add-on Package</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10487</span></div><div  class = 'S9'><span>10515</span></div><div  class = 'S9'><span>10516</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Target definition</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Cores: Single core</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Cores: Multi core</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10489</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Toolchain</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10513</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Code generation: Floating point</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr></table><div  class = 'S1'><span></span></div><table  class = 'S6'><col style="width: 53.86566925048828px;" /><col style="width: 531.1044921875px;" /><col style="width: 195.55224609375px;" /><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>ID</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Feature</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Platform</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10490</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Target features: Deployment</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10491</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Target features: Verification: External mode</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10492</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Target features: Verification: PIL</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10493</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Target features: Verification: Profiling</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr></table><div  class = 'S1'><span></span></div><table  class = 'S6'><col/><col/><col/><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>ID</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Feature</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Platform</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10494</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Scheduling</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10512</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: OS: Baremetal</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10511</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: OS: FreeRTOS</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr></table><div  class = 'S1'><span></span></div><table  class = 'S6'><col/><col/><col/><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10495</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Code optimization</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263Px</span></div></td></tr></table><div  class = 'S1'><span></span></div><div  class = 'S1'><span>Blocks</span></div><table  class = 'S6'><col/><col/><col/><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>ID</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Feature</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Platform</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10505</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: HWI</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10504</span></div><div  class = 'S9'><span>10508</span></div><div  class = 'S9'><span>10509</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: UART</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: CAN-FD</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: SPI</span></div><div  class = 'S9'><span></span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10497</span></div><div  class = 'S9'><span>10502</span></div><div  class = 'S9'><span>10503</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: ADC</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: CMPSS</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: DAC</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10496</span></div><div  class = 'S9'><span>10499</span></div><div  class = 'S9'><span>10500</span></div><div  class = 'S9'><span>10501</span></div><div  class = 'S9'><span>10498</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: GPIO</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: EPWM</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: EQEP</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: SDFM</span></div><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: ECAP</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr></table><div  class = 'S1'><span></span></div><div  class = 'S1'><span style=' font-family: monospace;'></span></div><h4  class = 'S13' id = 'H_2f35' ><span>Not supported in this release</span></h4><div  class = 'S1'><span>Target features</span></div><table  class = 'S6'><col style="width: 55.0596923828125px;" /><col style="width: 587.671630859375px;" /><col style="width: 196.1492919921875px;" /><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>ID</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Feature</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Platform</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10514</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Code generation: Fixed point</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>10506</span></div></td><td  class = 'S8'><div  class = 'S9'><span>MATLAB/Simulink Embedded Coder: Application: Device driver blocks: Software Interrupt</span></div></td><td  class = 'S8'><div  class = 'S9'><span>AM263x, AM263Px, AM261x</span></div></td></tr></table><div  class = 'S1'><span></span></div><h3  class = 'S12' id = 'H_7f82' ><span>Bug fixes</span></h3><div  class = 'S1'><span></span></div><table  class = 'S6'><col/><col/><col/><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>ID</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Bug</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Fix</span></div></td></tr><tr  class = 'S7'><td  class = 'S8'><div  class = 'S9'><span>11205</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Inaccurate delay function used in IO device driver blocks</span></div></td><td  class = 'S8'><div  class = 'S9'><span>Fixed. Use SDK's Clock module APIs for delay</span></div></td></tr></table><div  class = 'S1'><span></span></div><h4  class = 'S13' id = 'H_00bd' ><span>EVM</span></h4><ol  class = 'S10'><li  class = 'S11'><span>AM263x ControlCard Revision E2 and Revision A</span></li><li  class = 'S11'><span>AM263x LaunchPad Revision E2</span></li><li  class = 'S11'><span>AM263Px ControlCard Revision E2</span></li><li  class = 'S11'><span>AM263Px LaunchPad</span></li><li  class = 'S11'><span>AM261x LaunchPad</span></li><li  class = 'S11'><span>AM261x SOM</span></li></ol><h4  class = 'S13' id = 'H_51bc' ><span>CPU</span></h4><ol  class = 'S10'><li  class = 'S11'><span>R5F0-0</span></li></ol><h4  class = 'S13' id = 'H_4f6b' ><span>Host PC</span></h4><ol  class = 'S10'><li  class = 'S11'><span>Windows 10 64b</span></li></ol><h4  class = 'S13' id = 'H_527b' ><span>Tools</span></h4><ol  class = 'S10'><li  class = 'S11'><span>CCS 20.5.0</span></li><li  class = 'S11'><span>TI ARM CLANG 4.0.4</span></li></ol><h4  class = 'S13' id = 'H_55c4' ><span>SDK</span></h4><ol  class = 'S10'><li  class = 'S11'><span>MCU PLUS SDK AM263x 26_00_00_06</span></li><li  class = 'S11'><span>MCU PLUS SDK AM263Px 26_00_00_06</span></li><li  class = 'S11'><span>MCU PLUS SDK AM261x 26_00_00_06</span></li></ol><h4  class = 'S13' id = 'H_64b9' ><span>OS</span></h4><ol  class = 'S10' id = 'H_0037' ><li  class = 'S11'><span>NoRTOS/baremetal</span></li><li  class = 'S11'><span>FreeRTOS </span></li></ol><h2  class = 'S5' id = 'TMP_9dde' ><span>Documentation</span></h2><div  class = 'S1'><a href = "..\chapter_1_introduction\intro_am26x.html"><span>Introduction</span></a></div><div  class = 'S1'><a href = "..\chapter_2_pre_requisite\req_am26x.html"><span>Pre Requisite</span></a></div><div  class = 'S1'><a href = "..\chapter_5_blocks\blocks_am26x.html"><span>Blocks</span></a></div><div  class = 'S1'><a href = "..\chapter_4_examples\examples_am26x.html"><span>Examples</span></a></div><div  class = 'S1'><a href = "..\chapter_4_examples\examples\motor_control.html"><span>Motor Control Examples</span></a></div><div  class = 'S1'></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+%% 
+% 
+%% Release notes
+%% 
+% Release
+%% 
+% Version
+%% 
+% Date
+%% 
+% General Access Release 4
+%% 
+% 26.0.0
+% 
+% Build/package: PACKAGE_0015
+%% 
+% 17 August 2026
+%% 
+% General Access Release 3
+%% 
+% 25.1.0
+% 
+% Build/package: PACKAGE_0014
+%% 
+% 28 June 2025
+%% 
+% 
+%% Feature/Improvements in 26.0.0
+%% 
+% * Integrated for latest SDKs 26.00.00
+% * Updated TMU examples using PIL
+% * code_replacement_example_am261x
+% * code_replacement_example_am263px
+% * Support Package will work in any MATLAB release from R2024b to latest
+% * Performance optimized for model load time
+% * PWM block refactored to improve block mask open time and code generation 
+% time
+% * Performance optimized for  Model Settings (Target Hardware Resource section)
+% * New examples added for AM261x
+% * Setup metadata is made persistent
+% Limitations
+%% 
+% * No support for custom linker
+% * No support for run from flash
+% Fixes list
+%% 
+% * MATLAB 25b/26a support <https://github.com/TexasInstruments/am26x-hsp/issues/1#issuecomment-3997639963 
+% Error while trying to setup · Issue #1 · TexasInstruments/am26x-hsp> and <https://github.com/TexasInstruments/am26x-hsp/issues/1 
+% Error while trying to setup · Issue #1 · TexasInstruments/am26x-hsp>
+% * Model load time improvement
+% * LED Blinky example for AM261x LP and AM263Px CC
+% * Broken library link in motor control example <https://in.mathworks.com/matlabcentral/fileexchange/174295-embedded-coder-hardware-support-package-for-ti-am26x?tab=discussions#discussions_2624623 
+% https://in.mathworks.com/matlabcentral/fileexchange/174295-embedded-coder-hardware-support-package-for-ti-am26x?tab=discussions#discussions_2624623>
+%% Supported in the 25.1.0 release
+% 
+% 
+% Target features
+%% 
+% ID
+%% 
+% Feature
+%% 
+% Platform
+%% 
+% 10488
+%% 
+% MATLAB/Simulink Embedded Coder: Add-on Package
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10487
+% 
+% 10515
+% 
+% 10516
+%% 
+% MATLAB/Simulink Embedded Coder: Target definition
+% 
+% MATLAB/Simulink Embedded Coder: Cores: Single core
+% 
+% MATLAB/Simulink Embedded Coder: Cores: Multi core
+%% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10489
+%% 
+% MATLAB/Simulink Embedded Coder: Toolchain
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10513
+%% 
+% MATLAB/Simulink Embedded Coder: Code generation: Floating point
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 
+%% 
+% ID
+%% 
+% Feature
+%% 
+% Platform
+%% 
+% 10490
+%% 
+% MATLAB/Simulink Embedded Coder: Target features: Deployment
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10491
+%% 
+% MATLAB/Simulink Embedded Coder: Target features: Verification: External mode
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10492
+%% 
+% MATLAB/Simulink Embedded Coder: Target features: Verification: PIL
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10493
+%% 
+% MATLAB/Simulink Embedded Coder: Target features: Verification: Profiling
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 
+%% 
+% ID
+%% 
+% Feature
+%% 
+% Platform
+%% 
+% 10494
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Scheduling
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10512
+%% 
+% MATLAB/Simulink Embedded Coder: OS: Baremetal
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10511
+%% 
+% MATLAB/Simulink Embedded Coder: OS: FreeRTOS
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 
+%% 
+% 10495
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Code optimization
+%% 
+% AM263Px
+%% 
+% 
+% 
+% Blocks
+%% 
+% ID
+%% 
+% Feature
+%% 
+% Platform
+%% 
+% 10505
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: HWI
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10504
+% 
+% 10508
+% 
+% 10509
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: UART
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: CAN-FD
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: SPI
+% 
+% 
+%% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10497
+% 
+% 10502
+% 
+% 10503
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: ADC
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: CMPSS
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: DAC
+%% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10496
+% 
+% 10499
+% 
+% 10500
+% 
+% 10501
+% 
+% 10498
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: GPIO
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: EPWM
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: EQEP
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: SDFM
+% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: ECAP
+%% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+% 
+% AM263x, AM263Px, AM261x
+%% 
+% 
+% 
+% 
+% Not supported in this release
+% Target features
+%% 
+% ID
+%% 
+% Feature
+%% 
+% Platform
+%% 
+% 10514
+%% 
+% MATLAB/Simulink Embedded Coder: Code generation: Fixed point
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 10506
+%% 
+% MATLAB/Simulink Embedded Coder: Application: Device driver blocks: Software 
+% Interrupt
+%% 
+% AM263x, AM263Px, AM261x
+%% 
+% 
+% Bug fixes
+% 
+%% 
+% ID
+%% 
+% Bug
+%% 
+% Fix
+%% 
+% 11205
+%% 
+% Inaccurate delay function used in IO device driver blocks
+%% 
+% Fixed. Use SDK's Clock module APIs for delay
+%% 
+% 
+% EVM
+%% 
+% # AM263x ControlCard Revision E2 and Revision A
+% # AM263x LaunchPad Revision E2
+% # AM263Px ControlCard Revision E2
+% # AM263Px LaunchPad
+% # AM261x LaunchPad
+% # AM261x SOM
+% CPU
+%% 
+% # R5F0-0
+% Host PC
+%% 
+% # Windows 10 64b
+% Tools
+%% 
+% # CCS 20.5.0
+% # TI ARM CLANG 4.0.4
+% SDK
+%% 
+% # MCU PLUS SDK AM263x 26_00_00_06
+% # MCU PLUS SDK AM263Px 26_00_00_06
+% # MCU PLUS SDK AM261x 26_00_00_06
+% OS
+%% 
+% # NoRTOS/baremetal
+% # FreeRTOS 
+%% Documentation
+% <..\chapter_1_introduction\intro_am26x.mlx Introduction>
+% 
+% <..\chapter_2_pre_requisite\req_am26x.mlx Pre Requisite>
+% 
+% <..\chapter_5_blocks\blocks_am26x.mlx Blocks>
+% 
+% <..\chapter_4_examples\examples_am26x.mlx Examples>
+% 
+% <..\chapter_4_examples\examples\motor_control.mlx Motor Control Examples>
+% 
+%
+##### SOURCE END #####
+-->
+</div></body></html>

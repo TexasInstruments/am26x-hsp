@@ -1,0 +1,210 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S4 { margin: 10px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 15px; font-weight: 700; text-align: left;  }
+.S5 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S6 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>CMPSS</span></h2><div  class = 'S1'><span>Comparator Subsystems (CMPSS)</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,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" width = "222" height = "157" alt = "" style = "vertical-align: baseline; width: 222px; height: 157px;"></img></div><h3  class = 'S3'><span>Description</span></h3><div  class = 'S1'><span>The comparator subsystems consists of two modules, Comparator High (COMPH) and Comparator Low (COMPL). Each CMPSS module is designed around a pair of analog comparators which generates a digital output indicating if the voltage on the positive input is greater than the voltage on the negative input. The output will be high if the input on the positive pin is greater than the input on the negative pin.</span></div><h3  class = 'S3'><span>Ports</span></h3><h4  class = 'S4'><span>Output</span></h4><div  class = 'S1'><span>The output port STS, gives the comparator status.</span></div><div  class = 'S1'><span>0 - If STS is 0, then voltage on positive pin is lesser than voltage on negative pin</span></div><div  class = 'S1'><span>1 - If STS is 1, then voltage on positive pin is greater than the voltage on negative pin</span></div><h2  class = 'S2'><span>Parameters</span></h2><h2  class = 'S2'><span>General</span></h2><h3  class = 'S3'><span>CMPSS Instance</span></h3><div  class = 'S1'><span>This parameter specifies which instance of CMPSS to be used.</span></div><h3  class = 'S3'><span>Enable Module</span></h3><div  class = 'S1'><span>This is a checkbox used to enable the CMPSS module.</span></div><h3  class = 'S3'><span>Hysterisis for High Comparator</span></h3><div  class = 'S1'><span>This parameter sets the hysterisis value of high comparator, this hysterisis value is applied to the output of the comparator.</span></div><h3  class = 'S3'><span>Hysterisis for Low Comparator</span></h3><div  class = 'S1'><span>This parameter sets the hysterisis value of low comparator, this hysterisis value is applied to the output of the comparator.</span></div><h3  class = 'S3'><span>Blanking signal</span></h3><div  class = 'S1'><span>Select the PWMBlank signal from the EPWM module which will hold trip in reset when blanking is enabled</span></div><h3  class = 'S3'><span>Enable blanking signal</span></h3><div  class = 'S1'><span>Enables an EPWM blanking signal to hold trip in reset.</span></div><h3  class = 'S3'><span>Enable High Comparator</span></h3><div  class = 'S1'><span>Selecting this parameter will configure the CMPSS block to work as a COMPH module.</span></div><h3  class = 'S3'><span>Enable Low Comparator</span></h3><div  class = 'S1'><span>Selecting this parameter will configure the CMPSS block to work as a COMPL module.</span></div><h3  class = 'S3'><span>Sample Time</span></h3><div  class = 'S1'><span>Frequency at which block reads output value</span></div><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>High Comparator Configuration</span></h2><h3  class = 'S3'><span>Negative Input Source</span></h3><div  class = 'S1'><span>Specify negative input source of high comparator.</span></div><h4  class = 'S4'><span>DAC Source Select</span></h4><div  class = 'S1'><span>Select the source of DAC to be given to the negative pin of the comparator.</span></div><h4  class = 'S4'><span>Specify DAC/RAMP parameters</span></h4><div  class = 'S1'><span>Specifies how to provide DAC value to the DAC module.</span></div><h4  class = 'S4'><span>High Comparator DAC Value</span></h4><div  class = 'S1'><span>Sets the value of the internal DAC of the high comparator.</span></div><h4  class = 'S4'><span>Invert High Comparator Output</span></h4><div  class = 'S1'><span>Enabling this checkbox will invert the output of the high comparator.</span></div><h4  class = 'S4'><span>Async or Latch COMPH</span></h4><div  class = 'S1'><span>Enabling this checkbox will feed the aynchronous high comparator output value into an OR gate along with the latched digital filter output before it is made available to CTRIPH or CTRIPOUTH.</span></div><h4  class = 'S4'><span>Signal driving CTRIPOUTH</span></h4><div  class = 'S1'><span>This parameter sets the output signal configuration of the high comparator and specifies which signal drives CTRIPOUTH</span></div><ul  class = 'S5'><li  class = 'S6'><span>Asynchronous comparator output</span></li><li  class = 'S6'><span>Synchronous comparator outpt</span></li><li  class = 'S6'><span>Filter output</span></li><li  class = 'S6'><span>Latched filter output</span></li></ul><h4  class = 'S4'><span>Signal driving CTRIPH</span></h4><div  class = 'S1'><span>This parameter sets the output signal configuration of the high comparator and specifies which signal drives CTRIPH</span></div><ul  class = 'S5'><li  class = 'S6'><span>Asynchronous comparator output</span></li><li  class = 'S6'><span>Synchronous comparator outpt</span></li><li  class = 'S6'><span>Filter output</span></li><li  class = 'S6'><span>Latched filter output</span></li></ul><h4  class = 'S4'><span>Initialize digital filter</span></h4><div  class = 'S1'><span>Enabling this checkbox initializes the digital filter of the high comparator.</span></div><h4  class = 'S4'><span>Clear Filter latch</span></h4><div  class = 'S1'><span>Enabling this checkbox causes a software reset of the high comparator digital filter output latch.</span></div><h4  class = 'S4'><span>Reset latch on EPWMSYNCPER</span></h4><div  class = 'S1'><span>Enabling this checkbox causes reset of the high comparator digital filter output latch on EPWMSYNCPER.</span></div><h4  class = 'S4'><span>Digital Filter Sample Prescale</span></h4><div  class = 'S1'><span>This value specifies the number of system clock cycles between sample.</span></div><h4  class = 'S4'><span>Digital Filter Sample Window</span></h4><div  class = 'S1'><span>This value specifies the number of FIFO samples to monitor.</span></div><h4  class = 'S4'><span>Digital Filter Threshold</span></h4><div  class = 'S1'><span>This value specifies the majority threshold of samples to change state.</span></div><h4  class = 'S4'><span>Reset Digital Filter Latch</span></h4><div  class = 'S1'><span>This parameter determines if the digital filter latches are reset by EPWMSYNCPER in the high comparator.</span></div><h4  class = 'S4'><span>Max Ramp Generator Reference Value</span></h4><div  class = 'S1'><span>This parameters sets the ramp generator maximum reference value.</span></div><h4  class = 'S4'><span>Ramp generator decrement value</span></h4><div  class = 'S1'><span>This parameter sets the ramp generator decrement value, this value is subtracted from the ramp generator on each system clock cycle.</span></div><h4  class = 'S4'><span>Ramp generator delay value</span></h4><div  class = 'S1'><span>This parameter specifies the ramp generator delay value, this delay value is the number of system clock cycles the ramp generator should delay before beginning to decrement.</span></div><h4  class = 'S4'><span>Source number</span></h4><div  class = 'S1'><span>This is the number of the EPWMSYNCPER source that is used to reset the ramp generator.</span></div><h4  class = 'S4'><span>Ramp generator reset</span></h4><div  class = 'S1'><span>This parameter specifies if the ramp generator should reset with the value from the max ramp reference value shadow register or with the latched ramp max reference value.</span></div><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>Low Comparator Configuration</span></h2><h3  class = 'S3'><span>Positive Input Source</span></h3><div  class = 'S1'><span>Specify positive input source of high comparator.</span></div><h4  class = 'S4'><span>Specify DAC/RAMP parameters</span></h4><div  class = 'S1'><span>Specifies how to provide DAC value to the DAC module.</span></div><h4  class = 'S4'><span>Low Comparator DAC Value</span></h4><div  class = 'S1'><span>Sets the value of the internal DAC of the low comparator.</span></div><h4  class = 'S4'><span>Invert Low Comparator Output</span></h4><div  class = 'S1'><span>Enabling this checkbox will invert the output of the low comparator.</span></div><h4  class = 'S4'><span>Async or Latch COMPH</span></h4><div  class = 'S1'><span>Enabling this checkbox will feed the aynchronous low comparator output value into an OR gate along with the latched digital filter output before it is made available to CTRIPL or CTRIPOUTL.</span></div><h4  class = 'S4'><span>Signal driving CTRIPOUTL</span></h4><div  class = 'S1'><span>This parameter sets the output signal configuration of the high comparator and specifies which signal drives CTRIPOUTL</span></div><ul  class = 'S5'><li  class = 'S6'><span>Asynchronous comparator output</span></li><li  class = 'S6'><span>Synchronous comparator outpt</span></li><li  class = 'S6'><span>Filter output</span></li><li  class = 'S6'><span>Latched filter output</span></li></ul><h4  class = 'S4'><span>Signal driving CTRIPL</span></h4><div  class = 'S1'><span>This parameter sets the output signal configuration of the high comparator and specifies which signal drives CTRIPL</span></div><ul  class = 'S5'><li  class = 'S6'><span>Asynchronous comparator output</span></li><li  class = 'S6'><span>Synchronous comparator outpt</span></li><li  class = 'S6'><span>Filter output</span></li><li  class = 'S6'><span>Latched filter output</span></li></ul><h4  class = 'S4'><span>Initialize digital filter</span></h4><div  class = 'S1'><span>Enabling this checkbox initializes the digital filter of the low comparator.</span></div><h4  class = 'S4'><span>Clear Filter latch</span></h4><div  class = 'S1'><span>Enabling this checkbox causes a software reset of the low comparator digital filter output latch.</span></div><h4  class = 'S4'><span>Reset latch on EPWMSYNCPER</span></h4><div  class = 'S1'><span>Enabling this checkbox causes reset of the high comparator digital filter output latch on EPWMSYNCPER.</span></div><h4  class = 'S4'><span>Digital Filter Sample Prescale</span></h4><div  class = 'S1'><span>This value specifies the number of system clock cycles between sample.</span></div><h4  class = 'S4'><span>Digital Filter Sample Window</span></h4><div  class = 'S1'><span>This value specifies the number of FIFO samples to monitor.</span></div><h4  class = 'S4'><span>Digital Filter Threshold</span></h4><div  class = 'S1'><span>This value specifies the majority threshold of samples to change state.</span></div><h4  class = 'S4'><span>Reset Digital Filter Latch</span></h4><div  class = 'S1'><span>This parameter determines if the digital filter latches are reset by EPWMSYNCPER in the high comparator.</span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>DAC Configuration</span></h3><h4  class = 'S4'><span>DAC Value Load</span></h4><div  class = 'S1'><span>This parameter specifies when the DAC value is loaded from the shadow register.</span></div><ul  class = 'S5'><li  class = 'S6'><span>DAC value updated on system clock</span></li><li  class = 'S6'><span>DAC value updated on PWM sync</span></li></ul><h4  class = 'S4'><span>DAC Reference Voltage</span></h4><div  class = 'S1'><span>This parameter specifies which voltage supply is used as reference for DAC.</span></div><ul  class = 'S5'><li  class = 'S6'><span>VDDA is voltage reference for DAC.</span></li><li  class = 'S6'><span>VDAC is voltage reference for DAC.</span></li></ul><h4  class = 'S4'><span>DAC Value Source</span></h4><div  class = 'S1'><span>This is used to specify the DAC Value Source for the high comparator's internal DAC.</span></div><ul  class = 'S5'><li  class = 'S6'><span>DAC value is updated from shadow register</span></li><li  class = 'S6'><span>DAC value is updated from the ramp register</span></li></ul><h4  class = 'S4'><span>Enable Diode Emulation Mode</span></h4><div  class = 'S1'><span>This checkbox enables the CMPSS diode emulation mode.</span></div><h4  class = 'S4'><span>Diode emulation DEACTIVE Source</span></h4><div  class = 'S1'><span>This parameter selects the CMPSS diode emulation DEACTIVE source.</span></div><h4  class = 'S4'><span>High Comparator DAC Value 2</span></h4><div  class = 'S1'><span>This sets the shadow value 2(DE mode) of the internal DAC of the high comparator.</span></div><h4  class = 'S4'><span>Low Comparator DAC Value 2</span></h4><div  class = 'S1'><span>This sets the shadow value 2(DE mode) of the internal DAC of the low comparator.</span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% CMPSS
+% Comparator Subsystems (CMPSS)
+% 
+% 
+% Description
+% The comparator subsystems consists of two modules, Comparator High (COMPH) 
+% and Comparator Low (COMPL). Each CMPSS module is designed around a pair of analog 
+% comparators which generates a digital output indicating if the voltage on the 
+% positive input is greater than the voltage on the negative input. The output 
+% will be high if the input on the positive pin is greater than the input on the 
+% negative pin.
+% Ports
+% Output
+% The output port STS, gives the comparator status.
+% 
+% 0 - If STS is 0, then voltage on positive pin is lesser than voltage on negative 
+% pin
+% 
+% 1 - If STS is 1, then voltage on positive pin is greater than the voltage 
+% on negative pin
+%% Parameters
+%% General
+% CMPSS Instance
+% This parameter specifies which instance of CMPSS to be used.
+% Enable Module
+% This is a checkbox used to enable the CMPSS module.
+% Hysterisis for High Comparator
+% This parameter sets the hysterisis value of high comparator, this hysterisis 
+% value is applied to the output of the comparator.
+% Hysterisis for Low Comparator
+% This parameter sets the hysterisis value of low comparator, this hysterisis 
+% value is applied to the output of the comparator.
+% Blanking signal
+% Select the PWMBlank signal from the EPWM module which will hold trip in reset 
+% when blanking is enabled
+% Enable blanking signal
+% Enables an EPWM blanking signal to hold trip in reset.
+% Enable High Comparator
+% Selecting this parameter will configure the CMPSS block to work as a COMPH 
+% module.
+% Enable Low Comparator
+% Selecting this parameter will configure the CMPSS block to work as a COMPL 
+% module.
+% Sample Time
+% Frequency at which block reads output value
+% 
+% 
+%% High Comparator Configuration
+% Negative Input Source
+% Specify negative input source of high comparator.
+% DAC Source Select
+% Select the source of DAC to be given to the negative pin of the comparator.
+% Specify DAC/RAMP parameters
+% Specifies how to provide DAC value to the DAC module.
+% High Comparator DAC Value
+% Sets the value of the internal DAC of the high comparator.
+% Invert High Comparator Output
+% Enabling this checkbox will invert the output of the high comparator.
+% Async or Latch COMPH
+% Enabling this checkbox will feed the aynchronous high comparator output value 
+% into an OR gate along with the latched digital filter output before it is made 
+% available to CTRIPH or CTRIPOUTH.
+% Signal driving CTRIPOUTH
+% This parameter sets the output signal configuration of the high comparator 
+% and specifies which signal drives CTRIPOUTH
+%% 
+% * Asynchronous comparator output
+% * Synchronous comparator outpt
+% * Filter output
+% * Latched filter output
+% Signal driving CTRIPH
+% This parameter sets the output signal configuration of the high comparator 
+% and specifies which signal drives CTRIPH
+%% 
+% * Asynchronous comparator output
+% * Synchronous comparator outpt
+% * Filter output
+% * Latched filter output
+% Initialize digital filter
+% Enabling this checkbox initializes the digital filter of the high comparator.
+% Clear Filter latch
+% Enabling this checkbox causes a software reset of the high comparator digital 
+% filter output latch.
+% Reset latch on EPWMSYNCPER
+% Enabling this checkbox causes reset of the high comparator digital filter 
+% output latch on EPWMSYNCPER.
+% Digital Filter Sample Prescale
+% This value specifies the number of system clock cycles between sample.
+% Digital Filter Sample Window
+% This value specifies the number of FIFO samples to monitor.
+% Digital Filter Threshold
+% This value specifies the majority threshold of samples to change state.
+% Reset Digital Filter Latch
+% This parameter determines if the digital filter latches are reset by EPWMSYNCPER 
+% in the high comparator.
+% Max Ramp Generator Reference Value
+% This parameters sets the ramp generator maximum reference value.
+% Ramp generator decrement value
+% This parameter sets the ramp generator decrement value, this value is subtracted 
+% from the ramp generator on each system clock cycle.
+% Ramp generator delay value
+% This parameter specifies the ramp generator delay value, this delay value 
+% is the number of system clock cycles the ramp generator should delay before 
+% beginning to decrement.
+% Source number
+% This is the number of the EPWMSYNCPER source that is used to reset the ramp 
+% generator.
+% Ramp generator reset
+% This parameter specifies if the ramp generator should reset with the value 
+% from the max ramp reference value shadow register or with the latched ramp max 
+% reference value.
+% 
+% 
+%% Low Comparator Configuration
+% Positive Input Source
+% Specify positive input source of high comparator.
+% Specify DAC/RAMP parameters
+% Specifies how to provide DAC value to the DAC module.
+% Low Comparator DAC Value
+% Sets the value of the internal DAC of the low comparator.
+% Invert Low Comparator Output
+% Enabling this checkbox will invert the output of the low comparator.
+% Async or Latch COMPH
+% Enabling this checkbox will feed the aynchronous low comparator output value 
+% into an OR gate along with the latched digital filter output before it is made 
+% available to CTRIPL or CTRIPOUTL.
+% Signal driving CTRIPOUTL
+% This parameter sets the output signal configuration of the high comparator 
+% and specifies which signal drives CTRIPOUTL
+%% 
+% * Asynchronous comparator output
+% * Synchronous comparator outpt
+% * Filter output
+% * Latched filter output
+% Signal driving CTRIPL
+% This parameter sets the output signal configuration of the high comparator 
+% and specifies which signal drives CTRIPL
+%% 
+% * Asynchronous comparator output
+% * Synchronous comparator outpt
+% * Filter output
+% * Latched filter output
+% Initialize digital filter
+% Enabling this checkbox initializes the digital filter of the low comparator.
+% Clear Filter latch
+% Enabling this checkbox causes a software reset of the low comparator digital 
+% filter output latch.
+% Reset latch on EPWMSYNCPER
+% Enabling this checkbox causes reset of the high comparator digital filter 
+% output latch on EPWMSYNCPER.
+% Digital Filter Sample Prescale
+% This value specifies the number of system clock cycles between sample.
+% Digital Filter Sample Window
+% This value specifies the number of FIFO samples to monitor.
+% Digital Filter Threshold
+% This value specifies the majority threshold of samples to change state.
+% Reset Digital Filter Latch
+% This parameter determines if the digital filter latches are reset by EPWMSYNCPER 
+% in the high comparator.
+% 
+% 
+% DAC Configuration
+% DAC Value Load
+% This parameter specifies when the DAC value is loaded from the shadow register.
+%% 
+% * DAC value updated on system clock
+% * DAC value updated on PWM sync
+% DAC Reference Voltage
+% This parameter specifies which voltage supply is used as reference for DAC.
+%% 
+% * VDDA is voltage reference for DAC.
+% * VDAC is voltage reference for DAC.
+% DAC Value Source
+% This is used to specify the DAC Value Source for the high comparator's internal 
+% DAC.
+%% 
+% * DAC value is updated from shadow register
+% * DAC value is updated from the ramp register
+% Enable Diode Emulation Mode
+% This checkbox enables the CMPSS diode emulation mode.
+% Diode emulation DEACTIVE Source
+% This parameter selects the CMPSS diode emulation DEACTIVE source.
+% High Comparator DAC Value 2
+% This sets the shadow value 2(DE mode) of the internal DAC of the high comparator.
+% Low Comparator DAC Value 2
+% This sets the shadow value 2(DE mode) of the internal DAC of the low comparator.
+% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>

@@ -1,34 +1,34 @@
 /********************************************************************
- * Copyright (C) 2025 Texas Instruments Incorporated.
- *
- *  Redistribution and use in source and binary forms, with or without
- *  modification, are permitted provided that the following conditions
- *  are met:
- *
- *    Redistributions of source code must retain the above copyright
- *    notice, this list of conditions and the following disclaimer.
- *
- *    Redistributions in binary form must reproduce the above copyright
- *    notice, this list of conditions and the following disclaimer in the
- *    documentation and/or other materials provided with the
- *    distribution.
- *
- *    Neither the name of Texas Instruments Incorporated nor the names of
- *    its contributors may be used to endorse or promote products derived
- *    from this software without specific prior written permission.
- *
- *  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
- *  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
- *  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
- *  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
- *  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
- *  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
- *  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
- *  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
- *  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
- *  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
- *  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
- *
+* Copyright (C) 2025 Texas Instruments Incorporated.
+*
+*  Redistribution and use in source and binary forms, with or without
+*  modification, are permitted provided that the following conditions
+*  are met:
+*
+*    Redistributions of source code must retain the above copyright
+*    notice, this list of conditions and the following disclaimer.
+*
+*    Redistributions in binary form must reproduce the above copyright
+*    notice, this list of conditions and the following disclaimer in the
+*    documentation and/or other materials provided with the
+*    distribution.
+*
+*    Neither the name of Texas Instruments Incorporated nor the names of
+*    its contributors may be used to endorse or promote products derived
+*    from this software without specific prior written permission.
+*
+*  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+*  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+*  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+*  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+*  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+*  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+*  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+*  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+*  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+*  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+*  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+*
 
 */
 #include "MW_IPCRX.h"
@@ -36,13 +36,13 @@
 #include "MW_target_hardware_resources.h"
 
 #define MAX_MSG_SIZE        (100u)
-uint64_t recvmsgBuf[MAX_MSG_SIZE];
+uint32_T recvmsgBuf[MAX_MSG_SIZE];
 static RPMessage_Object gRecvMsgObject;
 
 
-void main_handler(RPMessage_Object *obj, void *args, void *data, uint16_t dataLength, int32_t crcStatus, uint16_t remoteCoreID, uint16_t srcEndPt)
+void main_handler(RPMessage_Object *obj, void *args, void *data, uint16_T dataLength, int32_T crcStatus, uint16_T remoteCoreID, uint16_T srcEndPt)
 {
-    uint16_t msg_len = sizeof(recvmsgBuf);;
+    uint16_T msg_len = sizeof(recvmsgBuf);;
     memcpy((void *) recvmsgBuf,(const void *) data, (size_t)dataLength);
     // ti_sitara_ipc_isr();x
     ti_sitara_ipc_isr();
@@ -51,7 +51,7 @@ void main_handler(RPMessage_Object *obj, void *args, void *data, uint16_t dataLe
 
 void IPCRX_setup(IPCRXSetup *ptr)
 {
-    int32_t status;
+    int32_T status;
 
     RPMessage_CreateParams createParams;
 
@@ -65,25 +65,25 @@ void IPCRX_setup(IPCRXSetup *ptr)
     IpcNotify_syncAll(SystemP_WAIT_FOREVER);
 }
 
-void IPCRX_step(IPCRXStep *ptr, const void* msg_val, uint8_t input_length)
+void IPCRX_step(IPCRXStep *ptr, const void* msg_val, uint8_T input_length)
 {
-    uint32_t msg_data;
-    uint8_t *msg_uint8 = (uint8_t *)msg_val;
-    uint8_t *msg1_uint8 = &recvmsgBuf[0U];
-    int8_t *msg_int8 = (int8_t *)msg_val;
-    int8_t *msg1_int8 = &recvmsgBuf[0U];
-    uint16_t *msg_uint16 = (uint16_t *)msg_val;
-    uint16_t *msg1_uint16 = &recvmsgBuf[0U];
-    int16_t *msg_int16 = (int16_t *)msg_val;
-    int16_t *msg1_int16 = &recvmsgBuf[0U];
-    uint32_t *msg_uint32 = (uint32_t *)msg_val;
-    uint32_t *msg1_uint32 = &recvmsgBuf[0U];
-    int32_t *msg_int32 = (int32_t *)msg_val;
-    int32_t *msg1_int32 = &recvmsgBuf[0U];
-    
+    uint32_T msg_data;
+    uint8_T *msg_uint8 = (uint8_T *)msg_val;
+    uint8_T *msg1_uint8 = (uint8_T *)&recvmsgBuf[0U];
+    int8_T *msg_int8 = (int8_T *)msg_val;
+    int8_T *msg1_int8 = (int8_T *)&recvmsgBuf[0U];
+    uint16_T *msg_uint16 = (uint16_T *)msg_val;
+    uint16_T *msg1_uint16 = (uint16_T *)&recvmsgBuf[0U];
+    int16_T *msg_int16 = (int16_T *)msg_val;
+    int16_T *msg1_int16 = (int16_T *)&recvmsgBuf[0U];
+    uint32_T *msg_uint32 = (uint32_T *)msg_val;
+    uint32_T *msg1_uint32 = &recvmsgBuf[0U];
+    int32_T *msg_int32 = (int32_T *)msg_val;
+    int32_T *msg1_int32 = (int32_T *)&recvmsgBuf[0U];
 
 
-    for(uint8_t i =0; i<input_length; i++)
+
+    for(uint8_T i =0; i<input_length; i++)
     {
         if(ptr->dataType == 0)
         {
@@ -121,14 +121,14 @@ void IPCRX_step(IPCRXStep *ptr, const void* msg_val, uint8_t input_length)
             msg_int32++;
             msg1_int32++;
         }
-    } 
+    }
 
 
 }
 
-void IPCRX_release()
+void IPCRX_release(real_T baseaddr)
 {
-
+    (void)baseaddr;
 }
 
 

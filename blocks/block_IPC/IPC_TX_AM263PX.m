@@ -1,9 +1,8 @@
-
 classdef IPC_TX_AM263PX < matlab.System & ...
         coder.ExternalDependency
     %
     % System object template for a source block.
-    % 
+    %
     % This template includes most, but not all, possible properties,
     % attributes, and methods that you can implement for a System object in
     % Simulink.
@@ -11,15 +10,44 @@ classdef IPC_TX_AM263PX < matlab.System & ...
     % NOTE: When renaming the class name Source, the file name and
     % constructor name must be updated to use the class name.
     %
-    
-    
+
+    %  Copyright (C) 2024-2026 Texas Instruments Incorporated
+    %
+    %  Redistribution and use in source and binary forms, with or without
+    %  modification, are permitted provided that the following conditions
+    %  are met:
+    %
+    %    Redistributions of source code must retain the above copyright
+    %    notice, this list of conditions and the following disclaimer.
+    %
+    %    Redistributions in binary form must reproduce the above copyright
+    %    notice, this list of conditions and the following disclaimer in the
+    %    documentation and/or other materials provided with the
+    %    distribution.
+    %
+    %    Neither the name of Texas Instruments Incorporated nor the names of
+    %    its contributors may be used to endorse or promote products derived
+    %    from this software without specific prior written permission.
+    %
+    %  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    %  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    %  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    %  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    %  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    %  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    %  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    %  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    %  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
     %#codegen
     %#ok<*EMCA>
-    
+
     properties
         % Public, tunable properties.
     end
-    
+
     properties (Nontunable)
         % Public, non-tunable properties.
 
@@ -33,20 +61,20 @@ classdef IPC_TX_AM263PX < matlab.System & ...
         SrcEnd_Point = 0;
         %Destination End Point
         DstEnd_Point = 0;
-        
+
 
     end
 
     properties (Constant, Hidden)
         IPC_TXCoreSet = matlab.system.StringSet({'R5FSS0 Core0', 'R5FSS0 Core1', 'R5FSS1 Core0', 'R5FSS1 Core1'});
         IPC_RXCoreSet = matlab.system.StringSet({'R5FSS0 Core0', 'R5FSS0 Core1', 'R5FSS1 Core0', 'R5FSS1 Core1'});
-       
+
     end
-    
+
     properties (Dependent, Access=protected)
         IPC_TXCoreEnum;
         IPC_RXCoreEnum;
-        
+
     end
     properties (Access = private)
         % Pre-computed constants.
@@ -54,7 +82,7 @@ classdef IPC_TX_AM263PX < matlab.System & ...
         %DataType
         DataType;
     end
-    
+
     methods
         % Constructor
         function obj = IPC_TX_AM263PX(varargin)
@@ -95,7 +123,7 @@ classdef IPC_TX_AM263PX < matlab.System & ...
             % Sample time must be a real scalar value or 2 element array.
             if isreal(newTime) && ...
                     (all(all(isfinite(newTime))) || all(all(isinf(newTime)))) && ... %need to work all dimensions to scalar logical
-                    (numel(newTime) == 1 || numel(newTime) == 2)
+                    (isscalar(newTime) || numel(newTime) == 2)
                 sampleTime = real(newTime);
             else
                 error('source:build:InvalidSampleTimeNeedScalar',...
@@ -121,11 +149,11 @@ classdef IPC_TX_AM263PX < matlab.System & ...
             end
             obj.SampleTime = sampleTime;
         end
-        
+
 
 
     end
-    
+
     methods (Access=protected)
 
         function st = getSampleTimeImpl(obj)
@@ -134,7 +162,7 @@ classdef IPC_TX_AM263PX < matlab.System & ...
             elseif isequal(obj.SampleTime, [0, 1])
                 st = matlab.system.SampleTimeSpecification('Type', 'Fixed In Minor Step');
             else
-                if numel(obj.SampleTime) == 1
+                if isscalar(obj.SampleTime)
                     sampleTime = obj.SampleTime;
                     offset = 0;
                 else
@@ -145,8 +173,8 @@ classdef IPC_TX_AM263PX < matlab.System & ...
                     'SampleTime', sampleTime, 'OffsetTime', offset);
             end
         end
-        
-        function setupImpl(obj) %#ok<MANU>
+
+        function setupImpl(obj)
             if isempty(coder.target)
                 % Place simulation setup code here
             else
@@ -158,20 +186,20 @@ classdef IPC_TX_AM263PX < matlab.System & ...
                 coder.cstructname(ipc_tx_setup_struct, 'IPCTXSetup', 'extern', 'HeaderFile', 'MW_IPCTX.h');
                 coder.ceval('IPCTX_setup', coder.ref(ipc_tx_setup_struct));
 
-                
+
             end
         end
-        
+
         function stepImpl(obj, u)
-            
+
             if isempty(coder.target)
                 % Place simulation output code here
             else
                 % Call C-function implementing device output
                 %y = coder.ceval('source_output');
-                InputLen = numel(u)
+                InputLen = numel(u);
 
-                switch (class(u))                      
+                switch (class(u))
                     case 'uint32'
                         obj.DataType = 2;
                     case 'int32'
@@ -193,8 +221,8 @@ classdef IPC_TX_AM263PX < matlab.System & ...
 
             end
         end
-        
-        function releaseImpl(obj) %#ok<MANU>
+
+        function releaseImpl(~)
             if isempty(coder.target)
                 % Place simulation termination code here
             else
@@ -203,10 +231,10 @@ classdef IPC_TX_AM263PX < matlab.System & ...
             end
         end
     end
-    
+
     methods (Access=protected)
         %% Define output properties
-        function num = getNumInputsImpl(obj)
+        function num = getNumInputsImpl(~)
             num = 1;
         end
 
@@ -217,25 +245,25 @@ classdef IPC_TX_AM263PX < matlab.System & ...
             varargout{index} = 'Msg';
         end
 
-         function num = getNumOutputsImpl(~)
-             num = 0;
+        function num = getNumOutputsImpl(~)
+            num = 0;
 
-         end
+        end
 
-         function flag = isInputSizeMutableImpl(~,~)
+        function flag = isInputSizeMutableImpl(~,~)
             flag = false;
         end
 
         function flag = isInputComplexityMutableImpl(~,~)
             flag = false;
         end
-        
+
         function icon = getIconImpl(~)
             % Define a string as the icon for the System block in Simulink.
             icon = {'IPC_TX'};
-        end    
+        end
     end
-    
+
     methods (Static, Access=protected)
 
         function header = getHeaderImpl()
@@ -248,7 +276,7 @@ classdef IPC_TX_AM263PX < matlab.System & ...
         function simMode = getSimulateUsingImpl(~)
             simMode = 'Interpreted execution';
         end
-        
+
         function isVisible = showSimulateUsingImpl
             isVisible = false;
         end
@@ -256,27 +284,27 @@ classdef IPC_TX_AM263PX < matlab.System & ...
         function groups = getPropertyGroupsImpl
 
             General = matlab.system.display.SectionGroup(...
-             'Title', 'General', ...
-             "PropertyList", {'IPC_TXCore', 'IPC_RXCore', 'SrcEnd_Point', 'DstEnd_Point', 'SampleTime'});
+                'Title', 'General', ...
+                "PropertyList", {'IPC_TXCore', 'IPC_RXCore', 'SrcEnd_Point', 'DstEnd_Point', 'SampleTime'});
 
-           
-            groups = [General];
+
+            groups = General;
         end
     end
-    
+
     methods (Static)
         function name = getDescriptiveName()
             name = 'IPC_TX';
         end
-        
+
         function b = isSupportedContext(context)
             b = context.isCodeGenTarget('rtw');
         end
-        
+
         function updateBuildInfo(buildInfo, context)
             if context.isCodeGenTarget('rtw')
                 % Update buildInfo
-                srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+                srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
                 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
                 addIncludePaths(buildInfo,includeDir);
                 addIncludeFiles(buildInfo, 'MW_IPCTX.h', includeDir);

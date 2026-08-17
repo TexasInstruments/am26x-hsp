@@ -3,7 +3,7 @@ function hsp_am26x_setup
 % Function to install AM26x Target, peripheral device driver blocks and
 % toolchain
 
-%  Copyright (C) 2023-2024 Texas Instruments Incorporated
+%  Copyright (C) 2023-2026 Texas Instruments Incorporated.
 %
 %  Redistribution and use in source and binary forms, with or without
 %  modification, are permitted provided that the following conditions
@@ -33,98 +33,81 @@ function hsp_am26x_setup
 %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
-disp('HSP AM26x setup...');
-
-% Get path of this file (same as target path)
-tmp_Fullpath = mfilename('fullpath');
-[tgtDir, ~] = fileparts(tmp_Fullpath);
-
-% Validate path for spaces (which causes errors when compiling source code inside target folder)
-if ~contains(tgtDir,' ')
-    disp('Path validation: Success!');
-else
-    disp('Path validation: Failed.');
-    disp('Please install the package in a valid path (without spaces) and try again');
+% Load default paths from configuration file (create if doesn't exist)
+try
+    config = am263x.setup.getConfig();
+    useDefaults = false;
+    fprintf('Loaded default paths from configuration file\n');
+catch
+    useDefaults = true;
+    fprintf('INFO: hsp_am26x_config.json file that stores recently used paths not found.\n');
 end
 
-% Add paths to MATLAB environment !
+% Set default values for each path with priority:
+% 1. Config file (if exists and not empty)
+% 2. Hardcoded fallback paths
 
-addpath(tgtDir);
-addpath(fullfile(tgtDir, 'registry'));
-addpath(fullfile(tgtDir, 'blocks'));
-addpath(fullfile(tgtDir, 'src'));
-addpath(fullfile(tgtDir, 'blocks', 'block_ADC'));
-addpath(fullfile(tgtDir, 'blocks', 'block_CAN'));
-addpath(fullfile(tgtDir, 'blocks', 'block_CHAR'));
-addpath(fullfile(tgtDir, 'blocks', 'block_CMPSS'));
-addpath(fullfile(tgtDir, 'blocks', 'block_DAC'));
-addpath(fullfile(tgtDir, 'blocks', 'block_ECAP'));
-addpath(fullfile(tgtDir, 'blocks', 'block_EPWM'));
-addpath(fullfile(tgtDir, 'blocks', 'block_EQEP'));
-addpath(fullfile(tgtDir, 'blocks', 'block_GPIO'));
-addpath(fullfile(tgtDir, 'blocks', 'block_IPC'));
-addpath(fullfile(tgtDir, 'blocks', 'block_IPC_HWI'));
-addpath(fullfile(tgtDir, 'blocks', 'block_MCSPI'));
-addpath(fullfile(tgtDir, 'blocks', 'block_HWI'));
-addpath(fullfile(tgtDir, 'blocks', 'block_SDFM'));
-addpath(fullfile(tgtDir, 'blocks', 'block_UART'));
-addpath(fullfile(tgtDir, 'blocks', 'library'));
-addpath(fullfile(tgtDir, 'blocks', 'library', 'am261x'));
-addpath(fullfile(tgtDir, 'blocks', 'library', 'am263x'));
-addpath(fullfile(tgtDir, 'blocks', 'library', 'am263px'));
-disp('Installed AM26x HSP and device driver blocks!');
-addpath(fullfile(tgtDir, 'toolchain'));
-addpath(fullfile(tgtDir, 'toolchain', 'am263x'));
-addpath(fullfile(tgtDir, 'toolchain', 'am263x', 'nortos'));
-addpath(fullfile(tgtDir, 'toolchain', 'am263x', 'freertos'));
-addpath(fullfile(tgtDir, 'toolchain', 'am263px'));
-addpath(fullfile(tgtDir, 'toolchain', 'am263px', 'nortos'));
-addpath(fullfile(tgtDir, 'toolchain', 'am263px', 'freertos'));
-addpath(fullfile(tgtDir, 'toolchain', 'am261x'));
-addpath(fullfile(tgtDir, 'toolchain', 'am261x', 'nortos'));
-addpath(fullfile(tgtDir, 'toolchain', 'am261x', 'freertos'));
-addpath(fullfile(tgtDir, 'code_replacement'));
-addpath(fullfile(tgtDir, 'sl_cus'));
-disp('Installed TI ARM CLANG toolchain!');
+if useDefaults || isempty(config.ccs_install_path) || config.ccs_install_path == ""
+    defaultCCS = 'C:\ti\ccs2050';
+else
+    defaultCCS = config.ccs_install_path;
+end
 
-setpref('AM26xPILpref','COMport', 'COM1');
-setpref('AM26xPILpref','Baud', '115200');
-setpref('AM26xPILpref', 'PILHardware', 'AM263X');
+if useDefaults || isempty(config.ti_arm_clang_path) || config.ti_arm_clang_path == ""
+    defaultClang = 'C:\ti\ccs2050\ccs\tools\compiler\ti-cgt-armllvm_4.0.4.LTS';
+else
+    defaultClang = config.ti_arm_clang_path;
+end
 
-setpref('MultiCore', 'Core', 'Core0');
+if useDefaults || isempty(config.am263x_sdk_path) || config.am263x_sdk_path == ""
+    defaultAM263xSDK = 'C:\ti\mcu_plus_sdk_am263x_26_00_00_06';
+else
+    defaultAM263xSDK = config.am263x_sdk_path;
+end
 
+if useDefaults || isempty(config.am263px_sdk_path) || config.am263px_sdk_path == ""
+    defaultAM263pxSDK = 'C:\ti\mcu_plus_sdk_am263px_26_00_00_06';
+else
+    defaultAM263pxSDK = config.am263px_sdk_path;
+end
 
-% Get tool paths and save as mat file inside target folder
+if useDefaults || isempty(config.am261x_sdk_path) || config.am261x_sdk_path == ""
+    defaultAM261xSDK = 'C:\ti\mcu_plus_sdk_am261x_26_00_00_06';
+else
+    defaultAM261xSDK = config.am261x_sdk_path;
+end
+
+% Get tool paths from user via dialog
 prompt =   {'Enter CCS installated path:',...
-            'Enter TI ARM CLANG compiler installated path:',...
-            'Enter AM263x MCUSDK installated path:',...
-            'Enter AM263Px MCUSDK installated path:',...
-            'Enter AM261x MCUSDK installed path:' ,...
-            ' '};
+    'Enter TI ARM CLANG compiler installated path:',...
+    'Enter AM263x MCUSDK installated path:',...
+    'Enter AM263Px MCUSDK installated path:',...
+    'Enter AM261x MCUSDK installed path:' ,...
+    ' '};
 dlgtitle = 'Setup AM26x HSP';
 fieldsize = [1 100; 1 100; 1 100; 1 100; 1 100; 5 100];
-definput = {'C:\ti\ccs1281', ...
-            'C:\ti\ccs1281\ccs\tools\compiler\ti-cgt-armllvm_3.2.2.LTS', ...
-            'C:\ti\mcu_plus_sdk_am263x_10_02_00_13',...
-            'C:\ti\mcu_plus_sdk_am263px_10_02_00_15',...
-            'C:\ti\mcu_plus_sdk_am261x_10_02_00_15',...
-            'Please note: It is not mandatory to install both AM263x MCUSDK and AM263Px MCUSDK. You may install the MCUSDK for atleast one device (AM263x or AM263Px) and enter the corresponding path.'};
+definput = {defaultCCS, ...
+    defaultClang, ...
+    defaultAM263xSDK,...
+    defaultAM263pxSDK,...
+    defaultAM261xSDK,...
+    'Please note: It is not mandatory to install all MCUSDKs. You may install the MCUSDK for at least one device and enter the corresponding path. For automated setup without prompts, use hsp_am26x_setup_cli.m.'};
 tool_install_path = inputdlg(prompt,dlgtitle,fieldsize,definput);
 
-save(fullfile(tgtDir, 'toolchain', 'am263x', '+matlabshared', '+toolchain', '+ti_arm_clang', 'tool_install_paths.mat'), "tool_install_path");
-save(fullfile(tgtDir, 'toolchain', 'am263px', '+matlabshared', '+toolchain', '+ti_arm_clang', 'tool_install_paths.mat'), "tool_install_path");
-save(fullfile(tgtDir, 'toolchain', 'am261x', '+matlabshared', '+toolchain', '+ti_arm_clang', 'tool_install_paths.mat'), "tool_install_path");
-
 if isempty(tool_install_path)
-    disp('Failed!');
+    disp('Setup cancelled by user.');
 else
-    disp('Complete!');
+    % Call the CLI setup function with the provided paths
+    % This handles validation, saving config, adding paths, etc.
+    try
+        hsp_am26x_setup_cli('CCSPath', tool_install_path{1}, ...
+            'TIARMClangPath', tool_install_path{2}, ...
+            'AM263xSDKPath',  tool_install_path{3}, ...
+            'AM263pxSDKPath', tool_install_path{4}, ...
+            'AM261xSDKPath',  tool_install_path{5});
+    catch ME
+        error('Setup failed: %s\n You need to re-run hsp_am26x_setup.m or hsp_am26x_setup_cli.m to use the HSP\n', ME.message);
+    end
 end
-
-%Save the paths added to MATLAB environment
-savepath;
-
-%Refresh to let target discovered (take effect) in same MATLAB session
-sl_refresh_customizations;
 
 end

@@ -2,6 +2,9 @@
 <productinfo version="3.0">
   <name>XCP on Serial AM263</name>
   <buildconfigurationinfo AssemblyFlags="" CPPCompileFlags="" CPPLinkFlags="" CompileFlags="" LinkFlags="">
+    <Defines>XCP_CUSTOM_PLATFORM</Defines>
+    <Defines>XCP_TIMESTAMP_BASED_ON_SIMULATION_TIME</Defines>
+    <Defines>EXTMODE_DISABLE_ARGS_PROCESSING</Defines>
     <Name>XCP on Serial AM263</Name>
     <SourceFiles>$(TARGET_ROOT)/src/xcp_platform_custom.c</SourceFiles>
     <SourceFiles>$(TARGET_ROOT)/src/rtiostream_serial_am263.c</SourceFiles>

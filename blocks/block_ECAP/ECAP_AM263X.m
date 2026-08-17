@@ -1,9 +1,8 @@
-
 classdef ECAP_AM263X < matlab.System & ...
         coder.ExternalDependency
     %
     % System object template for a source block.
-    % 
+    %
     % This template includes most, but not all, possible properties,
     % attributes, and methods that you can implement for a System object in
     % Simulink.
@@ -11,14 +10,43 @@ classdef ECAP_AM263X < matlab.System & ...
     % NOTE: When renaming the class name Source, the file name and
     % constructor name must be updated to use the class name.
     %
-    
-    
+
+    %  Copyright (C) 2024-2026 Texas Instruments Incorporated
+    %
+    %  Redistribution and use in source and binary forms, with or without
+    %  modification, are permitted provided that the following conditions
+    %  are met:
+    %
+    %    Redistributions of source code must retain the above copyright
+    %    notice, this list of conditions and the following disclaimer.
+    %
+    %    Redistributions in binary form must reproduce the above copyright
+    %    notice, this list of conditions and the following disclaimer in the
+    %    documentation and/or other materials provided with the
+    %    distribution.
+    %
+    %    Neither the name of Texas Instruments Incorporated nor the names of
+    %    its contributors may be used to endorse or promote products derived
+    %    from this software without specific prior written permission.
+    %
+    %  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+    %  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+    %  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+    %  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+    %  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+    %  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+    %  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+    %  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+    %  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+    %  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+    %  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
     %#codegen
     %#ok<*EMCA>
-    
+
     properties
         % Public, tunable properties.
-        
+
         %Event Prescaler
         Event_Prescaler = 0;
         %APWM Period
@@ -26,10 +54,10 @@ classdef ECAP_AM263X < matlab.System & ...
         %APWM Compare
         APWM_Compare = 0;
     end
-    
+
     properties (Nontunable)
         % Public, non-tunable properties.
-        
+
         %Sample Time
         SampleTime=0.001;
         %ECAP Instance
@@ -167,7 +195,7 @@ classdef ECAP_AM263X < matlab.System & ...
 
 
     end
-    
+
     properties (Constant, Hidden)
         ECAP_InstanceSet = matlab.system.StringSet({'ECAP0', 'ECAP1', 'ECAP2', 'ECAP3', 'ECAP4', 'ECAP5', 'ECAP6', 'ECAP7', 'ECAP8', 'ECAP9'});
         Emulation_ModeSet = matlab.system.StringSet({'TSCTR is stopped on emulation suspension', 'TSCTR runs until 0 before stopping on emulation suspension', 'TSCTR is not affected by emulation suspension'});
@@ -209,8 +237,6 @@ classdef ECAP_AM263X < matlab.System & ...
         Filter_Out_PulsesEnum;
         Sync_in_pulse_srcEnum;
         APWM_PolarityEnum;
-        APWM_Period_SpecifyEnum;
-        APWM_Compare_SpecifyEnum;
         Trip_SelectionEnum;
         Global_Load_StrobeEnum;
         Type_MUNIT_Monitoring1Enum;
@@ -224,7 +250,7 @@ classdef ECAP_AM263X < matlab.System & ...
         baseaddr = 0;
         module_instance = 0;
     end
-    
+
     methods
         % Constructor
         function obj = ECAP_AM263X(varargin)
@@ -233,126 +259,85 @@ classdef ECAP_AM263X < matlab.System & ...
         end
 
         function ret = get.ECAP_InstanceEnum(obj)
-            if(isequal(obj.ECAP_Instance, 'ECAP0'))
-                ret = uint16(0);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP1'))
-                ret = uint16(1);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP2'))
-                ret = uint16(2);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP3'))
-                ret = uint16(3);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP4'))
-                ret = uint16(4);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP5'))
-                ret = uint16(5);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP6'))
-                ret = uint16(6);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP7'))
-                ret = uint16(7);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP8'))
-                ret = uint16(8);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP9'))
-                ret = uint16(9);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP10'))
-                ret = uint16(10);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP11'))
-                ret = uint16(11);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP12'))
-                ret = uint16(12);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP13'))
-                ret = uint16(13);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP14'))
-                ret = uint16(14);
-            elseif(isequal(obj.ECAP_Instance, 'ECAP15'))
-                ret = uint16(15);
-            else
-                ret = uint16(0);
-            end
+            keys = {'ECAP0','ECAP1','ECAP2','ECAP3','ECAP4','ECAP5','ECAP6','ECAP7','ECAP8','ECAP9','ECAP10','ECAP11','ECAP12','ECAP13','ECAP14','ECAP15'};
+            vals = uint16([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]);
+            idx  = find(strcmp(obj.ECAP_Instance, keys), 1);
+            if isempty(idx); ret = uint16(0); else; ret = vals(idx); end
         end
 
         function ret = get.Emulation_ModeEnum(obj)
-            if(isequal(obj.Emulation_Mode, 'TSCTR is stopped on emulation suspension'))
-                ret = 0x0;
-            elseif(isequal(obj.Emulation_Mode, 'TSCTR runs until 0 before stopping on emulation suspension'))
-                ret = 0x1;
-            elseif(isequal(obj.Emulation_Mode, 'TSCTR is not affected by emulation suspension'))
-                ret = 0x2;
-            else
-                ret = 0x0;
+            switch obj.Emulation_Mode
+                case 'TSCTR is stopped on emulation suspension',                       ret = uint32(0x0);
+                case 'TSCTR runs until 0 before stopping on emulation suspension',    ret = uint32(0x1);
+                case 'TSCTR is not affected by emulation suspension',                  ret = uint32(0x2);
+                otherwise,                                                            ret = uint32(0x0);
             end
         end
 
         function ret = get.ECAP_ModeEnum(obj)
-            if(isequal(obj.ECAP_Mode, 'Capture'))
-                ret = uint16(0);
-            elseif(isequal(obj.ECAP_Mode, 'APWM'))
-                ret = uint16(1);
-            else
-                ret = uint16(0);
+            switch obj.ECAP_Mode
+                case 'Capture', ret = uint16(0);
+                case 'APWM',    ret = uint16(1);
+                otherwise,      ret = uint16(0);
             end
         end
 
         function ret = get.Capture_ModeEnum(obj)
-            if(isequal(obj.Capture_Mode, 'ECAP operates in continuous capture mode'))
-                ret = uint16(0);
-            elseif(isequal(obj.Capture_Mode, 'ECAP operates in one shot capture mode'))
-                ret = uint16(1);
+            switch obj.Capture_Mode
+                case 'ECAP operates in continuous capture mode', ret = uint16(0);
+                case 'ECAP operates in one shot capture mode',   ret = uint16(1);
+                otherwise,                                       ret = uint16(0);
             end
         end
 
         function ret = get.Capture_stop_eventEnum(obj)
-            if(isequal(obj.Capture_stop_event, 'eCAP event 1'))
-                ret = uint16(0);
-            elseif(isequal(obj.Capture_stop_event, 'eCAP event 2'))
-                ret = uint16(1);
-            elseif(isequal(obj.Capture_stop_event, 'eCAP event 3'))
-                ret = uint16(2);
-            elseif(isequal(obj.Capture_stop_event, 'eCAP event 4'))
-                ret = uint16(3);
-            else
-                ret = uint16(0);
+            switch obj.Capture_stop_event
+                case 'eCAP event 1', ret = uint16(0);
+                case 'eCAP event 2', ret = uint16(1);
+                case 'eCAP event 3', ret = uint16(2);
+                case 'eCAP event 4', ret = uint16(3);
+                otherwise,           ret = uint16(0);
             end
         end
 
         function ret = get.Event1_PolarityEnum(obj)
-            if(isequal(obj.Event1_Polarity, 'Rising edge polarity'))
-                ret = uint16(0);
-            elseif(isequal(obj.Event1_Polarity, 'Falling edge polarity'))
-                ret = uint16(1);
+            switch obj.Event1_Polarity
+                case 'Rising edge polarity',  ret = uint16(0);
+                case 'Falling edge polarity', ret = uint16(1);
+                otherwise,                    ret = uint16(0);
             end
         end
 
         function ret = get.Event2_PolarityEnum(obj)
-            if(isequal(obj.Event2_Polarity, 'Rising edge polarity'))
-                ret = uint16(0);
-            elseif(isequal(obj.Event2_Polarity, 'Falling edge polarity'))
-                ret = uint16(1);
+            switch obj.Event2_Polarity
+                case 'Rising edge polarity',  ret = uint16(0);
+                case 'Falling edge polarity', ret = uint16(1);
+                otherwise,                    ret = uint16(0);
             end
         end
 
         function ret = get.Event3_PolarityEnum(obj)
-            if(isequal(obj.Event3_Polarity, 'Rising edge polarity'))
-                ret = uint16(0);
-            elseif(isequal(obj.Event3_Polarity, 'Falling edge polarity'))
-                ret = uint16(1);
+            switch obj.Event3_Polarity
+                case 'Rising edge polarity',  ret = uint16(0);
+                case 'Falling edge polarity', ret = uint16(1);
+                otherwise,                    ret = uint16(0);
             end
         end
 
         function ret = get.Event4_PolarityEnum(obj)
-            if(isequal(obj.Event4_Polarity, 'Rising edge polarity'))
-                ret = uint16(0);
-            elseif(isequal(obj.Event4_Polarity, 'Falling edge polarity'))
-                ret = uint16(1);
+            switch obj.Event4_Polarity
+                case 'Rising edge polarity',  ret = uint16(0);
+                case 'Falling edge polarity', ret = uint16(1);
+                otherwise,                    ret = uint16(0);
             end
         end
 
         function ret = get.Sync_Out_ModeEnum(obj)
-            if(isequal(obj.Sync_Out_Mode, 'Sync out on sync in signal and software force'))
-                ret = 0x00;
-            elseif(isequal(obj.Sync_Out_Mode, 'Sync out on counter equals period'))
-                ret = 0x40;
-            elseif(isequal(obj.Sync_Out_Mode, 'Disable sync out signal'))
-                ret = 0x80;
+            switch obj.Sync_Out_Mode
+                case 'Sync out on sync in signal and software force', ret = uint32(0x00);
+                case 'Sync out on counter equals period',             ret = uint32(0x40);
+                case 'Disable sync out signal',                       ret = uint32(0x80);
+                otherwise,                                            ret = uint32(0x00);
             end
         end
 
@@ -681,7 +666,7 @@ classdef ECAP_AM263X < matlab.System & ...
                 ret = uint16(160);
             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSA9 CTRIP high'))
                 ret = uint16(161);
-             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB0 CTRIP low'))
+            elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB0 CTRIP low'))
                 ret = uint16(162);
             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB0 CTRIP high'))
                 ret = uint16(163);
@@ -716,11 +701,11 @@ classdef ECAP_AM263X < matlab.System & ...
             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB8 CTRIP low'))
                 ret = uint16(178);
             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB8 CTRIP high'))
-                ret = uint16(179);   
+                ret = uint16(179);
             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB9 CTRIP low'))
                 ret = uint16(180);
             elseif(isequal(obj.ECAP_Input, 'Capture input is CMPSSB9 CTRIP high'))
-                ret = uint16(181); 
+                ret = uint16(181);
             elseif(isequal(obj.ECAP_Input, 'Capture input is ADC0 Event 0'))
                 ret = uint16(182);
             elseif(isequal(obj.ECAP_Input, 'Capture input is ADC0 Event 1'))
@@ -865,7 +850,7 @@ classdef ECAP_AM263X < matlab.System & ...
                 ret = 0x15;
             else
                 ret = 0x0;
-            end   
+            end
         end
 
         function ret = get.Sync_in_pulse_srcEnum(obj)
@@ -941,10 +926,10 @@ classdef ECAP_AM263X < matlab.System & ...
         end
 
         function ret = get.APWM_PolarityEnum(obj)
-            if(isequal(obj.APWM_Polarity, 'APWM is active high'))
-                ret = 0x000;
-            elseif(isequal(obj.APWM_Polarity, 'APWM is active low'))
-                ret = 0x400;
+            switch obj.APWM_Polarity
+                case 'Active high',  ret = uint16(0);
+                case 'Active low',   ret = uint16(1);
+                otherwise,           ret = uint16(0);
             end
         end
 
@@ -1153,80 +1138,56 @@ classdef ECAP_AM263X < matlab.System & ...
         end
 
         function ret = get.Type_MUNIT_Monitoring1Enum(obj)
-            if(isequal(obj.Type_MUNIT_Monitoring1, 'High pulse width'))
-                ret = uint16(0);
-            elseif(isequal(obj.Type_MUNIT_Monitoring1, 'Low pulse width'))
-                ret = uint16(1);
-            elseif(isequal(obj.Type_MUNIT_Monitoring1,  'Period width from rise to rise'))
-                ret = uint16(2);
-            elseif(isequal(obj.Type_MUNIT_Monitoring1, 'Period width from fall to fall'))
-                ret = uint16(3);
-            elseif(isequal(obj.Type_MUNIT_Monitoring1, 'Monitor rise edge'))
-                ret = uint16(4);
-            elseif(isequal(obj.Type_MUNIT_MOnitoring1, 'Monitor fall edge'))
-                ret = uint16(5);
-            else
-                ret = uint16(0);
+            switch obj.Type_MUNIT_Monitoring1
+                case 'High pulse width',                ret = uint16(0);
+                case 'Low pulse width',                 ret = uint16(1);
+                case 'Period width from rise to rise',  ret = uint16(2);
+                case 'Period width from fall to fall',  ret = uint16(3);
+                case 'Monitor rise edge',               ret = uint16(4);
+                case 'Monitor fall edge',               ret = uint16(5);
+                otherwise,                              ret = uint16(0);
             end
         end
 
         function ret = get.Shadow_load_monitoring1Enum(obj)
-            if(isequal(obj.Shadow_load_monitoring1, 'Load on next sync event'))
-                ret = uint16(0);
-            elseif(isequal(obj.Shadow_load_monitoring1, 'Load on EPWM GLDLCSTRB Event'))
-                ret = uint16(1);
-            else
-                ret = uint16(0);
+            switch obj.Shadow_load_monitoring1
+                case 'Load on next sync event',       ret = uint16(0);
+                case 'Load on EPWM GLDLCSTRB Event',  ret = uint16(1);
+                otherwise,                            ret = uint16(0);
             end
         end
-        
+
         function ret = get.Type_MUNIT_Monitoring2Enum(obj)
-            if(isequal(obj.Type_MUNIT_Monitoring2, 'High pulse width'))
-                ret = uint16(0);
-            elseif(isequal(obj.Type_MUNIT_Monitoring2, 'Low pulse width'))
-                ret = uint16(1);
-            elseif(isequal(obj.Type_MUNIT_Monitoring2,  'Period width from rise to rise'))
-                ret = uint16(2);
-            elseif(isequal(obj.Type_MUNIT_Monitoring2, 'Period width from fall to fall'))
-                ret = uint16(3);
-            elseif(isequal(obj.Type_MUNIT_Monitoring2, 'Monitor rise edge'))
-                ret = uint16(4);
-            elseif(isequal(obj.Type_MUNIT_MOnitoring2, 'Monitor fall edge'))
-                ret = uint16(5);
-            else
-                ret = uint16(0);
+            switch obj.Type_MUNIT_Monitoring2
+                case 'High pulse width',                ret = uint16(0);
+                case 'Low pulse width',                 ret = uint16(1);
+                case 'Period width from rise to rise',  ret = uint16(2);
+                case 'Period width from fall to fall',  ret = uint16(3);
+                case 'Monitor rise edge',               ret = uint16(4);
+                case 'Monitor fall edge',               ret = uint16(5);
+                otherwise,                              ret = uint16(0);
             end
         end
 
         function ret = get.Shadow_load_monitoring2Enum(obj)
-            if(isequal(obj.Shadow_load_monitoring2, 'Load on next sync event'))
-                ret = uint16(0);
-            elseif(isequal(obj.Shadow_load_monitoring2, 'Load on EPWM GLDLCSTRB Event'))
-                ret = uint16(1);
-            else
-                ret = uint16(0);
+            switch obj.Shadow_load_monitoring2
+                case 'Load on next sync event',       ret = uint16(0);
+                case 'Load on EPWM GLDLCSTRB Event',  ret = uint16(1);
+                otherwise,                            ret = uint16(0);
             end
         end
 
         function ret = get.DataTypeEnum(obj)
-            if isequal(obj.DataType,'Double')
-                ret = uint16(0);
-            elseif isequal(obj.DataType, 'Single')
-                ret = uint16(1);
-            elseif isequal(obj.DataType, 'INT8')
-                ret = uint16(2);
-            elseif isequal(obj.DataType, 'Unsigned INT8')
-                ret = uint16(3);
-            elseif isequal(obj.DataType, 'INT16')
-                ret = uint16(4);
-            elseif isequal(obj.DataType, 'Unsigned INT16')
-                ret = uint16(5);
-            elseif isequal(obj.DataType, 'INT32')
-                ret = uint16(4);
-            elseif isequal(obj.DataType, 'Unsigned INT32')
-                ret = uint16(5);
-            else
-                ret = uint16(0);
+            switch obj.DataType
+                case 'Double',         ret = uint16(0);
+                case 'Single',         ret = uint16(1);
+                case 'INT8',           ret = uint16(2);
+                case 'Unsigned INT8',  ret = uint16(3);
+                case 'INT16',          ret = uint16(4);
+                case 'Unsigned INT16', ret = uint16(5);
+                case 'INT32',          ret = uint16(6);
+                case 'Unsigned INT32', ret = uint16(7);
+                otherwise,             ret = uint16(0);
             end
         end
 
@@ -1234,7 +1195,7 @@ classdef ECAP_AM263X < matlab.System & ...
             % Sample time must be a real scalar value or 2 element array.
             if isreal(newTime) && ...
                     (all(all(isfinite(newTime))) || all(all(isinf(newTime)))) && ... %need to work all dimensions to scalar logical
-                    (numel(newTime) == 1 || numel(newTime) == 2)
+                    (isscalar(newTime) || numel(newTime) == 2)
                 sampleTime = real(newTime);
             else
                 error('source:build:InvalidSampleTimeNeedScalar',...
@@ -1262,48 +1223,48 @@ classdef ECAP_AM263X < matlab.System & ...
         end
     end
 
-     methods (Static, Access=protected)
+    methods (Static, Access=protected)
 
-         function header = getHeaderImpl()
+        function header = getHeaderImpl()
             header = matlab.system.display.Header(...
                 'Title','ECAP',...
                 'Text', sprintf('%s\n\n%s','ECAP Type 3 Block'),...
                 'ShowSourceLink', false);
-         end
-         
+        end
+
         function simMode = getSimulateUsingImpl(~)
             simMode = 'Interpreted execution';
         end
-        
+
         function isVisible = showSimulateUsingImpl
             isVisible = false;
         end
-        
+
         function groups = getPropertyGroupsImpl
 
-          
+
             General = matlab.system.display.SectionGroup(...
-             'Title', 'General', ...
-             "PropertyList", {'ECAP_Instance', 'Emulation_Mode', 'ECAP_Mode', 'Use_Interrupt', 'Enable_Interrupt', 'Phase_Shift_Count_Value', 'Enable_Load_Counter', 'Load_Counter', 'Sync_Out_Mode', 'Sync_in_pulse_src', 'SampleTime', 'DataType'});
-            
-             CaptureMode = matlab.system.display.SectionGroup(...
-                 'Title', 'CaptureMode',...
-                 "PropertyList", {'Capture_Mode', 'Capture_stop_event', 'Event_Prescaler', 'Event1_Polarity', 'Enable_ECAP_Event1_Counter_Reset' ,'Event2_Polarity', 'Enable_ECAP_Event2_Counter_Reset', 'Event3_Polarity', 'Enable_ECAP_Event3_Counter_Reset' , 'Event4_Polarity', 'Enable_ECAP_Event4_Counter_Reset', ...
-                 'ECAP_Input', 'Filter_Out_Pulses', 'Reset_Counter_Enable', 'Re_ARM_ECAP', 'Capture_event_status', 'Overflow_status', 'Trip_Selection', 'Global_Load_Strobe', 'Enable_Monitoring_Unit1', 'Type_MUNIT_Monitoring1', 'Min_value_monitoring1', 'Max_value_monitoring1', 'Enable_syncin_monitoring1', 'Force_copy_shadow_monitoring1', 'Shadow_load_monitoring1', ...
-                 'Shadow_min_value_monitoring1', 'Shadow_max_value_monitoring1', 'Enable_debug_monitoring1', 'Enable_Monitoring_Unit2', 'Type_MUNIT_Monitoring2', 'Min_value_monitoring2', 'Max_value_monitoring2', 'Enable_syncin_monitoring2', 'Force_copy_shadow_monitoring2', 'Shadow_load_monitoring2', 'Shadow_min_value_monitoring2', 'Shadow_max_value_monitoring2', 'Enable_debug_monitoring2'});
+                'Title', 'General', ...
+                "PropertyList", {'ECAP_Instance', 'Emulation_Mode', 'ECAP_Mode', 'Use_Interrupt', 'Enable_Interrupt', 'Phase_Shift_Count_Value', 'Enable_Load_Counter', 'Load_Counter', 'Sync_Out_Mode', 'Sync_in_pulse_src', 'SampleTime', 'DataType'});
 
-             APWMMode = matlab.system.display.SectionGroup(...
-                 'Title', 'APWMMode',...
-                 "PropertyList", {'APWM_Polarity', 'APWM_Period_Specify', 'APWM_Period', 'APWM_Period_Initial', 'APWM_Compare_Specify', 'APWM_Compare', 'APWM_Compare_Initial'});
-             Interrupt = matlab.system.display.SectionGroup(...
-                 'Title', 'Interrupt',...
-                 "PropertyList", {'Event1_Interrupt', 'Event2_Interrupt', 'Event3_Interrupt', 'Event4_Interrupt', 'Counter_overflow_Interrupt', 'Counter_period_Interrupt', 'Counter_compare_Interrupt'});
-             groups = [General, CaptureMode, APWMMode, Interrupt];
+            CaptureMode = matlab.system.display.SectionGroup(...
+                'Title', 'CaptureMode',...
+                "PropertyList", {'Capture_Mode', 'Capture_stop_event', 'Event_Prescaler', 'Event1_Polarity', 'Enable_ECAP_Event1_Counter_Reset' ,'Event2_Polarity', 'Enable_ECAP_Event2_Counter_Reset', 'Event3_Polarity', 'Enable_ECAP_Event3_Counter_Reset' , 'Event4_Polarity', 'Enable_ECAP_Event4_Counter_Reset', ...
+                'ECAP_Input', 'Filter_Out_Pulses', 'Reset_Counter_Enable', 'Re_ARM_ECAP', 'Capture_event_status', 'Overflow_status', 'Trip_Selection', 'Global_Load_Strobe', 'Enable_Monitoring_Unit1', 'Type_MUNIT_Monitoring1', 'Min_value_monitoring1', 'Max_value_monitoring1', 'Enable_syncin_monitoring1', 'Force_copy_shadow_monitoring1', 'Shadow_load_monitoring1', ...
+                'Shadow_min_value_monitoring1', 'Shadow_max_value_monitoring1', 'Enable_debug_monitoring1', 'Enable_Monitoring_Unit2', 'Type_MUNIT_Monitoring2', 'Min_value_monitoring2', 'Max_value_monitoring2', 'Enable_syncin_monitoring2', 'Force_copy_shadow_monitoring2', 'Shadow_load_monitoring2', 'Shadow_min_value_monitoring2', 'Shadow_max_value_monitoring2', 'Enable_debug_monitoring2'});
 
-            
-        end  
+            APWMMode = matlab.system.display.SectionGroup(...
+                'Title', 'APWMMode',...
+                "PropertyList", {'APWM_Polarity', 'APWM_Period_Specify', 'APWM_Period', 'APWM_Period_Initial', 'APWM_Compare_Specify', 'APWM_Compare', 'APWM_Compare_Initial'});
+            Interrupt = matlab.system.display.SectionGroup(...
+                'Title', 'Interrupt',...
+                "PropertyList", {'Event1_Interrupt', 'Event2_Interrupt', 'Event3_Interrupt', 'Event4_Interrupt', 'Counter_overflow_Interrupt', 'Counter_period_Interrupt', 'Counter_compare_Interrupt'});
+            groups = [General, CaptureMode, APWMMode, Interrupt];
+
+
+        end
     end
-    
+
     methods (Access=protected)
 
         function st = getSampleTimeImpl(obj)
@@ -1312,7 +1273,7 @@ classdef ECAP_AM263X < matlab.System & ...
             elseif isequal(obj.SampleTime, [0, 1])
                 st = matlab.system.SampleTimeSpecification('Type', 'Fixed In Minor Step');
             else
-                if numel(obj.SampleTime) == 1
+                if isscalar(obj.SampleTime)
                     sampleTime = obj.SampleTime;
                     offset = 0;
                 else
@@ -1324,7 +1285,7 @@ classdef ECAP_AM263X < matlab.System & ...
             end
         end
 
-        function setupImpl(obj) %#ok<MANU>
+        function setupImpl(obj)
             if isempty(coder.target)
                 % Place simulation setup code here
             else
@@ -1334,39 +1295,39 @@ classdef ECAP_AM263X < matlab.System & ...
                 coder.cinclude('MW_ECAP.h');
                 switch uint16(obj.ECAP_InstanceEnum)
                     case 0
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP0_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP0_U_BASE');
                     case 1
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP1_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP1_U_BASE');
                     case 2
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP2_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP2_U_BASE');
                     case 3
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP3_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP3_U_BASE');
                     case 4
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP4_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP4_U_BASE');
                     case 5
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP5_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP5_U_BASE');
                     case 6
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP6_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP6_U_BASE');
                     case 7
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP7_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP7_U_BASE');
                     case 8
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP8_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP8_U_BASE');
                     case 9
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP9_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP9_U_BASE');
                     case 10
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP10_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP10_U_BASE');
                     case 11
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP11_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP11_U_BASE');
                     case 12
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP12_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP12_U_BASE');
                     case 13
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP13_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP13_U_BASE');
                     case 14
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP14_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP14_U_BASE');
                     case 15
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP15_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP15_U_BASE');
                     otherwise
-                        obj.baseaddr = coder.opaque('uint32_t', 'CSL_CONTROLSS_ECAP0_U_BASE');
+                        obj.baseaddr = coder.opaque('uint32_T', 'CSL_CONTROLSS_ECAP0_U_BASE');
                 end
                 APWM_Period_Setup = uint32(0);
                 APWM_Compare_Setup = uint32(0);
@@ -1387,12 +1348,16 @@ classdef ECAP_AM263X < matlab.System & ...
                 ecap_setup_struct = struct('base', obj.baseaddr, 'capture_mode', uint16(obj.Capture_ModeEnum), 'ecap_events', uint16(obj.Capture_stop_eventEnum), 'ECAP_Mode', uint16(obj.ECAP_ModeEnum), 'preScalerValue', uint16(obj.Event_Prescaler), 'Event1_Polarity', uint16(obj.Event1_PolarityEnum), 'Event2_Polarity', uint16(obj.Event2_PolarityEnum), 'Event3_Polarity', uint16(obj.Event3_PolarityEnum), 'Event4_Polarity', uint16(obj.Event4_PolarityEnum), 'Enable_CounterReset_Event1', obj.Enable_ECAP_Event1_Counter_Reset, 'Enable_CounterReset_Event2', obj.Enable_ECAP_Event2_Counter_Reset, 'Enable_CounterReset_Event3', obj.Enable_ECAP_Event3_Counter_Reset, 'Enable_CounterReset_Event4', obj.Enable_ECAP_Event4_Counter_Reset, 'phaseValue', uint16(obj.Phase_Shift_Count_Value), 'enable_LoadCounter', uint16(obj.Enable_Load_Counter), 'LoadCounter', uint16(obj.Load_Counter), 'sync_outmode', uint16(obj.Sync_Out_ModeEnum), 'inputCaptureSignals', uint16(obj.ECAP_InputEnum), 'pulse_width_filter_select', uint16(obj.Filter_Out_PulsesEnum), 'reset_counters', uint16(obj.Reset_Counter_Enable), 'rearm_ecap', obj.Re_ARM_ECAP, 'apwm_polarity', uint16(obj.APWM_PolarityEnum), 'apwmPeriod', uint32(APWM_Period_Setup), 'apwmCompare', uint32(APWM_Compare_Setup), 'emulation_mode', uint16(obj.Emulation_ModeEnum), 'syncInPulseSrc', uint16(obj.Sync_in_pulse_srcEnum), 'UseInterrupt', obj.Use_Interrupt, 'EnableInterrupt', obj.Enable_Interrupt, 'Enable_Event1_ISR', obj.Event1_Interrupt, 'Enable_Event2_ISR', obj.Event2_Interrupt, 'Enable_Event3_ISR', obj.Event3_Interrupt, 'Enable_Event4_ISR', obj.Event4_Interrupt, 'Counter_Overflow_ISR', obj.Counter_overflow_Interrupt, 'Counter_Period_ISR', obj.Counter_period_Interrupt, 'Counter_Compare_ISR', obj.Counter_compare_Interrupt, 'trip_signal', uint16(obj.Trip_SelectionEnum), 'global_strobe', uint16(obj.Global_Load_StrobeEnum), 'Enable_signal_MUNIT1', uint16(obj.Enable_Monitoring_Unit1), 'Monitoring_type_MUNIT1', uint16(obj.Type_MUNIT_Monitoring1Enum), 'Monitoring_minval_MUNIT1', uint32(obj.Min_value_monitoring1), 'Monitoring_maxval_MUNIT1', uint32(obj.Max_value_monitoring1), 'Enable_syncin_MUNIT1', uint16(obj.Enable_syncin_monitoring1), 'Force_copy_from_shadow_MUNIT1', uint16(obj.Force_copy_shadow_monitoring1), 'SHDW_Load_Mode_MUNIT1', uint32(obj.Shadow_load_monitoring1Enum), 'SHDW_min_val_MUNIT1', uint32(obj.Shadow_min_value_monitoring1), 'SHDW_max_val_MUNIT1', uint32(obj.Shadow_max_value_monitoring1), 'Enable_Debug_MUNIT1', uint16(obj.Enable_debug_monitoring1), 'Enable_signal_MUNIT2', uint16(obj.Enable_Monitoring_Unit2), 'Monitoring_type_MUNIT2', uint16(obj.Type_MUNIT_Monitoring2Enum), 'Monitoring_minval_MUNIT2', uint32(obj.Min_value_monitoring2), 'Monitoring_maxval_MUNIT2', uint32(obj.Max_value_monitoring2), 'Enable_syncin_MUNIT2', uint16(obj.Enable_syncin_monitoring2), 'Force_copy_from_shadow_MUNIT2', uint16(obj.Force_copy_shadow_monitoring2), 'SHDW_Load_Mode_MUNIT2', uint32(obj.Shadow_load_monitoring2Enum), 'SHDW_min_val_MUNIT2', uint32(obj.Shadow_min_value_monitoring2), 'SHDW_max_val_MUNIT2', uint32(obj.Shadow_max_value_monitoring2), 'Enable_Debug_MUNIT2', uint16(obj.Enable_debug_monitoring2));
                 coder.cstructname(ecap_setup_struct, 'ECAPSetupStruct', 'extern', 'HeaderFile', 'MW_ECAP.h');
                 coder.ceval('ECAP_setup', coder.ref(ecap_setup_struct));
-             
+
             end
         end
-        
-        function [varargout] = stepImpl(obj, varargin)   %#ok<MANU>
-            
+
+        function [varargout] = stepImpl(obj, varargin)
+
+            x = uint32(zeros(4,1));
+            a = uint16(zeros(4,1));
+            b = uint16(zeros(1,1));
+            index = 1;
             if isempty(coder.target)
                 % Place simulation output code here
             else
@@ -1418,349 +1383,345 @@ classdef ECAP_AM263X < matlab.System & ...
                 if(isequal(obj.ECAP_Mode, 'Capture'))
                     coder.ceval('ECAP_setEventPrescaler', obj.baseaddr, uint16(obj.Event_Prescaler))
                     if(isequal(obj.Capture_Mode, 'ECAP operates in one shot capture mode') && obj.Re_ARM_ECAP)
-                       if(varargin{value} == 1)
+                        if(varargin{value} == 1)
                             ECAP_reArm(obj.baseaddr);
-                       end
+                        end
                     end
                 end
-                x = uint32(zeros(4,1));
-                a = uint16(zeros(4,1));
-                b = uint16(zeros(1,1));
-                index = 1;
                 ecap_step_struct = struct('base', obj.baseaddr, 'ECAP_Mode', uint16(obj.ECAP_ModeEnum), 'capture_mode', uint16(obj.Capture_ModeEnum), 'UseInterrupt', obj.Use_Interrupt, 'EnableInterrupt', obj.Enable_Interrupt, 'Enable_Event1_ISR', obj.Event1_Interrupt, 'Enable_Event2_ISR', obj.Event2_Interrupt, 'Enable_Event3_ISR', obj.Event3_Interrupt, 'Enable_Event4_ISR', obj.Event4_Interrupt, 'Counter_Overflow_ISR', obj.Counter_overflow_Interrupt, 'Counter_Period_ISR', obj.Counter_period_Interrupt, 'Counter_Compare_ISR', obj.Counter_compare_Interrupt, 'rearm_ecap', obj.Re_ARM_ECAP, 'ecap_events', uint16(obj.Capture_stop_eventEnum));
                 coder.cstructname(ecap_step_struct, 'ECAPStepStruct', 'extern', 'HeaderFile', 'MW_ECAP.h');
                 coder.ceval('ECAP_step', coder.ref(ecap_step_struct), coder.wref(x), coder.wref(a), coder.wref(b));
+            end
 
-                if(isequal(obj.Capture_stop_event, 'eCAP event 1'))
-                    if isequal(obj.DataType, 'Double')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = double(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = double(a(1:1));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType,'Single')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = single(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = single(a(1:1));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType, 'INT8')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int8(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int8(a(1:1));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT8')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint8(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint8(a(1:1));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT16')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int16(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int16(a(1:1));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT16')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint16(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint16(a(1:1));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT32')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int32(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int32(a(1:1));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT32')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint32(x(1:1));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint32(a(1:1));
-                            index = index + 1;
-                        end
-                    else
+            if(isequal(obj.Capture_stop_event, 'eCAP event 1'))
+                if isequal(obj.DataType, 'Double')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = double(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = double(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Single')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = single(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = single(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int8(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int8(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint8(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint8(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int16(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int16(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint16(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint16(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int32(x(1:1));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int32(a(1:1));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    if(obj.ECAP_ModeEnum == 0)
                         varargout{index} = uint32(x(1:1));
                         index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
                         varargout{index} = uint32(a(1:1));
-                         index = index + 1;
-                    end
-                elseif(isequal(obj.Capture_stop_event, 'eCAP event 2'))
-                    if isequal(obj.DataType, 'Double')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = double(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = double(a(1:2));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType,'Single')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = single(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = single(a(1:2));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType, 'INT8')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int8(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int8(a(1:2));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT8')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint8(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint8(a(1:2));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT16')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int16(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int16(a(1:2));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT16')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint16(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint16(a(1:2));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT32')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int32(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int32(a(1:2));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT32')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint32(x(1:2));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint32(a(1:2));
-                            index = index + 1;
-                        end
-                    else
-                        varargout{index} = uint32(x(1:2));
                         index = index + 1;
-                        varargout{index} = uint32(a(1:2));
-                         index = index + 1;
-                    end
-                elseif(isequal(obj.Capture_stop_event, 'eCAP event 3'))
-                    if isequal(obj.DataType, 'Double')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = double(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = double(a(1:3));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType,'Single')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = single(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = single(a(1:3));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType, 'INT8')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int8(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int8(a(1:3));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT8')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint8(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint8(a(1:3));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT16')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int16(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int16(a(1:3));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT16')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint16(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint16(a(1:3));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT32')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int32(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int32(a(1:3));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT32')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint32(x(1:3));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint32(a(1:3));
-                            index = index + 1;
-                        end
-                    else
-                        varargout{index} = uint32(x(1:3));
-                        index = index + 1;
-                        varargout{index} = uint32(a(1:3));
-                         index = index + 1;
-                    end
-                elseif(isequal(obj.Capture_stop_event, 'eCAP event 4'))
-                    if isequal(obj.DataType, 'Double')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = double(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = double(a(1:4));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType,'Single')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = single(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = single(a(1:4));
-                            index = index + 1;
-                        end
-                    elseif isequal(obj.DataType, 'INT8')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int8(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int8(a(1:4));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT8')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint8(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint8(a(1:4));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT16')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int16(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int16(a(1:4));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT16')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint16(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint16(a(1:4));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'INT32')
-                        if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = int32(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = int32(a(1:4));
-                            index = index + 1;
-                        end
-                     elseif isequal(obj.DataType, 'Unsigned INT32')
-                         if(obj.ECAP_ModeEnum == 0)
-                            varargout{index} = uint32(x(1:4));
-                            index = index + 1;
-                        end
-                        if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
-                            varargout{index} = uint32(a(1:4));
-                            index = index + 1;
-                        end
-                    else
-                        varargout{index} = uint32(x(1:4));
-                        index = index + 1;
-                        varargout{index} = uint32(a(1:4));
-                         index = index + 1;
                     end
                 else
-                    varargout{index} = uint32(x);
-                        index = index + 1;
-                    varargout{index} = uint32(a);
-                        index = index + 1;
+                    varargout{index} = uint32(x(1:1));
+                    index = index + 1;
+                    varargout{index} = uint32(a(1:1));
+                    index = index + 1;
                 end
+            elseif(isequal(obj.Capture_stop_event, 'eCAP event 2'))
+                if isequal(obj.DataType, 'Double')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = double(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = double(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Single')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = single(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = single(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int8(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int8(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint8(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint8(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int16(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int16(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint16(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint16(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int32(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int32(a(1:2));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint32(x(1:2));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint32(a(1:2));
+                        index = index + 1;
+                    end
+                else
+                    varargout{index} = uint32(x(1:2));
+                    index = index + 1;
+                    varargout{index} = uint32(a(1:2));
+                    index = index + 1;
+                end
+            elseif(isequal(obj.Capture_stop_event, 'eCAP event 3'))
+                if isequal(obj.DataType, 'Double')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = double(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = double(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Single')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = single(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = single(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int8(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int8(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint8(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint8(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int16(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int16(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint16(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint16(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int32(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int32(a(1:3));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint32(x(1:3));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint32(a(1:3));
+                        index = index + 1;
+                    end
+                else
+                    varargout{index} = uint32(x(1:3));
+                    index = index + 1;
+                    varargout{index} = uint32(a(1:3));
+                    index = index + 1;
+                end
+            elseif(isequal(obj.Capture_stop_event, 'eCAP event 4'))
+                if isequal(obj.DataType, 'Double')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = double(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = double(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Single')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = single(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = single(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int8(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int8(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint8(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint8(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int16(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int16(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT16')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint16(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint16(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = int32(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = int32(a(1:4));
+                        index = index + 1;
+                    end
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    if(obj.ECAP_ModeEnum == 0)
+                        varargout{index} = uint32(x(1:4));
+                        index = index + 1;
+                    end
+                    if((obj.ECAP_ModeEnum == 0) && obj.Capture_event_status)
+                        varargout{index} = uint32(a(1:4));
+                        index = index + 1;
+                    end
+                else
+                    varargout{index} = uint32(x(1:4));
+                    index = index + 1;
+                    varargout{index} = uint32(a(1:4));
+                    index = index + 1;
+                end
+            else
+                varargout{index} = uint32(x);
+                index = index + 1;
+                varargout{index} = uint32(a);
+                index = index + 1;
+            end
 
-                if((obj.ECAP_ModeEnum == 0) && obj.Overflow_status)
-                   varargout{index} = b;
-                end
+            if((obj.ECAP_ModeEnum == 0) && obj.Overflow_status)
+                varargout{index} = b;
             end
         end
-        
-        function releaseImpl(obj) %#ok<MANU>
+
+        function releaseImpl(obj)
             if isempty(coder.target)
                 % Place simulation termination code here
             else
@@ -1774,7 +1735,7 @@ classdef ECAP_AM263X < matlab.System & ...
 
         function flag = isInactivePropertyImpl(obj,propertyName)
             if ((strcmp(propertyName, 'APWM_Polarity') | strcmp(propertyName, 'APWM_Period_Specify') | strcmp(propertyName, 'APWM_Compare_Specify')) && (isequal(obj.ECAP_Mode, 'Capture')))
-               flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'APWM_Period')) && (isequal(obj.ECAP_Mode, 'Capture') | isequal(obj.APWM_Period_Specify, 'Specify via Input Port')))
                 flag = true;
             elseif((strcmp(propertyName, 'APWM_Period_Initial')) && (isequal(obj.ECAP_Mode, 'Capture') | isequal(obj.APWM_Period_Specify, 'Specify via Dialog Box')))
@@ -1784,43 +1745,43 @@ classdef ECAP_AM263X < matlab.System & ...
             elseif((strcmp(propertyName, 'APWM_Compare_Initial')) && (isequal(obj.ECAP_Mode, 'Capture') | isequal(obj.APWM_Compare_Specify, 'Specify via Dialog Box')))
                 flag = true;
             elseif((strcmp(propertyName, 'Capture_Mode') | strcmp(propertyName, 'DataType') | strcmp(propertyName, 'Capture_stop_event') | strcmp(propertyName, 'Event_Prescaler') | strcmp(propertyName, 'ECAP_Input') | strcmp(propertyName, 'Filter_Out_Pulses') | strcmp(propertyName, 'Reset_Counter_Enable') | strcmp(propertyName, 'Capture_event_status') | strcmp(propertyName, 'Overflow_status') | strcmp(propertyName, 'Trip_Selection') | strcmp(propertyName, 'Global_Load_Strobe') | strcmp(propertyName, 'Enable_Monitoring_Unit1') | strcmp(propertyName, 'Enable_Monitoring_Unit2')) && (isequal(obj.ECAP_Mode, 'APWM')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event1_Polarity') | strcmp(propertyName, 'Enable_ECAP_Event1_Counter_Reset')) && (isequal(obj.ECAP_Mode, 'APWM')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event2_Polarity') | strcmp(propertyName, 'Enable_ECAP_Event2_Counter_Reset')) && (isequal(obj.ECAP_Mode, 'APWM') | isequal(obj.Capture_stop_event, 'eCAP event 1')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event3_Polarity') | strcmp(propertyName, 'Enable_ECAP_Event3_Counter_Reset')) && (isequal(obj.ECAP_Mode, 'APWM') | isequal(obj.Capture_stop_event, 'eCAP event 1') | isequal(obj.Capture_stop_event, 'eCAP event 2')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event4_Polarity') | strcmp(propertyName, 'Enable_ECAP_Event4_Counter_Reset')) && (isequal(obj.ECAP_Mode, 'APWM') | isequal(obj.Capture_stop_event, 'eCAP event 1') | isequal(obj.Capture_stop_event, 'eCAP event 2') | isequal(obj.Capture_stop_event, 'eCAP event 3')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Re_ARM_ECAP')) && (isequal(obj.ECAP_Mode, 'APWM')))
                 flag = true;
             elseif((strcmp(propertyName, 'Enable_Interrupt')) && (~(obj.Use_Interrupt)))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event1_Interrupt') | strcmp(propertyName, 'Counter_overflow_Interrupt')) && ((~obj.Use_Interrupt) | isequal(obj.ECAP_Mode, 'APWM')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event2_Interrupt')) && ((~obj.Use_Interrupt) | isequal(obj.ECAP_Mode, 'APWM') | isequal(obj.Capture_stop_event, 'eCAP event 1')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event3_Interrupt')) && ((~obj.Use_Interrupt) | isequal(obj.ECAP_Mode, 'APWM') | isequal(obj.Capture_stop_event, 'eCAP event 1') | isequal(obj.Capture_stop_event, 'eCAP event 2')))
-                    flag = true;
+                flag = true;
             elseif((strcmp(propertyName, 'Event4_Interrupt')) && ((~obj.Use_Interrupt) | isequal(obj.ECAP_Mode, 'APWM') | isequal(obj.Capture_stop_event, 'eCAP event 1') | isequal(obj.Capture_stop_event, 'eCAP event 2') | isequal(obj.Capture_stop_event, 'eCAP event 3')))
-                    flag = true;
-           elseif((strcmp(propertyName, 'Counter_period_Interrupt')  | strcmp(propertyName, 'Counter_compare_Interrupt')) && ((~obj.Use_Interrupt) | isequal(obj.ECAP_Mode, 'Capture')))
-                    flag = true;
+                flag = true;
+            elseif((strcmp(propertyName, 'Counter_period_Interrupt')  | strcmp(propertyName, 'Counter_compare_Interrupt')) && ((~obj.Use_Interrupt) | isequal(obj.ECAP_Mode, 'Capture')))
+                flag = true;
             elseif((strcmp(propertyName, 'Type_MUNIT_Monitoring1') | strcmp(propertyName, 'Min_value_monitoring1') | strcmp(propertyName, 'Max_value_monitoring1') | strcmp(propertyName, 'Enable_syncin_monitoring1') | strcmp(propertyName, 'Enable_debug_monitoring1')) && (isequal(obj.ECAP_Mode, 'APWM') | (~obj.Enable_Monitoring_Unit1)))
-                    flag = true;
-            elseif((strcmp(propertyName, 'Force_copy_shadow_monitoring1') | strcmp(propertyName, 'Shadow_load_monitoring1') | strcmp(propertyName, 'Shadow_min_value_monitoring1') | strcmp(propertyName, 'Shadow_max_value_monitoring1')) && (isequal(obj.ECAP_Mode, 'APWM') | (~obj.Enable_Monitoring_Unit1) | (~obj.Enable_syncin_monitoring1)))
-                    flag = true;
+                flag = true;
+            elseif((strcmp(propertyName, 'Force_copy_shadow_monitoring1') | strcmp(propertyName, 'Shadow_load_monitoring1') | strcmp(propertyName, 'Shadow_min_value_monitoring1') | strcmp(propertyName, 'Shadow_max_value_monitoring1')) && (isequal(obj.ECAP_Mode, 'APWM') | (~obj.Enable_Monitoring_Unit1) || (~obj.Enable_syncin_monitoring1)))
+                flag = true;
             elseif((strcmp(propertyName, 'Type_MUNIT_Monitoring2') | strcmp(propertyName, 'Min_value_monitoring2') | strcmp(propertyName, 'Max_value_monitoring2') | strcmp(propertyName, 'Enable_syncin_monitoring2') | strcmp(propertyName, 'Enable_debug_monitoring2')) && (isequal(obj.ECAP_Mode, 'APWM') | (~obj.Enable_Monitoring_Unit2)))
-                    flag = true;
-            elseif((strcmp(propertyName, 'Force_copy_shadow_monitoring2') | strcmp(propertyName, 'Shadow_load_monitoring2') | strcmp(propertyName, 'Shadow_min_value_monitoring2') | strcmp(propertyName, 'Shadow_max_value_monitoring2')) && (isequal(obj.ECAP_Mode, 'APWM') | (~obj.Enable_Monitoring_Unit2) | (~obj.Enable_syncin_monitoring2)))
-                    flag = true;
+                flag = true;
+            elseif((strcmp(propertyName, 'Force_copy_shadow_monitoring2') | strcmp(propertyName, 'Shadow_load_monitoring2') | strcmp(propertyName, 'Shadow_min_value_monitoring2') | strcmp(propertyName, 'Shadow_max_value_monitoring2')) && (isequal(obj.ECAP_Mode, 'APWM') | (~obj.Enable_Monitoring_Unit2) || (~obj.Enable_syncin_monitoring2)))
+                flag = true;
             else
-                    flag = false;
+                flag = false;
             end
         end
     end
-    
+
     methods (Access=protected)
         %% Define output properties
         function num = getNumInputsImpl(obj)
@@ -1839,9 +1800,9 @@ classdef ECAP_AM263X < matlab.System & ...
         function varargout = getInputNamesImpl(obj)
             index = 1;
             num = getNumInputs(obj);
-        if num > 0
-            varargout = cell(1,num);
-            
+            if num > 0
+                varargout = cell(1,num);
+
                 if(strcmp(obj.ECAP_Mode, 'APWM') && strcmp(obj.APWM_Period_Specify, 'Specify via Input Port'))
                     varargout{index} = 'T';
                     index = index + 1;
@@ -1854,12 +1815,11 @@ classdef ECAP_AM263X < matlab.System & ...
 
                 if(strcmp(obj.ECAP_Mode, 'Capture') && strcmp(obj.Capture_Mode, 'ECAP operates in one shot capture mode') && obj.Re_ARM_ECAP)
                     varargout{index} = 'R';
-                    index = index + 1;
                 end
             end
         end
-    
-        
+
+
         function num = getNumOutputsImpl(obj)
             num = 0;
             if(obj.ECAP_ModeEnum == 0)
@@ -1870,7 +1830,7 @@ classdef ECAP_AM263X < matlab.System & ...
             end
             if((obj.ECAP_ModeEnum == 0) && obj.Overflow_status)
                 num = num + 1;
-            end    
+            end
         end
 
         function varargout = getOutputNamesImpl(obj)
@@ -1888,11 +1848,10 @@ classdef ECAP_AM263X < matlab.System & ...
                 end
                 if((obj.ECAP_ModeEnum == 0) && obj.Overflow_status)
                     varargout{index} = 'OF';
-                    index = index + 1;
                 end
             end
         end
-        
+
         function varargout = isOutputFixedSizeImpl(obj)
             num = getNumOutputsImpl(obj);
             varargout = cell(1,num);
@@ -1909,8 +1868,8 @@ classdef ECAP_AM263X < matlab.System & ...
                 varargout{indx} = true;
             end
         end
-        
-        
+
+
         function varargout = isOutputComplexImpl(obj)
             num = getNumOutputsImpl(obj);
             varargout = cell(1,num);
@@ -1927,7 +1886,7 @@ classdef ECAP_AM263X < matlab.System & ...
                 varargout{indx} = false;
             end
         end
-        
+
         function varargout = getOutputSizeImpl(obj)
             num = getNumOutputsImpl(obj);
             varargout = cell(1,num);
@@ -1964,93 +1923,93 @@ classdef ECAP_AM263X < matlab.System & ...
                 varargout{indx} = [1,1];
             end
         end
-        
+
         function varargout = getOutputDataTypeImpl(obj)
             num = getNumOutputsImpl(obj);
             varargout = cell(1,num);
             indx = 1;
             if(obj.ECAP_ModeEnum == 0)
-               if isequal(obj.DataType, 'Double')
-                   varargout{indx} = "double";
-               elseif isequal(obj.DataType, 'Single')
-                   varargout{indx}= "single";
-               elseif isequal(obj.DataType, 'INT8')
-                   varargout{indx} ="int8";
-               elseif isequal(obj.DataType, 'Unsigned INT8')
-                   varargout{indx} ="uint8";
-               elseif isequal(obj.DataType, 'INT16')
-                   varargout{indx} ="int16";
-               elseif isequal(obj.DataType, 'INT32')
-                   varargout{indx} ="int32";
-               elseif isequal(obj.DataType, 'Unsigned INT32')
-                   varargout{indx} ="uint32";
-               else
-                   varargout{indx} ="uint16";
-               end
-               indx = indx + 1;
+                if isequal(obj.DataType, 'Double')
+                    varargout{indx} = "double";
+                elseif strcmp(obj.DataType,'Single')
+                    varargout{indx}= "single";
+                elseif strcmp(obj.DataType,'INT8')
+                    varargout{indx} ="int8";
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    varargout{indx} ="uint8";
+                elseif strcmp(obj.DataType,'INT16')
+                    varargout{indx} ="int16";
+                elseif strcmp(obj.DataType,'INT32')
+                    varargout{indx} ="int32";
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    varargout{indx} ="uint32";
+                else
+                    varargout{indx} ="uint16";
+                end
+                indx = indx + 1;
             end
             if(obj.Capture_event_status)
                 if isequal(obj.DataType, 'Double')
-                   varargout{indx} = "double";
-               elseif isequal(obj.DataType, 'Single')
-                   varargout{indx}= "single";
-               elseif isequal(obj.DataType, 'INT8')
-                   varargout{indx} ="int8";
-               elseif isequal(obj.DataType, 'Unsigned INT8')
-                   varargout{indx} ="uint8";
-               elseif isequal(obj.DataType, 'INT16')
-                   varargout{indx} ="int16";
-               elseif isequal(obj.DataType, 'INT32')
-                   varargout{indx} ="int32";
-               elseif isequal(obj.DataType, 'Unsigned INT32')
-                   varargout{indx} ="uint32";
-               else
-                   varargout{indx} ="uint16";
+                    varargout{indx} = "double";
+                elseif strcmp(obj.DataType,'Single')
+                    varargout{indx}= "single";
+                elseif strcmp(obj.DataType,'INT8')
+                    varargout{indx} ="int8";
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    varargout{indx} ="uint8";
+                elseif strcmp(obj.DataType,'INT16')
+                    varargout{indx} ="int16";
+                elseif strcmp(obj.DataType,'INT32')
+                    varargout{indx} ="int32";
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    varargout{indx} ="uint32";
+                else
+                    varargout{indx} ="uint16";
                 end
                 indx = indx + 1;
             end
             if(obj.Overflow_status)
                 if isequal(obj.DataType, 'Double')
-                   varargout{indx} = "double";
-               elseif isequal(obj.DataType, 'Single')
-                   varargout{indx}= "single";
-               elseif isequal(obj.DataType, 'INT8')
-                   varargout{indx} ="int8";
-               elseif isequal(obj.DataType, 'Unsigned INT8')
-                   varargout{indx} ="uint8";
-               elseif isequal(obj.DataType, 'INT16')
-                   varargout{indx} ="int16";
-               elseif isequal(obj.DataType, 'INT32')
-                   varargout{indx} ="int32";
-               elseif isequal(obj.DataType, 'Unsigned INT32')
-                   varargout{indx} ="uint32";
-               else
-                   varargout{indx} ="uint16";
+                    varargout{indx} = "double";
+                elseif strcmp(obj.DataType,'Single')
+                    varargout{indx}= "single";
+                elseif strcmp(obj.DataType,'INT8')
+                    varargout{indx} ="int8";
+                elseif strcmp(obj.DataType,'Unsigned INT8')
+                    varargout{indx} ="uint8";
+                elseif strcmp(obj.DataType,'INT16')
+                    varargout{indx} ="int16";
+                elseif strcmp(obj.DataType,'INT32')
+                    varargout{indx} ="int32";
+                elseif strcmp(obj.DataType,'Unsigned INT32')
+                    varargout{indx} ="uint32";
+                else
+                    varargout{indx} ="uint16";
                 end
             end
         end
-        
+
         function icon = getIconImpl(~)
             % Define a string as the icon for the System block in Simulink.
             icon = {'ECAP', 'Type 3'};
-        end    
+        end
     end
-    
-   
-    
+
+
+
     methods (Static)
         function name = getDescriptiveName()
             name = 'ECAP';
         end
-        
+
         function b = isSupportedContext(context)
             b = context.isCodeGenTarget('rtw');
         end
-        
+
         function updateBuildInfo(buildInfo, context)
             if context.isCodeGenTarget('rtw')
                 % Update buildInfo
-                srcDir = fullfile(fileparts(mfilename('fullpath')),'src'); %#ok<NASGU>
+                srcDir = fullfile(fileparts(mfilename('fullpath')),'src');
                 includeDir = fullfile(fileparts(mfilename('fullpath')),'include');
                 addIncludePaths(buildInfo,includeDir);
                 addIncludeFiles(buildInfo, 'MW_ECAP.h', includeDir);

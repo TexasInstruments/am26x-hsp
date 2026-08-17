@@ -1,0 +1,156 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S4 { margin: 10px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 15px; font-weight: 700; text-align: left;  }
+.S5 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S6 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>SDFM</span></h2><div  class = 'S1'><span>Sigma Delta Filter Module</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAUgAAADrCAYAAAAL6w/HAAAlHUlEQVR4Ae2dCZAdVdmGQRRQVMAFVEBFQGJIClxQFBEDUoIGXNhiIgEUAmiJCqhIShYFdwRcyiq0EgykAkQFFCQsIciiiJhFEiIECgyCQIIoqLifv5+T/71+c5njzL0z907m9nuq7pzus3X301+/851ezlknOZiACZiACfRLYJ1+U51oAiZgAiaQLJA2AhMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwAQskLYBEzABEygQsEAWwDjZBEzABCyQtgETMAETKBCwQBbAONkETMAELJC2ARMwARMoELBAFsA42QRMwARqL5D/+c9/shX861//Sk8++WTDIv797383lr1gAmsDAWyy2S5Zlw2vDfvYa/tggfx/gdSJRST/+c9/atWxCYw4AWzyH//4R5/9sI32wdGxldoLJGQxNhmc/xt3zNbccBsEZJeq+ve//z0vNnuS2K1tV5SGL669QPKfudmw/vKXvyS63BinDM/xmgvQHLrLQZc6giixxDYVdD7c1RaR4Y1rL5Dg5L8yRodY/uQnP0kbbLBBGjduXBo/fnwaM2aMf2YwYjYwduzYvO3tttsubbPNNol17HP69Onpz3/+c/rb3/7WsF/E0mF4CdReION/Y9DOmTMnrbPOOumSSy5Js2fPTnPnzvXPDEbMBi6++OJ00UUXZXu87LLL0qxZs9KWW26ZDjvssPTggw+mRx99ND3xxBNZJC2QwyuOtFZ7gQQC3RMJ5QUXXJC23nprkh1MYK0gINvUzrz//e9PU6dOTUuXLk33339/Wr16dX4DQwKpbrfKO26fgAWyYqd7O2CcMWNG2nnnnXN3WwbXPl7XNIGhE9ADGcVHHnlkmjhxYlq0aFG6++6700MPPZT++te/NjZkgWygGPKCBbJCGIXwO9/5Tr7/GNOGTNkNmMAwEvjgBz+Y9tlnn3TdddelxYsXp9/+9reJB4uyWQvk8MG2QFYsZVhgtUAOn3G5peElIOE79NBD04QJE9KPf/zjdMstt6QVK1akP/3pT33seHi3XN/WLJDVubdA1vcCWNuPPNqmBPKQQw5Ju+66a+IBzvXXX5+WLVuW/vCHPzzlK5u1/dhGw/5ZIKuzFI3QHuRoMNv67KNEMR4xD2je9KY3pQsvvDB3s3lYg0BGO+6vXmzDy4MjYIGsOEXDskAOznBcqnsEZJ+K6WLjQSKQCxYsyB7kY4891seOu7d3vb0lC2R1fmV4nGoLZG8b/Gg+OtkpHmSzQP7xj3/sY8ej+TjXpn23QFZnQ4bHibFArk3m6X1pJoCtcg8ydrG5B2kPspnU8KxbICuOFsjhMSa3MvwEom2qdXmQfGHDqz7cg4wCSZ3+6qm+48ETsEBWrKIx2YMcvPG4ZOcJRNvU1uRBSiDvuOOO/JCGfJXXS+Wq47g9AhbIYFQgtEC2Z0iu1VkCfG6o0aV4SPPmN785f6ONB2mB7Bx7C2TFVv91wWyB7JyxueXWCSCM0T5pgW+xX//616fzzz8/d7EtkK1zHWwNC2RFKhqgBXKwpuNy3SYgO8WDfMtb3pJ+8IMfWCA7fBIskBVgGR6sLZAdtjg33xaBOOIUAvnGN77RHmRbJFurZIGseFkgWzMal+4eAd13jFv0Q5pIo7PLFsiKrwWys0bm1tsngOcY7ZPlKVOm+B5k+0hbqmmBrHBFA3QXuyX7ceEuEOBBTRw0d999903rrrtu2m+//XwPssP8LZAVYAtkh61sFDQfbaD5HULmfSEonTguk6cyzGv0yCOPZJuKbdJV1oyElI+DNLNOUD5TKcR8tb2mVEr7779/nhaEqUF4ov3rX/86D3dGvvZLZR0PjYAFsuIXDdke5NAMajTWZjTuZzzjGemZz3xm2mijjdKGG26Ydtlll3Taaac1bAPhef7zn5/zN9544/TsZz8716Hsww8/nA/7E5/4RHruc5+b1l9//fw74IADGsOQMcjts571rJxOTBtaZxR7BPFTn/pUesELXpC3z/4cdNBBfUYK16jhBx98cNpkk00aInnMMcfk+Wkie703GdO83DoBC2TFzALZuuH0Sg11XxG1+fPn5zleGKGbkXKYHOuEE05o2AdiyKyXzANz7733ZmHUdAff/e53EzMP3nXXXbk7zPBje+21Vzr88MNzfeo88MADWTB5An3yySenlStX5ukSGOyWybiYsfD222/PXiBe6Nve9rb0vve9r9G9lp3yFJttbb755lkkEdNjjz22sZ8q1yvnaCSPwwJZ0Y8GZQ9yJM2x+9vGc8M7pLt66623NnYAm/jZz36WnvOc5+RJscjA47vhhhsa9oK40qUmfPKTn0yTJk1qdHHx9pgO4fjjj8/5/FH3l5F4vva1r+V0daU//vGPpwMPPDCnqRz1TzzxxFwv3oPkIc1uu+2WzjnnnPSiF70o7/vTnva0PBWs6jIlbLTr3LD/tEzAAlkhi4ZkgWzZhkZ9hccffzw9/elPT3feeWc+lieffLJhE3SZr7766ryOWPJy9j333JM9SDxAhJB7hIgrXihd6e9///t58AiBkWjJzvbee+/0hS98QdlZZG+77bbctcZjvPzyy7OXSvkojLoXiVe6++6752mJZ86cmbbaaqtGd/vTn/50o10vDJ2ABbJiKMMFpwVy6EY1mlpAvBAePEhESgGb4LfNNttkwUM0uUe56aabps022yzff+SeJPYiAaR7/IEPfCC95CUvye0xJNnChQvVZMPb3GOPPdIZZ5zRR/woRH3mu95iiy1yfcotWbIk15enygqeKgLJYBVMucDcNOz/euutl2NEMtp0bsB/2iJggaywRWOyQLZlR6O2krrJCAzjKhIkeMTc56OrTaCL/fOf/7zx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" width = "309" height = "215" alt = "" style = "vertical-align: baseline; width: 309px; height: 215px;"></img></div><h3  class = 'S3'><span>Description</span></h3><div  class = 'S1'><span>The SDFM is a four-channel digital filter designed specifically for current measurement in motor control applications. Each input channel can receive an independent delta-sigma (ΔΣ) modulator bit stream. The bit streams are processed by four individually-programmable digital decimation filters. The filter set includes a fast comparator (secondary filter) for immediate digital threshold comparisons for over-current and under-current monitoring and a primary data filter.</span></div><h3  class = 'S3'><span>Parameters</span></h3><h3  class = 'S3'><span>General</span></h3><h4  class = 'S4'><span>SDFM Instance</span></h4><div  class = 'S1'><span>Specify the SDFM instance to use.</span></div><h4  class = 'S4'><span>Enable Filter Channel</span></h4><div  class = 'S1'><span>Specify which Filter channel is being used.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Filter Channel 1</span></li><li  class = 'S6'><span>Filter Channel 2</span></li><li  class = 'S6'><span>Filter Channel 3</span></li><li  class = 'S6'><span>Filter Channel 4</span></li></ul><h4  class = 'S4'><span>Channel 1 SD Clock Source / Channel 2 SD Clock Source / Channel 3 SD Clock Source / Channel 4 SD Clock Source </span></h4><div  class = 'S1'><span>Specify the clock source for the configured filter channel.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Respective channel's clock is the source</span></li><li  class = 'S6'><span>Filter 1 clock is the source</span></li></ul><h4  class = 'S4'><span>SD Modulator Mode</span></h4><div  class = 'S1'><span>Thise specifies the modulator clock mode for the configured filter channel, which also enables the data and clock synchronizers for the specified filter.</span></div><h4  class = 'S4'><span>Enable Comparator Output</span></h4><div  class = 'S1'><span>Enables comparator filter  and comparator status outputs</span></div><h4  class = 'S4'><span>Sample Time</span></h4><div  class = 'S1'><span>Frequency at which block reads output value.</span></div><h3  class = 'S3'><span>Data Filter</span></h3><h4  class = 'S4'><span>Enable Data Filter</span></h4><div  class = 'S1'><span>This enables/diabled the data filter of the configured filter.</span></div><h4  class = 'S4'><span>Filter Type</span></h4><div  class = 'S1'><span>Select the filter type for the digital filter.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Digital filter with SincFast structure.</span></li><li  class = 'S6'><span>Digital filter with Sinc1 structure.</span></li><li  class = 'S6'><span>Digital filter with Sinc2 structure</span></li><li  class = 'S6'><span>Digital filter with Sinc3 structure</span></li></ul><h4  class = 'S4'><span>DOSR</span></h4><div  class = 'S1'><span>Specifies the oversmapling ratio for data filter. Valid input values range from 1-256.</span></div><h4  class = 'S4'><span>Data filter output representation</span></h4><div  class = 'S1'><span>Specifies the format of the filter output</span></div><ul  class = 'S5'><li  class = 'S6'><span>Filter output is in 16 bits 2's complement format</span></li><li  class = 'S6'><span>Filter output is in 32 bits 2's complement format</span></li></ul><h4  class = 'S4'><span>Shift 32-bit filter output</span></h4><div  class = 'S1'><span>Specifies the number of bits by which the data filter output is shifted.</span></div><h4  class = 'S4'><span>Use PWM Synchronization</span></h4><div  class = 'S1'><span>Enables PWM Synchronization</span></div><h4  class = 'S4'><span>Source of SDSYNC Event</span></h4><div  class = 'S1'><span>Specifies the PWM source for the SDSYNC event of the configured filter.</span></div><ul  class = 'S5'><li  class = 'S6'><span>PWM0-PWM31 SOCA</span></li><li  class = 'S6'><span>PWM0-PWM31 SOCB</span></li></ul><h4  class = 'S4'><span>Clear wait for SYNC Flag manually</span></h4><div  class = 'S1'><span>When this parameter is enabled, clear wait for sync flag is manually cleared</span></div><h4  class = 'S4'><span>Use FIFO</span></h4><div  class = 'S1'><span>Enable the use of FIFO.</span></div><h4  class = 'S4'><span>SDFIFO Interrupt Level</span></h4><div  class = 'S1'><span>This sets the SDFIFO interrupt level. The FIFO will generate an interrupt when the FIFO has more or equal contents than SDFIFO interrupt level value.</span></div><h4  class = 'S4'><span>Clear FIFO on SDSYNC event</span></h4><div  class = 'S1'><span>This sets the FIFO clear mode for the specified filter when a sync happens. SDSYNC event from the PWM is used to clear the FIFO.</span></div><h3  class = 'S3'><span></span></h3><h3  class = 'S3'><span>Comparator Filter Settings</span></h3><h4  class = 'S4'><span>Enable Comparator</span></h4><div  class = 'S1'><span>Enable comparator of the configured filter.</span></div><h4  class = 'S4'><span>Filter Type</span></h4><div  class = 'S1'><span>Select the filter type for the comparator.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Digital filter with SincFast structure.</span></li><li  class = 'S6'><span>Digital filter with Sinc1 structure.</span></li><li  class = 'S6'><span>Digital filter with Sinc2 structure</span></li><li  class = 'S6'><span>Digital filter with Sinc3 structure</span></li></ul><h4  class = 'S4'><span>COSR</span></h4><div  class = 'S1'><span>Specifies the oversmapling ratio for the comparator filter. Valid input values range from 1-32.</span></div><h4  class = 'S4'><span>High level threshold 1</span></h4><div  class = 'S1'><span>Specify filter high threshold 1 value.</span></div><h4  class = 'S4'><span>High level threshold 2</span></h4><div  class = 'S1'><span>Specify filter high threshold 2 value.</span></div><h4  class = 'S4'><span>Use high threshold (Z)</span></h4><div  class = 'S1'><span>Enable the zero cross threshold.</span></div><h4  class = 'S4'><span>High level threshold (Z)</span></h4><div  class = 'S1'><span>Specify the zero cross threshold value.</span></div><h4  class = 'S4'><span>Low level threshold 1</span></h4><div  class = 'S1'><span>Specify filter low threhshold 1 value.</span></div><h4  class = 'S4'><span>Low level threshold 2</span></h4><div  class = 'S1'><span>Specify filter low threshold 2 value.</span></div><h4  class = 'S4'><span>Comparator Event 1 Source Select / Comparator Event 2 Source Select</span></h4><div  class = 'S1'><span>Select comparator event 1 / event 2 source</span></div><ul  class = 'S5'><li  class = 'S6'><span>COMPH1 event is source</span></li><li  class = 'S6'><span>Either of COMPH1 or COMPL1 event</span></li><li  class = 'S6'><span>COMPH2 event is source</span></li><li  class = 'S6'><span>Either of COMPH2 or COMPL2 event</span></li><li  class = 'S6'><span>COMPL1 event is source</span></li><li  class = 'S6'><span>COMPL2 event is source</span></li></ul><h4  class = 'S4'><span>Use CEVT1 Digital Filter / Use CEVT2 Digital Filter</span></h4><div  class = 'S1'><span>Use CEVT Digital Filter</span></div><h4  class = 'S4'><span>Initialize digital filter</span></h4><div  class = 'S1'><span>Initialize digital filter for CEVT1 / CEVT2</span></div><h4  class = 'S4'><span>CEVT1 Prescale / CEVT2 Prescale</span></h4><div  class = 'S1'><span>This prescale value determines the number of system clock cycles between inputs.</span></div><h4  class = 'S4'><span>CEVT1 Threshold / CEVT2 Threshold</span></h4><div  class = 'S1'><span>Specifies the number of FIFO samples to monitor.</span></div><h4  class = 'S4'><span>CEVT1 Sample Window / CEVT2 Sample Window</span></h4><div  class = 'S1'><span>Specifies the sample window size.</span></div><h3  class = 'S3'><span>Interrupt</span></h3><h4  class = 'S4'><span>Use SDFM Interrupts</span></h4><div  class = 'S1'><span>This specifies the usage of SDFM interrupts.</span></div><h4  class = 'S4'><span>Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) Modulator Clock Failure Interrupt</span></h4><div  class = 'S1'><span>Enable the modulator clock failure interrupt for the configured filter channel.</span></div><h4  class = 'S4'><span>Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) Comparator Event 1 Interrupt</span></h4><div  class = 'S1'><span>Enable comparator event 1 interrupt.</span></div><h4  class = 'S4'><span>Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) Comparator Event 2 Interrupt</span></h4><div  class = 'S1'><span>Enable comparator event 2 interrupt.</span></div><h4  class = 'S4'><span>Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) FIFO Overflow Interrupt</span></h4><div  class = 'S1'><span>Enable the FIFO Overflow interrupt for the configured filter channel.</span></div><h4  class = 'S4'><span>Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) SDFM FIFO Interrupt</span></h4><div  class = 'S1'><span>Enable SDFM FIFO interrupt.</span></div><h4  class = 'S4'><span>Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) SDFM Data Ready Interrupt</span></h4><div  class = 'S1'><span>Enable SDFM new data ready interrupt.</span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% SDFM
+% Sigma Delta Filter Module
+% 
+% 
+% Description
+% The SDFM is a four-channel digital filter designed specifically for current 
+% measurement in motor control applications. Each input channel can receive an 
+% independent delta-sigma (ΔΣ) modulator bit stream. The bit streams are processed 
+% by four individually-programmable digital decimation filters. The filter set 
+% includes a fast comparator (secondary filter) for immediate digital threshold 
+% comparisons for over-current and under-current monitoring and a primary data 
+% filter.
+% Parameters
+% General
+% SDFM Instance
+% Specify the SDFM instance to use.
+% Enable Filter Channel
+% Specify which Filter channel is being used.
+%% 
+% * Filter Channel 1
+% * Filter Channel 2
+% * Filter Channel 3
+% * Filter Channel 4
+% Channel 1 SD Clock Source / Channel 2 SD Clock Source / Channel 3 SD Clock Source / Channel 4 SD Clock Source 
+% Specify the clock source for the configured filter channel.
+%% 
+% * Respective channel's clock is the source
+% * Filter 1 clock is the source
+% SD Modulator Mode
+% Thise specifies the modulator clock mode for the configured filter channel, 
+% which also enables the data and clock synchronizers for the specified filter.
+% Enable Comparator Output
+% Enables comparator filter  and comparator status outputs
+% Sample Time
+% Frequency at which block reads output value.
+% Data Filter
+% Enable Data Filter
+% This enables/diabled the data filter of the configured filter.
+% Filter Type
+% Select the filter type for the digital filter.
+%% 
+% * Digital filter with SincFast structure.
+% * Digital filter with Sinc1 structure.
+% * Digital filter with Sinc2 structure
+% * Digital filter with Sinc3 structure
+% DOSR
+% Specifies the oversmapling ratio for data filter. Valid input values range 
+% from 1-256.
+% Data filter output representation
+% Specifies the format of the filter output
+%% 
+% * Filter output is in 16 bits 2's complement format
+% * Filter output is in 32 bits 2's complement format
+% Shift 32-bit filter output
+% Specifies the number of bits by which the data filter output is shifted.
+% Use PWM Synchronization
+% Enables PWM Synchronization
+% Source of SDSYNC Event
+% Specifies the PWM source for the SDSYNC event of the configured filter.
+%% 
+% * PWM0-PWM31 SOCA
+% * PWM0-PWM31 SOCB
+% Clear wait for SYNC Flag manually
+% When this parameter is enabled, clear wait for sync flag is manually cleared
+% Use FIFO
+% Enable the use of FIFO.
+% SDFIFO Interrupt Level
+% This sets the SDFIFO interrupt level. The FIFO will generate an interrupt 
+% when the FIFO has more or equal contents than SDFIFO interrupt level value.
+% Clear FIFO on SDSYNC event
+% This sets the FIFO clear mode for the specified filter when a sync happens. 
+% SDSYNC event from the PWM is used to clear the FIFO.
+% 
+% Comparator Filter Settings
+% Enable Comparator
+% Enable comparator of the configured filter.
+% Filter Type
+% Select the filter type for the comparator.
+%% 
+% * Digital filter with SincFast structure.
+% * Digital filter with Sinc1 structure.
+% * Digital filter with Sinc2 structure
+% * Digital filter with Sinc3 structure
+% COSR
+% Specifies the oversmapling ratio for the comparator filter. Valid input values 
+% range from 1-32.
+% High level threshold 1
+% Specify filter high threshold 1 value.
+% High level threshold 2
+% Specify filter high threshold 2 value.
+% Use high threshold (Z)
+% Enable the zero cross threshold.
+% High level threshold (Z)
+% Specify the zero cross threshold value.
+% Low level threshold 1
+% Specify filter low threhshold 1 value.
+% Low level threshold 2
+% Specify filter low threshold 2 value.
+% Comparator Event 1 Source Select / Comparator Event 2 Source Select
+% Select comparator event 1 / event 2 source
+%% 
+% * COMPH1 event is source
+% * Either of COMPH1 or COMPL1 event
+% * COMPH2 event is source
+% * Either of COMPH2 or COMPL2 event
+% * COMPL1 event is source
+% * COMPL2 event is source
+% Use CEVT1 Digital Filter / Use CEVT2 Digital Filter
+% Use CEVT Digital Filter
+% Initialize digital filter
+% Initialize digital filter for CEVT1 / CEVT2
+% CEVT1 Prescale / CEVT2 Prescale
+% This prescale value determines the number of system clock cycles between inputs.
+% CEVT1 Threshold / CEVT2 Threshold
+% Specifies the number of FIFO samples to monitor.
+% CEVT1 Sample Window / CEVT2 Sample Window
+% Specifies the sample window size.
+% Interrupt
+% Use SDFM Interrupts
+% This specifies the usage of SDFM interrupts.
+% Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) Modulator Clock Failure Interrupt
+% Enable the modulator clock failure interrupt for the configured filter channel.
+% Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) Comparator Event 1 Interrupt
+% Enable comparator event 1 interrupt.
+% Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) Comparator Event 2 Interrupt
+% Enable comparator event 2 interrupt.
+% Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) FIFO Overflow Interrupt
+% Enable the FIFO Overflow interrupt for the configured filter channel.
+% Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) SDFM FIFO Interrupt
+% Enable SDFM FIFO interrupt.
+% Enable (Filter 1 / FIlter 2 / Filter 3 / Filter 4) SDFM Data Ready Interrupt
+% Enable SDFM new data ready interrupt.
+% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>

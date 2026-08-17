@@ -1,11 +1,11 @@
-function loadAndRun(eefOption,executableFile,~,varargin)
+function loadAndRun(~,executableFile,~,varargin)
 
 fprintf('Launcher command /n');
 
 
 this_file_dir = mfilename('fullpath');
 [this_dir, ~] = fileparts(this_file_dir);
-[path, name, ext] = fileparts(executableFile);
+[path, name, ~] = fileparts(executableFile);
 copyfile(executableFile,fullfile(path,[name '.elf']));
 setupFile_Dir = strrep(this_dir, '+matlabshared\+target\+am26x\+am263x', 'toolchain\am263x\+matlabshared\+toolchain\+ti_arm_clang');
 
@@ -16,34 +16,32 @@ ccsPath = strrep(string(tool_install_path(1)), '\','/');
 
 ccsPath = convertStringsToChars(ccsPath);
 
-%ccsPath = 'C:/ti/ccs1270/'
+thisFilePath = fileparts(mfilename('fullpath') );
+thisFilePath = replace (thisFilePath , '\', '/');
 
-thisFilePath = fileparts(mfilename('fullpath') )
-thisFilePath = replace (thisFilePath , '\', '/')
-
-ccxmlPath = [thisFilePath '/AM263x.ccxml']
+ccxmlPath = [thisFilePath '/AM263x.ccxml'];
 executableFile = replace (executableFile , '\', '/');
 binaryPath = executableFile;
 disp(executableFile);
-dsspath = [ccsPath '/ccs/ccs_base/scripting/bin/']
-hCS=getActiveConfigSet(bdroot) 
-coreSelected = codertarget.data.getParameterValue(hCS, 'CpuInfo.CoreSelection') 
+dsspath = [ccsPath '/ccs/ccs_base/scripting/bin/'];
+hCS=getActiveConfigSet(bdroot);
+coreSelected = codertarget.data.getParameterValue(hCS, 'CpuInfo.CoreSelection');
 
-LoadJSpath = [thisFilePath '/openSession.js']
+LoadJSpath = [thisFilePath '/openSession.js'];
 
-dssBatFile = [dsspath 'dss.bat']
+dssBatFile = [dsspath 'dss.bat'];
 
 if(strcmp(coreSelected,'Core0'))
-    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_0*"'] 
+    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_0*"'];
 elseif(strcmp(coreSelected,'Core1'))
-    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_1*"'] 
+    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_1*"'];
 elseif(strcmp(coreSelected,'Core2'))
-    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_2*"']
+    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_2*"'];
 elseif(strcmp(coreSelected,'Core3'))
-    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_3*"'] 
+    commandStr = [dssBatFile ' ' LoadJSpath ' ' ccxmlPath ' ' binaryPath ' ' '".*Cortex_R5_3*"'];
 end
 
-system(commandStr); 
+system(commandStr);
 
 
 end

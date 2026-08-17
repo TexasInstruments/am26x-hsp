@@ -11,7 +11,7 @@
             <instance XML_version="1.2" href="drivers/tixds510csstm.xml" id="drivers" xml="tixds510csstm.xml" xmlpath="drivers"/>
             <instance XML_version="1.2" href="drivers/tixds510etbcs.xml" id="drivers" xml="tixds510etbcs.xml" xmlpath="drivers"/>
             <platform XML_version="1.2" id="platform_0">
-                <instance XML_version="1.2" desc="AM263Px_0" href="devices/AM263Px_LS.xml" id="AM263Px_0" xml="AM263Px_LS.xml" xmlpath="devices"/>
+                <instance XML_version="1.2" desc="AM263Px_0" href="devices/AM263Px.xml" id="AM263Px_0" xml="AM263Px.xml" xmlpath="devices"/>
                 <device HW_revision="1" XML_version="1.2" description="AM263Px" id="AM263Px_0" partnum="AM263Px">
                     <router HW_revision="1.0" XML_version="1.2" description="OneMCU DebugSS" id="DEBUGSSM_0" isa="DEBUGSSM">
                         <subpath id="subpath_0">
@@ -46,4 +46,3 @@
         </connection>
     </configuration>
 </configurations>
-

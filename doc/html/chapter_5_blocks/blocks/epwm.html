@@ -1,0 +1,618 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S4 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S5 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>EPWM</span></h2><div  class = 'S1'><span>Enhanced Pulse Width Modulator (EPWM)</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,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" width = "202" height = "155" alt = "" style = "vertical-align: baseline; width: 202px; height: 155px;"></img></div><h3  class = 'S3'><span>Description</span></h3><div  class = 'S1'><span>This block configures the Enhanced Pulse Width Modulator(EPWM) to generate PWM waveforms. There are in a total of 32 EPWM modules supported by AM263x, and each of the EPWM module generates two PWM signals ePWMA and ePWMB</span></div><h2  class = 'S2'><span>Parameters</span></h2><h2  class = 'S2'><span>General</span></h2><h3  class = 'S3'><span>Module</span></h3><div  class = 'S1'><span>This parameter specifies which EPWM module to be used, the ePWM module represents one complete PWM channel composing of two PWM outputs: EPWMxA and EPWMxB. In total the device supports 32 ePWM modules</span></div><h3  class = 'S3'><span>ePWMLink</span></h3><div  class = 'S1'><span>This parameter specifies simultaneous writes to the current ePWM module Period register. Select an aPWM module to which you want to link the current ePWM module for timer period. When this is done, the time period value in the linked ePWM module sets the value of Timer period parameter in the current module.</span></div><h3  class = 'S3'><span>Timer period</span></h3><div  class = 'S1'><span>This parameter indicates period of ePWM counter wave</span></div><h3  class = 'S3'><span>Timer Period Units</span></h3><div  class = 'S1'><span>Specify the units of the Timer period pRmeter to either be in Clock cycles or Seconds.</span></div><h3  class = 'S3'><span>Specify Timer Period</span></h3><div  class = 'S1'><span>This will configure the source of Timer period to be input either through the Display Box or Input Port. On selection of Input Port, a input port that will take in value for Timer Period gets created.</span></div><h3  class = 'S3'><span>Set EPWM period load mode</span></h3><div  class = 'S1'><span>Specifies period load mode for Time Base submodule, this will be selected between to either be immediate load or using shadow register.</span></div><h3  class = 'S3'><span>Set EPWM period load event </span></h3><div  class = 'S1'><span>This parameter configures the event at which the time base period value gets loaded from Shadow register to Active register. The values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Shadow to Active load when counter reaches zero</span></li><li  class = 'S5'><span>Shadow to Active load when counter reaches zero and sync occurs</span></li><li  class = 'S5'><span>Shadow to Active load when sync occurs</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>Emulation Mode</span></h3><div  class = 'S1'><span>Sets the emulation behaviours of the time base counter. Values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Stop after next timebase counter - Stop after next Time Base counter increment or decrement.</span></li><li  class = 'S5'><span>Stop when counter completes whole cycle</span></li><li  class = 'S5'><span>Free run</span></li></ul><h3  class = 'S3'><span>Time base clock prescaler divider</span></h3><div  class = 'S1'><span>The time base clock precsaler divide is used to configure the Time-base clock speed (TBCLK) of the configured ePWM module. Calculate TBCLK using the equation:</span></div><div  class = 'S1'><span>TBCLK in Hz = PWM clock in Hz/(HSPCLKDIV * CLKDIV)</span></div><div  class = 'S1'><span>TBCLK in seconds = 1/TBCLK in Hz = 1/100 MHz = 0.01 microseconds</span></div><div  class = 'S1'><span>The choices for Time base clock Prescaler Divider are : 1, 2, 4, 8. 16. 32. 64. 128</span></div><h3  class = 'S3'><span>High Speed time base clock prescaler divider</span></h3><div  class = 'S1'><span>The high speed time base clock prescaler divider is used to configure the Time-base clock speed (TBCLK) of the configured ePWM module. Calculate TBCLK using the equation:</span></div><div  class = 'S1'><span>TBCLK in Hz = PWM clock in Hz/(HSPCLKDIV * CLKDIV)</span></div><div  class = 'S1'><span>TBCLK in seconds = 1/TBCLK in Hz = 1/100 MHz = 0.01 microseconds</span></div><div  class = 'S1'><span>The choices for High Speed Time Base Clock Prescaler Divider are : 1, 2, 4, 6, 8, 10, 12, 14</span></div><h3  class = 'S3'><span>Counter Mode</span></h3><div  class = 'S1'><span>This parameter specifies the mode of the counter value for the Time Base Counter submodule to either be Up, Down, Up-Down</span></div><h3  class = 'S3'><span>Counter value</span></h3><div  class = 'S1'><span>Specification of the initial counter value for the time base counter submodule</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Enable phase shift load</span></h3><div  class = 'S1'><span>Enables loading of phase shift  when the appropriate sync event occurs.</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Phase value</span></h3><div  class = 'S1'><span>Specify the value by which the epwm output should be phase shifted when sync event occurs.</span></div><h3  class = 'S3'><span>Set sync in source</span></h3><div  class = 'S1'><span>This will set the sync in source for the Time Base counter submodule, which will apply the phase offset value for the configured ePWM module. The valid values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Disable sync-in</span></li><li  class = 'S5'><span>EPWM sync-out signal</span></li><li  class = 'S5'><span>ECAP sync-out signal</span></li><li  class = 'S5'><span>FSIRX trigger signal</span></li><li  class = 'S5'><span>Input XBAR Out signal</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>EPWM event specification for sync out pulse</span></h3><div  class = 'S1'><span>This parameter enables sync out pulse source generation based on specific events:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Software force generated epwm sync-out pulse</span></li><li  class = 'S5'><span>Counter zero event generates epwm sync-out pulse</span></li><li  class = 'S5'><span>Counter equals to CMPB generates sync-out</span></li><li  class = 'S5'><span>Counter equals to CMPC generates sync-out</span></li><li  class = 'S5'><span>Counter equals to CMPD generates sync-out</span></li><li  class = 'S5'><span>DCA event1 sync signal generates sync-out</span></li><li  class = 'S5'><span>DCB event1 sync signal generates sync-out</span></li></ul><h3  class = 'S3'><span>One shot sync out trigger</span></h3><div  class = 'S1'><span>Determines the One-Shot sync out trigger for the Time Base Counter submodule to be selected between One Shot Sync or One Shot Reload</span></div><h2  class = 'S2'><span>Counter Compare</span></h2><h3  class = 'S3'><span>ePWM Link CMPx</span></h3><div  class = 'S1'><span>This will perform simultaneous writes to the current ePWM module compare registers, for thisa ePWM module needs to be selected to link the current ePWM module. When we link the counter value of an ePWM module with another, the compare value of the linked ePWM module is used in current module. Here x correponds to A, B, C or D.</span></div><h3  class = 'S3'><span>Specify CMPx Via</span></h3><div  class = 'S1'><span>Specify the source of CMPA/CMPB/CMPC/CMPD values to be input through either Dialog Box or Input Port. If the compare values are to be specified through Input Port, then a input port gets enabled to the block.</span></div><h3  class = 'S3'><span>CMPx Value</span></h3><div  class = 'S1'><span>This parameter is used to specify the initial pulse width of CMPA/CMPB/CMPC or CMPD module</span></div><h3  class = 'S3'><span>Counter CMPx Shadow Load Event</span></h3><div  class = 'S1'><span>This will specify the event at which compare value will get loaded from shadow register to active register. The valid values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load when counter equals zero</span></li><li  class = 'S5'><span>Load when counter equals period</span></li><li  class = 'S5'><span>Load when counter equals zero or period</span></li><li  class = 'S5'><span>Freeze shadow to active load</span></li><li  class = 'S5'><span>Load on sync or when counter equals zero</span></li><li  class = 'S5'><span>Load on sync or when counter equals period</span></li><li  class = 'S5'><span>Load on sync or when counter equals zero or period</span></li><li  class = 'S5'><span>Load on sync only</span></li></ul><h2  class = 'S2'><span>Action Qualifier</span></h2><h3  class = 'S3'><span style=' font-weight: bold;'>Enable Continuous Software Force Global Load</span></h3><div  class = 'S1'><span>This function enables the EPWM_GL_REGISTER_AQCSFRC(Action qualifier software force register) to be globally loaded.</span></div><h3  class = 'S3'><span>Continuous Software Force Shadow Mode</span></h3><div  class = 'S1'><span>This parameter sets up Action Qualifier Continuous Software Force Load mode. The configurable inputs are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Shadow mode load when counter equals zero</span></li><li  class = 'S5'><span>Shadow mode load when counter equals period</span></li><li  class = 'S5'><span>Shadow mode load when counter equals zero or period</span></li><li  class = 'S5'><span>Immediate mode only</span></li></ul><h3  class = 'S3'><span>Tx Trigger Source</span></h3><div  class = 'S1'><span>This parameter sets up Action qualifier trigger source for event T1/T2. The configurable values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Digital compare event A1</span></li><li  class = 'S5'><span>Digital compare event A2</span></li><li  class = 'S5'><span>Digital compare event B1</span></li><li  class = 'S5'><span>Digital compare event B2</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>ePWMX Global Load Enable</span></h3><div  class = 'S1'><span>This function enables the EPWM_GL_REGISTER_AQCTLA_AQCTLA2(Action qualifier A register),  EPWM_GL_REGISTER_AQCTLB_AQCTLB2(Action qualifier B register) to be globally loaded.</span></div><h3  class = 'S3'><span>ePWMX Shadow Load Event </span></h3><div  class = 'S1'><span>This sets up the action qualifier continuous software force load mode. Valid values for the mode are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Shadow mode load when counter equals zero</span></li><li  class = 'S5'><span>Shadow mode load when counter equals period</span></li><li  class = 'S5'><span>Shadow mode load when counter equals zero or period</span></li><li  class = 'S5'><span>Immediate mode only</span></li></ul><h3  class = 'S3'><span>ePWMX One Time Software Force Action</span></h3><div  class = 'S1'><span>This will setup the one-time software forced action qualifier output on ePWMA or ePWMB output pin. The valid values for this are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>No change in output pins</span></li><li  class = 'S5'><span>Set output pins to low</span></li><li  class = 'S5'><span>Set output pins to high</span></li><li  class = 'S5'><span>Toggle output pins</span></li></ul><h3  class = 'S3'><span>ePWMX Continuous SW Force Action</span></h3><div  class = 'S1'><span>Configures a continuous software forced action qualifier output on ePWMA or ePWMB. Valid output values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Software forcing disabled</span></li><li  class = 'S5'><span>Set output pins to low</span></li><li  class = 'S5'><span>Set output pins to high</span></li></ul><h3  class = 'S3'><span>ePWMX Action when (Counter = Zero, Counter = Period, Counter = CMPA on up-count, Counter = CMPA on down-count, Counter = CMPB on up-count, Counter = CMPB on down-count, T1 event on count up. T1 event on count down, T2 event on count up, T2 event on count down)</span></h3><div  class = 'S1'><span>This parameter determines the outputs on ePWMA and ePWMB of the action qualifier submodule. This will determine the various action type taken when ceratin events occur, this in turn will switch the output waveforms of ePWMA and ePWMB output signals. The actions on the output pins include:</span></div><ul  class = 'S4'><li  class = 'S5'><span>No change in output pins</span></li><li  class = 'S5'><span>Set output pins to low</span></li><li  class = 'S5'><span>Set output pins to high</span></li><li  class = 'S5'><span>Toggle output pins</span></li></ul><h2  class = 'S2'><span>Trip Zone</span></h2><h3  class = 'S3'><span style=' font-weight: bold;'>Use Advanced EPWM trip zone actions</span></h3><div  class = 'S1'><span>This parameter enables the advanced actions of the Trip Zone events. The advanced features combine the trip zone events with the direction of the counter.</span></div><h3  class = 'S3'><span>TZA Event, TZB Event, DCAEVT1 Event, DCAEVT2 Event, DCBEVT1 Event, DCBEVT2 Event</span></h3><div  class = 'S1'><span>This parameter determines the Trip Zone Action to be taken when a Trip Zone event occurs</span></div><div  class = 'S1'><span>Trip Zone Events:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Digital Compare B event 1</span></li><li  class = 'S5'><span>Digital compare B event 2</span></li><li  class = 'S5'><span>Digital compare A event 2</span></li><li  class = 'S5'><span>Digital compare A event 2</span></li><li  class = 'S5'><span>TZ1-TZ6, DCAEVT2, DCAEVT1, DCBEVT2, DCBEVT1</span></li></ul><div  class = 'S1'><span>Trip Zone Action:</span></div><ul  class = 'S4'><li  class = 'S5'><span>High impedance output</span></li><li  class = 'S5'><span>High voltage state</span></li><li  class = 'S5'><span>Low voltage state</span></li><li  class = 'S5'><span>Disable action</span></li></ul><h3  class = 'S3'><span>Enable one-shot trip-zone (TZx)</span></h3><div  class = 'S1'><span>This parameter enables the trip zone signal selected(TZ1-TZ6) in one-shot mode. In this mode, when trip event is active, the trip zone module performs the corresponding action on EPWMA/EPWMB output immediately and latches the condition.</span></div><div  class = 'S1'><span style=' font-weight: bold;'>Note:</span><span> In one-shot mode if a trip occurs then the EPWM will continue to remain in the tripped state unless the Trip Zone flags for one-shot mode is cleares. User will have to consider this for their application if they want to clear the flag or not.</span></div><h3  class = 'S3'><span>Enable one-shot digital compare A event 1/ digital compare B event 1</span></h3><div  class = 'S1'><span>Select these parameters to enable to enable the digital compare event signal as one shot trip source for event 1. In this mode, if digital compare A or digital compare B event 1 is active, the trip zone module performs the corresponding action on EPWMA/EPWMB output immediately and latches the condition</span></div><h3  class = 'S3'><span>Enable cyclic trip zone</span></h3><div  class = 'S1'><span>Enables corresponding trip-zone signals in cycle-by-cycle mode. In cases where the trip event is active, the trip zone module performs the corresponding action in EPWM A/EPWM B output module and latches the condition. However in cycle-by-cycle mode, the trip zone module will automatically clear the output when the counter reaches zero </span></div><h3  class = 'S3'><span>Enable cyclic digital compare A event 2 / digital compare B event 2</span></h3><div  class = 'S1'><span>Enables corresponding event signal as cyclic trip source for event 2. In this mode, if digital compare A or digital compare B event 2 is active, the Trip Zone module performs the corresponding action on EPWMA/EPWMB output immediately and latches the condition. In cycle-by-cycle mode, the trip zone module automatically clears condition when the ePWM counter reaches zero</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>CBC Latch Clear Signal</span></h3><div  class = 'S1'><span>This parameter sets the Trip Zone CBC pulse clear event which automatically clears the Cycle by Cycle latch. Valid values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Clear CBC pulse when counter equals zero</span></li><li  class = 'S5'><span>Clear CBC when counter equals period</span></li><li  class = 'S5'><span>Clear CBC when counter equals zero or period</span></li></ul><h3  class = 'S3'><span>Enable trip-zone one-shot interrupt</span></h3><div  class = 'S1'><span>Configuring this parameter will generate an interrupt when any of the enabled one shot(OST) triggering events occur.</span></div><h3  class = 'S3'><span>Enable Trip-zone Cycle-by-Cycle interrupt</span></h3><div  class = 'S1'><span>Configuring this parameter generates an interrupt when any of the enabled cyclic or cycle-by-cycle triggering event occurs</span></div><h3  class = 'S3'><span>Digital comparator output A event 1 interrupt enable / Digital comparator output A event 2 interrupt enable / Digital comparator output B event 1 interrupt enable / Digital comparator output B event 2 interrupt enable</span></h3><div  class = 'S1'><span>Generates an interrupt when Digital Comparator Output A or Digital Comparator Output B for event 1 or 2 occurs</span></div><h2  class = 'S2'><span>Digital Compare</span></h2><h3  class = 'S3'><span>Source for digital compare A high signal / Source for digital compare B high signal</span></h3><div  class = 'S1'><span>This parameter is used to choose a trip zone signal (Trip 1 - Trip 15) to generate high logic value for the Digital Compare A/B high signal. </span></div><h3  class = 'S3'><span>Source for digital compare A low signal /  Source for digital compare B low signal</span></h3><div  class = 'S1'><span>This parameter is used to choose a trip zone signal (Trip 1 - Trip 15) to generate high logic value for the Digital Compare A/B low signal.</span></div><h3  class = 'S3'><span>Digital compare output A event selection / Digital compare output B event selection</span></h3><div  class = 'S1'><span>Select the signals that generate Digital compare events - Digital compare A event 1, Digital compare B event 1, Digital compare A event 2, Digital compare B event 2. Based on the source that is selected for the signals, the event can be triggered.</span></div><h3  class = 'S3'><span>Digital compare A event synch mode / Digital compare B event synch mode</span></h3><div  class = 'S1'><span>Select the sync mode for the digital compare module event signals, which will determine if the digital compare input signal is synced with the EPWM module time base clock or not.</span></div><h3  class = 'S3'><span>Digital compare A event signal source / Digital compare B event signal source</span></h3><div  class = 'S1'><span>Select the signal source for digital compare (A/B) event (1/2) to be filtered or unfilterd. If the signal source is unfiltered then the input signal will be (DCxEVTx)/2.If the signal source is filtered then the input will be DCEVTFILT.</span></div><h3  class = 'S3'><span>Digital compare A event cycle-by-cycle latch / Digital compare B event cycle-by-cycle latch</span></h3><div  class = 'S1'><span>This parameter is used to diable or enable digital compare cycle-by-cycle latch</span></div><h3  class = 'S3'><span>Event to clear digital compare A event CBC latch / Event to clear digital compare B event CBC latch</span></h3><div  class = 'S1'><span>This parameter is used to specify the event that will clear digital compare CBC latch:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Clear CBC latch when counter equals zero</span></li><li  class = 'S5'><span>Clear CBC latch when counter equals period</span></li><li  class = 'S5'><span>Clear CBC latch when counter equals zero or period</span></li></ul><h3  class = 'S3'><span>DC filter input event source</span></h3><div  class = 'S1'><span>Select the source for DC filter signal :</span></div><ul  class = 'S4'><li  class = 'S5'><span>DC filter signal source is DCAEVT1</span></li><li  class = 'S5'><span>DC filter signal source is DCAEVT2</span></li><li  class = 'S5'><span>DC filter signal source is DCBEVT1</span></li><li  class = 'S5'><span>DC filter signal source is DCBEVT2</span></li></ul><h3  class = 'S3'><span>Use blanking window</span></h3><div  class = 'S1'><span>This parameter enables the usage of a blanking window to blank the DCEVTFILT signal</span></div><h3  class = 'S3'><span>Blanking window start event</span></h3><div  class = 'S1'><span>Select the event source that starts the blanking window counter and resets the counter :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Time base counter equals zero</span></li><li  class = 'S5'><span>Time base counter equlas period</span></li><li  class = 'S5'><span>Time base counter equals zero or period</span></li><li  class = 'S5'><span>Time base counter equals mixed event</span></li></ul><h3  class = 'S3'><span>Blanking window offset</span></h3><div  class = 'S1'><span>This will set the offset of the blanking window</span></div><h3  class = 'S3'><span>Blanking window length</span></h3><div  class = 'S1'><span>This will set the lengh of the blanking window</span></div><h3  class = 'S3'><span>Enable Counter Capture</span></h3><div  class = 'S1'><span>This will enable the digital compare counter capture that will capture the time base counter value at the selected event.</span></div><h3  class = 'S3'><span>Enable usage of edge filter</span></h3><div  class = 'S1'><span>Enable the edge filter whose output is used by DC filter signal.</span></div><h3  class = 'S3'><span>Edge filter mode</span></h3><div  class = 'S1'><span>This parameter sets the digital compare event edge filter mode :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Digital compare edge filter low</span></li><li  class = 'S5'><span>Digital compare edge filter high</span></li><li  class = 'S5'><span>Digital compare edge filter both</span></li></ul><h3  class = 'S3'><span>Edge count to generate event</span></h3><div  class = 'S1'><span>Sets the number of edges detected by the digital compare evnt edge filter to generate an event</span></div><ul  class = 'S4'><li  class = 'S5'><span>No edge is required to generate an event</span></li><li  class = 'S5'><span>1 - 7 edges are required to generate an event</span></li></ul><h3  class = 'S3'><span>Enable edge filter valley capture</span></h3><div  class = 'S1'><span>This parameter will enable the valley capture feature This feature allows the signal selected for valley capturing to reset the edge filter counter</span></div><h3  class = 'S3'><span>Trigger event for edge filter valley capture signal</span></h3><div  class = 'S1'><span>Sets the signal source for valley capture and edge filter counter reset :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Valley capture triggered by software</span></li><li  class = 'S5'><span>Valley capture triggered when counter is equal to zero</span></li><li  class = 'S5'><span>Valley capture triggered when counter is equal to period</span></li><li  class = 'S5'><span>Valley capture triggered when counter is equal to zero or period</span></li><li  class = 'S5'><span>Valley capture triggered by Digital Compare A event 1</span></li><li  class = 'S5'><span>Valley capture triggered by Digital Compare B event 1</span></li><li  class = 'S5'><span>Valley capture triggered by Digital Compare A event 2</span></li><li  class = 'S5'><span>Valley capture triggered by Digital Compare B event 2</span></li></ul><h3  class = 'S3'><span>Set edge count for start valley capture logic</span></h3><div  class = 'S1'><span>The number of trigger events required to start the valley capture count</span></div><h3  class = 'S3'><span>Set edge count for stop valley capture logic</span></h3><div  class = 'S1'><span>The number of trigger events required to stop the valley capture count</span></div><h3  class = 'S3'><span>Enable delayed output of edge filter</span></h3><div  class = 'S1'><span>This will enable a selected amount of delay in the output of edge filter</span></div><h3  class = 'S3'><span>Set software valley delay value</span></h3><div  class = 'S1'><span>This will set the softwae delay value. This parameter is used along with the valley delay divider to set the HWDELVAL</span></div><h3  class = 'S3'><span>Set valley delay divider</span></h3><div  class = 'S1'><span>This parameter is used to set the valley delay divider value, which is used along with software valley delay value to set hardware delay value</span></div><h2  class = 'S2'><span>Deadband</span></h2><h3  class = 'S3'><span>Rising edge delay input</span></h3><div  class = 'S1'><span>Select the source for deadband rising edge delay :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Input signal is ePWMA</span></li><li  class = 'S5'><span>Input signal is ePWMB</span></li></ul><h3  class = 'S3'><span>Falling edge delay input</span></h3><div  class = 'S1'><span>Select the source for deadband falling edge delay :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Input signal is ePWMB</span></li><li  class = 'S5'><span>Input signal is ePWMB</span></li></ul><h3  class = 'S3'><span>Rising edge delay polarity</span></h3><div  class = 'S1'><span>This will determine if the rising edge delay should be inverted or not.</span></div><h3  class = 'S3'><span>Falling edge delay polarity</span></h3><div  class = 'S1'><span>This will determine if the falling edge delay should be inverted or not.</span></div><h3  class = 'S3'><span>Dead band counter clock rate</span></h3><div  class = 'S1'><span>Specify the rate at which the deadband counter clock runs :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Deadband counter clock runs at TBCLK rate</span></li><li  class = 'S5'><span>Deadband counter clock runs at 2 * TBCLK rate</span></li></ul><h3  class = 'S3'><span>Enable rising edge delay</span></h3><div  class = 'S1'><span>Enable dead band rising edge delay by choosing it as a source for A path</span></div><h3  class = 'S3'><span>Rising edge delay value</span></h3><div  class = 'S1'><span>Specify deadband rising edge delay value</span></div><h3  class = 'S3'><span>Enable falling edge delay</span></h3><div  class = 'S1'><span>Enable deadband falling edge delay by choosing it as a source for B path</span></div><h3  class = 'S3'><span>Falling edge delay value</span></h3><div  class = 'S1'><span>Specify deadband falling edge delay value</span></div><h3  class = 'S3'><span>Enable deadband control shadow mode</span></h3><div  class = 'S1'><span>Enable shadowing of the Dead band control register</span></div><h3  class = 'S3'><span>Deadband control shadow load event</span></h3><div  class = 'S1'><span>Specify the shadow to active load event for dead band control register :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load when counter equals zero</span></li><li  class = 'S5'><span>Load when counter equals period</span></li><li  class = 'S5'><span>Load when counter equals zero or period</span></li><li  class = 'S5'><span>Freeze shadow to active load</span></li></ul><h3  class = 'S3'><span>Enable RED shadow mode</span></h3><div  class = 'S1'><span>Enable shadowing of the rising edge delay register</span></div><h3  class = 'S3'><span>RED shadow load event</span></h3><div  class = 'S1'><span>Specify the shadow to active load event for the rising edge delay register :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load when counter equals zero</span></li><li  class = 'S5'><span>Load when counter equals period</span></li><li  class = 'S5'><span>Load when counter equals zero or period</span></li><li  class = 'S5'><span>Freeze shadow to active load</span></li></ul><h3  class = 'S3'><span>Enable FED shadow mode</span></h3><div  class = 'S1'><span>Enable shadowing of the falling edge delay register</span></div><h3  class = 'S3'><span>FED shadow load event</span></h3><div  class = 'S1'><span>Specify the shadow to active load event for the falling edge delay register :</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load when counter equals zero</span></li><li  class = 'S5'><span>Load when counter equals period</span></li><li  class = 'S5'><span>Load when counter equals zero or period</span></li><li  class = 'S5'><span>Freeze shadow to active load</span></li></ul><h2  class = 'S2'><span>Chopper</span></h2><h3  class = 'S3'><span>Use Chopper</span></h3><div  class = 'S1'><span>Check to configure the chopper submodule</span></div><h3  class = 'S3'><span>Chopper Duty Cycle</span></h3><div  class = 'S1'><span>Specify the duty cycle of the chopper submodule, which is the duty cycles of the second and subsequent pulses. The suty cycles values are varied in steps of 1/8 (12.5%)</span></div><h3  class = 'S3'><span>Chopper Frequency</span></h3><div  class = 'S1'><span>This will set the prescaler value taht will set the frequency of the chopper clock.The system clock speed is divided by this value for chopper clock frequency, and this integer value ranges between 1 to 8.</span></div><h3  class = 'S3'><span>Chopper First Pulse Width</span></h3><div  class = 'S1'><span>This parameter sets the width of the first pulse, and this value ranges between 1 to 16.</span></div><h2  class = 'S2'><span>Event Trigger</span></h2><h3  class = 'S3'><span>Enable EPWM interrupt</span></h3><div  class = 'S1'><span>Select this check box, to generate ePWM interrupts based on different events.</span></div><h3  class = 'S3'><span>Event for interrupt generation</span></h3><div  class = 'S1'><span>Select the events that must be configured to generate an EPWM interrupt:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Time-base counter equal to zero</span></li><li  class = 'S5'><span>Time-base counter equal to period</span></li><li  class = 'S5'><span>Time-base counter based on mixed-events</span></li><li  class = 'S5'><span>Time-base counter equal to CMPA when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPB when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPC when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPD when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPA when timer is decrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPB when timer is decrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPC when timer is decrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPD when timer is decrementing</span></li></ul><h3  class = 'S3'><span>Event count to generate interrupt</span></h3><div  class = 'S1'><span>This will specify the number of events that has to occur before an interrupt is issued</span></div><h3  class = 'S3'><span>Enable interrupt event count initial value</span></h3><div  class = 'S1'><span>This parameter allows the ePWM interrupt count to be pre-interrupt loaded with a count value after a SYNC or software source</span></div><h3  class = 'S3'><span>Initial value for event counter</span></h3><div  class = 'S1'><span>This is used tp specify the initial value of the interrupt counter that needs to be loaded. We can initialize event counter with a value ranging from 0 - 15</span></div><h3  class = 'S3'><span>Enable ADC start of conversion for module A / Enable ADC start of conversion for module B</span></h3><div  class = 'S1'><span>This will enable ADC start of conversion for module A/B based on a selected event</span></div><h3  class = 'S3'><span>Start of conversion for module A event selection / Start of conversion for module B event selection</span></h3><div  class = 'S1'><span>This parameter is used to select an event which will trigger start of conversion in ADC </span></div><ul  class = 'S4'><li  class = 'S5'><span>Event is based on DCxEVT1</span></li><li  class = 'S5'><span>Time-base counter equal to zero</span></li><li  class = 'S5'><span>Time-base counter equal to period</span></li><li  class = 'S5'><span>Time-base counter based on mixed-events</span></li><li  class = 'S5'><span>Time-base counter equal to CMPA when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPB when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPC when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPD when timer is incrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPA when timer is decrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPB when timer is decrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPC when timer is decrementing</span></li><li  class = 'S5'><span>Time-base counter equal to CMPD when timer is decrementing</span></li></ul><h3  class = 'S3'><span>Number of event for start of conversion A to be generated / Numer of event for start of conversion B to be generated</span></h3><div  class = 'S1'><span>Specify the number of events that have to occur before SOCA / SOCB is triggered. The event count ranges from 0-15</span></div><h3  class = 'S3'><span>Enable start of conversion A event count init / Enable start of conversion B event count init</span></h3><div  class = 'S1'><span>This parameter allows the ePWM SOC trigger interrupt counter to be pre-interrupt loaded with a count value after a SYNC or software source</span></div><h3  class = 'S3'><span>Start of conversion A event count initial value / Start of conversion B event count initial value</span></h3><div  class = 'S1'><span>This parameter allows the ePWM SOC trigger interrupt counter to be pre-interrupt loaded with a count value after a SYNC or software source</span></div><h2  class = 'S2'><span>HRPWM</span></h2><h3  class = 'S3'><span>Enable high resolution pulse width modulator support</span></h3><div  class = 'S1'><span>Slecting this parameter will enable High resolution pulse width modulation support</span></div><h3  class = 'S3'><span>Enable SFO</span></h3><div  class = 'S1'><span>Enable Scale Factor OPtimization Library</span></div><h3  class = 'S3'><span>MEP Scale Factor</span></h3><div  class = 'S1'><span>Speicfy the MEP step factor to be used for SFO</span></div><h3  class = 'S3'><span>HRPWM control mode on ePWMxA / ePWMxB</span></h3><div  class = 'S1'><span>This parameter selects which register controls the Micro Edge Positioner (MEP) step size. The HRPWM contorl mode option configures the CTLMODE control bits</span></div><div  class = 'S1'><span>Duty Control Mode : Use the extension register for HRPWM Duty (CMPAHR/CMPBHR) or the extension register for HRPWM period (TBPRDHR) to control MEP edge positoning</span></div><div  class = 'S1'><span>Phase Control Mode : Uses the time base phase high resolution register (TBPHSHR) to control the MEP edge positioning</span></div><h3  class = 'S3'><span>HRPWM phase value</span></h3><div  class = 'S1'><span>This parameter is used to specify the high resolution phase value</span></div><h3  class = 'S3'><span>Enable high resolution phase load</span></h3><div  class = 'S1'><span>Enabling high resolution phase load</span></div><h3  class = 'S3'><span>HRPWM edge control mode on ePWMxA / HRPWM edge control mode on ePWMxB</span></h3><div  class = 'S1'><span>The duty control mode allows decimal values to be accepted for Compare A/ Compare B values of the module. The extension register for he HRPWM compare A(CMPAHR) provides an 8-bit representation of the deimal part of the compare value. The edge mode parameter here selects the edge of the PWM that is contorlled by the MEP logic:</span></div><ul  class = 'S4'><li  class = 'S5'><span>HRPWM is disabled</span></li><li  class = 'S5'><span>MEP controls rising edge</span></li><li  class = 'S5'><span>MEP controls falling edge</span></li><li  class = 'S5'><span>MEP controls both rising and falling edge</span></li></ul><h3  class = 'S3'><span>High resolution CMPA / High resolution CMPB</span></h3><div  class = 'S1'><span>This will specify the Counter Compare A hardware extension / Counter Compare B hardware extension</span></div><h3  class = 'S3'><span>CMPAHR shadow to active load event / CMPBHR shadow to active load event</span></h3><div  class = 'S1'><span>This is used to specify the event that loads CMPAHR shadow value into the active register:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load when counter equals zero</span></li><li  class = 'S5'><span>Load when counter equals period</span></li><li  class = 'S5'><span>Load when counter equals zero or period</span></li></ul><h3  class = 'S3'><span>High resolution period enable</span></h3><div  class = 'S1'><span>This extension enables the hardware extension of the period register</span></div><h3  class = 'S3'><span>High resolution period</span></h3><div  class = 'S1'><span>Specify the time base period high resolution value</span></div><h3  class = 'S3'><span>Deadband edge mode</span></h3><div  class = 'S1'><span>Select the edge or edges of the PWM that are controlled by MEP logic</span></div><h3  class = 'S3'><span>High resolution rising edge delay value / High resolution falliing edge delay value</span></h3><div  class = 'S1'><span>This parameter is used to specify the hardware extension for deadband rising edge delay/deadband falling edge delay</span></div><h3  class = 'S3'><span>Event for shadow to active load for DBREDHR / Event for shadow to active load for DBFEDHR</span></h3><div  class = 'S1'><span>Selects the events that loads the DBREDHR/DBFEDHR value into active register:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load when counter equals zero</span></li><li  class = 'S5'><span>Load when counter equals period</span></li><li  class = 'S5'><span>Load when counter equals zero or period</span></li></ul><h3  class = 'S3'><span>Swap A and B outputs</span></h3><div  class = 'S1'><span>Enable the swaping of A and B outputs</span></div><h3  class = 'S3'><span>EPWMxB output select</span></h3><div  class = 'S1'><span>Select which signal is output on the EPWMxB channel</span></div><ul  class = 'S4'><li  class = 'S5'><span>ePWMxB output is normal</span></li><li  class = 'S5'><span>ePWMxB output is inverted</span></li></ul><h2  class = 'S2'><span>XCMP</span></h2><div  class = 'S1'><span>Enable EPWM XCMP Mode</span></div><div  class = 'S1'><span>This parameter enables EPWM XCMP mode</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Splits EPWM XCMP Registers</span></h3><div  class = 'S1'><span>This parameter enables EPWM XCMP split, thereby splitting 8 xcmp registers between CMPA and CMPB equally</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>Allocate EPWM XCMP Registers to CMPA/CMPB</span></h3><div  class = 'S1'><span>This allocates a set of xcmp registers to CMPA/CMPB : </span></div><ul  class = 'S4'><li  class = 'S5'><span>Allocate 0 XCMP registers to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1 register to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP2 registers to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP3 register to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP4 registers to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP5 register to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP6 registers to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP7 register to CMPA/CMPB </span></li><li  class = 'S5'><span>Allocate XCMP1- XCMP8 register to CMPA/CMPB</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>XMIN Active</span></h3><div  class = 'S1'><span>This parameter writes value to XMIN register</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>XMAX Active</span></h3><div  class = 'S1'><span>This parameter writes value to XMAX register</span></div><h3  class = 'S3'><span style=' font-weight: bold;'>XTbPrd Active</span><span style=' font-weight: bold;'>XCMPA/XCMPB Action Qualifier</span></h3><div  class = 'S1'><span>This parameter sets up the action qualifier output on ePWMA or ePWMB depending on the value of epwmOutput, to a value specified by output based on the input events - specified by event:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Time base counter equals XCMP1 </span></li><li  class = 'S5'><span>Time base counter equals XCMP2 </span></li><li  class = 'S5'><span>Time base counter equals XCMP3 </span></li><li  class = 'S5'><span>Time base counter equals XCMP4 </span></li><li  class = 'S5'><span>Time base counter equals XCMP5 </span></li><li  class = 'S5'><span>Time base counter equals XCMP6 </span></li><li  class = 'S5'><span>Time base counter equals XCMP7 </span></li><li  class = 'S5'><span>Time base counter equals XCMP8</span></li></ul><div  class = 'S1'><span>Outputs that can be configured:</span></div><ul  class = 'S4'><li  class = 'S5'><span>No change in the output pins</span></li><li  class = 'S5'><span>Set output pins to low</span></li><li  class = 'S5'><span>Set output pins to High</span></li><li  class = 'S5'><span>Toggle the output pins</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>Load Mode</span></h3><div  class = 'S1'><span>This parameter enables xcmp load, and sets the configured load mode:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Load mode is load once</span></li><li  class = 'S5'><span>Load mode is load multiple time</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>Shadow Level</span></h3><div  class = 'S1'><span>This parameter sets the shadow register level allocation, allowing user to select XCMP shadow register level. Valide values are:</span></div><ul  class = 'S4'><li  class = 'S5'><span> Only Active register is available </span></li><li  class = 'S5'><span> SHDW1 and Active registers are available </span></li><li  class = 'S5'><span> SHDW2, SHDW1 and Active registers are available </span></li><li  class = 'S5'><span> SHDW3, SHDW2, SHDW1 and Active registers are available</span></li></ul><h3  class = 'S3'><span style=' font-weight: bold;'>Shadow register set load once</span></h3><div  class = 'S1'><span>This parameter selects which shadow register set will be in use:</span></div><ul  class = 'S4'><li  class = 'S5'><span>Do not load any shadow register set</span></li><li  class = 'S5'><span>Load shadow register set 1</span></li><li  class = 'S5'><span>Load shadow register set 2</span></li><li  class = 'S5'><span>Load shadow register set 3</span></li></ul><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% EPWM
+% Enhanced Pulse Width Modulator (EPWM)
+% 
+% 
+% Description
+% This block configures the Enhanced Pulse Width Modulator(EPWM) to generate 
+% PWM waveforms. There are in a total of 32 EPWM modules supported by AM263x, 
+% and each of the EPWM module generates two PWM signals ePWMA and ePWMB
+%% Parameters
+%% General
+% Module
+% This parameter specifies which EPWM module to be used, the ePWM module represents 
+% one complete PWM channel composing of two PWM outputs: EPWMxA and EPWMxB. In 
+% total the device supports 32 ePWM modules
+% ePWMLink
+% This parameter specifies simultaneous writes to the current ePWM module Period 
+% register. Select an aPWM module to which you want to link the current ePWM module 
+% for timer period. When this is done, the time period value in the linked ePWM 
+% module sets the value of Timer period parameter in the current module.
+% Timer period
+% This parameter indicates period of ePWM counter wave
+% Timer Period Units
+% Specify the units of the Timer period pRmeter to either be in Clock cycles 
+% or Seconds.
+% Specify Timer Period
+% This will configure the source of Timer period to be input either through 
+% the Display Box or Input Port. On selection of Input Port, a input port that 
+% will take in value for Timer Period gets created.
+% Set EPWM period load mode
+% Specifies period load mode for Time Base submodule, this will be selected 
+% between to either be immediate load or using shadow register.
+% Set EPWM period load event 
+% This parameter configures the event at which the time base period value gets 
+% loaded from Shadow register to Active register. The values are:
+%% 
+% * Shadow to Active load when counter reaches zero
+% * Shadow to Active load when counter reaches zero and sync occurs
+% * Shadow to Active load when sync occurs
+% *Emulation Mode*
+% Sets the emulation behaviours of the time base counter. Values are:
+%% 
+% * Stop after next timebase counter - Stop after next Time Base counter increment 
+% or decrement.
+% * Stop when counter completes whole cycle
+% * Free run
+% Time base clock prescaler divider
+% The time base clock precsaler divide is used to configure the Time-base clock 
+% speed (TBCLK) of the configured ePWM module. Calculate TBCLK using the equation:
+% 
+% TBCLK in Hz = PWM clock in Hz/(HSPCLKDIV * CLKDIV)
+% 
+% TBCLK in seconds = 1/TBCLK in Hz = 1/100 MHz = 0.01 microseconds
+% 
+% The choices for Time base clock Prescaler Divider are : 1, 2, 4, 8. 16. 32. 
+% 64. 128
+% High Speed time base clock prescaler divider
+% The high speed time base clock prescaler divider is used to configure the 
+% Time-base clock speed (TBCLK) of the configured ePWM module. Calculate TBCLK 
+% using the equation:
+% 
+% TBCLK in Hz = PWM clock in Hz/(HSPCLKDIV * CLKDIV)
+% 
+% TBCLK in seconds = 1/TBCLK in Hz = 1/100 MHz = 0.01 microseconds
+% 
+% The choices for High Speed Time Base Clock Prescaler Divider are : 1, 2, 4, 
+% 6, 8, 10, 12, 14
+% Counter Mode
+% This parameter specifies the mode of the counter value for the Time Base Counter 
+% submodule to either be Up, Down, Up-Down
+% Counter value
+% Specification of the initial counter value for the time base counter submodule
+% *Enable phase shift load*
+% Enables loading of phase shift  when the appropriate sync event occurs.
+% *Phase value*
+% Specify the value by which the epwm output should be phase shifted when sync 
+% event occurs.
+% Set sync in source
+% This will set the sync in source for the Time Base counter submodule, which 
+% will apply the phase offset value for the configured ePWM module. The valid 
+% values are:
+%% 
+% * Disable sync-in
+% * EPWM sync-out signal
+% * ECAP sync-out signal
+% * FSIRX trigger signal
+% * Input XBAR Out signal
+% *EPWM event specification for sync out pulse*
+% This parameter enables sync out pulse source generation based on specific 
+% events:
+%% 
+% * Software force generated epwm sync-out pulse
+% * Counter zero event generates epwm sync-out pulse
+% * Counter equals to CMPB generates sync-out
+% * Counter equals to CMPC generates sync-out
+% * Counter equals to CMPD generates sync-out
+% * DCA event1 sync signal generates sync-out
+% * DCB event1 sync signal generates sync-out
+% One shot sync out trigger
+% Determines the One-Shot sync out trigger for the Time Base Counter submodule 
+% to be selected between One Shot Sync or One Shot Reload
+%% Counter Compare
+% ePWM Link CMPx
+% This will perform simultaneous writes to the current ePWM module compare registers, 
+% for thisa ePWM module needs to be selected to link the current ePWM module. 
+% When we link the counter value of an ePWM module with another, the compare value 
+% of the linked ePWM module is used in current module. Here x correponds to A, 
+% B, C or D.
+% Specify CMPx Via
+% Specify the source of CMPA/CMPB/CMPC/CMPD values to be input through either 
+% Dialog Box or Input Port. If the compare values are to be specified through 
+% Input Port, then a input port gets enabled to the block.
+% CMPx Value
+% This parameter is used to specify the initial pulse width of CMPA/CMPB/CMPC 
+% or CMPD module
+% Counter CMPx Shadow Load Event
+% This will specify the event at which compare value will get loaded from shadow 
+% register to active register. The valid values are:
+%% 
+% * Load when counter equals zero
+% * Load when counter equals period
+% * Load when counter equals zero or period
+% * Freeze shadow to active load
+% * Load on sync or when counter equals zero
+% * Load on sync or when counter equals period
+% * Load on sync or when counter equals zero or period
+% * Load on sync only
+%% Action Qualifier
+% *Enable Continuous Software Force Global Load*
+% This function enables the EPWM_GL_REGISTER_AQCSFRC(Action qualifier software 
+% force register) to be globally loaded.
+% Continuous Software Force Shadow Mode
+% This parameter sets up Action Qualifier Continuous Software Force Load mode. 
+% The configurable inputs are:
+%% 
+% * Shadow mode load when counter equals zero
+% * Shadow mode load when counter equals period
+% * Shadow mode load when counter equals zero or period
+% * Immediate mode only
+% Tx Trigger Source
+% This parameter sets up Action qualifier trigger source for event T1/T2. The 
+% configurable values are:
+%% 
+% * Digital compare event A1
+% * Digital compare event A2
+% * Digital compare event B1
+% * Digital compare event B2
+% *ePWMX Global Load Enable*
+% This function enables the EPWM_GL_REGISTER_AQCTLA_AQCTLA2(Action qualifier 
+% A register),  EPWM_GL_REGISTER_AQCTLB_AQCTLB2(Action qualifier B register) to 
+% be globally loaded.
+% ePWMX Shadow Load Event 
+% This sets up the action qualifier continuous software force load mode. Valid 
+% values for the mode are:
+%% 
+% * Shadow mode load when counter equals zero
+% * Shadow mode load when counter equals period
+% * Shadow mode load when counter equals zero or period
+% * Immediate mode only
+% ePWMX One Time Software Force Action
+% This will setup the one-time software forced action qualifier output on ePWMA 
+% or ePWMB output pin. The valid values for this are:
+%% 
+% * No change in output pins
+% * Set output pins to low
+% * Set output pins to high
+% * Toggle output pins
+% ePWMX Continuous SW Force Action
+% Configures a continuous software forced action qualifier output on ePWMA or 
+% ePWMB. Valid output values are:
+%% 
+% * Software forcing disabled
+% * Set output pins to low
+% * Set output pins to high
+% ePWMX Action when (Counter = Zero, Counter = Period, Counter = CMPA on up-count, Counter = CMPA on down-count, Counter = CMPB on up-count, Counter = CMPB on down-count, T1 event on count up. T1 event on count down, T2 event on count up, T2 event on count down)
+% This parameter determines the outputs on ePWMA and ePWMB of the action qualifier 
+% submodule. This will determine the various action type taken when ceratin events 
+% occur, this in turn will switch the output waveforms of ePWMA and ePWMB output 
+% signals. The actions on the output pins include:
+%% 
+% * No change in output pins
+% * Set output pins to low
+% * Set output pins to high
+% * Toggle output pins
+%% Trip Zone
+% *Use Advanced EPWM trip zone actions*
+% This parameter enables the advanced actions of the Trip Zone events. The advanced 
+% features combine the trip zone events with the direction of the counter.
+% TZA Event, TZB Event, DCAEVT1 Event, DCAEVT2 Event, DCBEVT1 Event, DCBEVT2 Event
+% This parameter determines the Trip Zone Action to be taken when a Trip Zone 
+% event occurs
+% 
+% Trip Zone Events:
+%% 
+% * Digital Compare B event 1
+% * Digital compare B event 2
+% * Digital compare A event 2
+% * Digital compare A event 2
+% * TZ1-TZ6, DCAEVT2, DCAEVT1, DCBEVT2, DCBEVT1
+%% 
+% Trip Zone Action:
+%% 
+% * High impedance output
+% * High voltage state
+% * Low voltage state
+% * Disable action
+% Enable one-shot trip-zone (TZx)
+% This parameter enables the trip zone signal selected(TZ1-TZ6) in one-shot 
+% mode. In this mode, when trip event is active, the trip zone module performs 
+% the corresponding action on EPWMA/EPWMB output immediately and latches the condition.
+% 
+% *Note:* In one-shot mode if a trip occurs then the EPWM will continue to remain 
+% in the tripped state unless the Trip Zone flags for one-shot mode is cleares. 
+% User will have to consider this for their application if they want to clear 
+% the flag or not.
+% Enable one-shot digital compare A event 1/ digital compare B event 1
+% Select these parameters to enable to enable the digital compare event signal 
+% as one shot trip source for event 1. In this mode, if digital compare A or digital 
+% compare B event 1 is active, the trip zone module performs the corresponding 
+% action on EPWMA/EPWMB output immediately and latches the condition
+% Enable cyclic trip zone
+% Enables corresponding trip-zone signals in cycle-by-cycle mode. In cases where 
+% the trip event is active, the trip zone module performs the corresponding action 
+% in EPWM A/EPWM B output module and latches the condition. However in cycle-by-cycle 
+% mode, the trip zone module will automatically clear the output when the counter 
+% reaches zero 
+% Enable cyclic digital compare A event 2 / digital compare B event 2
+% Enables corresponding event signal as cyclic trip source for event 2. In this 
+% mode, if digital compare A or digital compare B event 2 is active, the Trip 
+% Zone module performs the corresponding action on EPWMA/EPWMB output immediately 
+% and latches the condition. In cycle-by-cycle mode, the trip zone module automatically 
+% clears condition when the ePWM counter reaches zero
+% *CBC Latch Clear Signal*
+% This parameter sets the Trip Zone CBC pulse clear event which automatically 
+% clears the Cycle by Cycle latch. Valid values are:
+%% 
+% * Clear CBC pulse when counter equals zero
+% * Clear CBC when counter equals period
+% * Clear CBC when counter equals zero or period
+% Enable trip-zone one-shot interrupt
+% Configuring this parameter will generate an interrupt when any of the enabled 
+% one shot(OST) triggering events occur.
+% Enable Trip-zone Cycle-by-Cycle interrupt
+% Configuring this parameter generates an interrupt when any of the enabled 
+% cyclic or cycle-by-cycle triggering event occurs
+% Digital comparator output A event 1 interrupt enable / Digital comparator output A event 2 interrupt enable / Digital comparator output B event 1 interrupt enable / Digital comparator output B event 2 interrupt enable
+% Generates an interrupt when Digital Comparator Output A or Digital Comparator 
+% Output B for event 1 or 2 occurs
+%% Digital Compare
+% Source for digital compare A high signal / Source for digital compare B high signal
+% This parameter is used to choose a trip zone signal (Trip 1 - Trip 15) to 
+% generate high logic value for the Digital Compare A/B high signal. 
+% Source for digital compare A low signal /  Source for digital compare B low signal
+% This parameter is used to choose a trip zone signal (Trip 1 - Trip 15) to 
+% generate high logic value for the Digital Compare A/B low signal.
+% Digital compare output A event selection / Digital compare output B event selection
+% Select the signals that generate Digital compare events - Digital compare 
+% A event 1, Digital compare B event 1, Digital compare A event 2, Digital compare 
+% B event 2. Based on the source that is selected for the signals, the event can 
+% be triggered.
+% Digital compare A event synch mode / Digital compare B event synch mode
+% Select the sync mode for the digital compare module event signals, which will 
+% determine if the digital compare input signal is synced with the EPWM module 
+% time base clock or not.
+% Digital compare A event signal source / Digital compare B event signal source
+% Select the signal source for digital compare (A/B) event (1/2) to be filtered 
+% or unfilterd. If the signal source is unfiltered then the input signal will 
+% be (DCxEVTx)/2.If the signal source is filtered then the input will be DCEVTFILT.
+% Digital compare A event cycle-by-cycle latch / Digital compare B event cycle-by-cycle latch
+% This parameter is used to diable or enable digital compare cycle-by-cycle 
+% latch
+% Event to clear digital compare A event CBC latch / Event to clear digital compare B event CBC latch
+% This parameter is used to specify the event that will clear digital compare 
+% CBC latch:
+%% 
+% * Clear CBC latch when counter equals zero
+% * Clear CBC latch when counter equals period
+% * Clear CBC latch when counter equals zero or period
+% DC filter input event source
+% Select the source for DC filter signal :
+%% 
+% * DC filter signal source is DCAEVT1
+% * DC filter signal source is DCAEVT2
+% * DC filter signal source is DCBEVT1
+% * DC filter signal source is DCBEVT2
+% Use blanking window
+% This parameter enables the usage of a blanking window to blank the DCEVTFILT 
+% signal
+% Blanking window start event
+% Select the event source that starts the blanking window counter and resets 
+% the counter :
+%% 
+% * Time base counter equals zero
+% * Time base counter equlas period
+% * Time base counter equals zero or period
+% * Time base counter equals mixed event
+% Blanking window offset
+% This will set the offset of the blanking window
+% Blanking window length
+% This will set the lengh of the blanking window
+% Enable Counter Capture
+% This will enable the digital compare counter capture that will capture the 
+% time base counter value at the selected event.
+% Enable usage of edge filter
+% Enable the edge filter whose output is used by DC filter signal.
+% Edge filter mode
+% This parameter sets the digital compare event edge filter mode :
+%% 
+% * Digital compare edge filter low
+% * Digital compare edge filter high
+% * Digital compare edge filter both
+% Edge count to generate event
+% Sets the number of edges detected by the digital compare evnt edge filter 
+% to generate an event
+%% 
+% * No edge is required to generate an event
+% * 1 - 7 edges are required to generate an event
+% Enable edge filter valley capture
+% This parameter will enable the valley capture feature This feature allows 
+% the signal selected for valley capturing to reset the edge filter counter
+% Trigger event for edge filter valley capture signal
+% Sets the signal source for valley capture and edge filter counter reset :
+%% 
+% * Valley capture triggered by software
+% * Valley capture triggered when counter is equal to zero
+% * Valley capture triggered when counter is equal to period
+% * Valley capture triggered when counter is equal to zero or period
+% * Valley capture triggered by Digital Compare A event 1
+% * Valley capture triggered by Digital Compare B event 1
+% * Valley capture triggered by Digital Compare A event 2
+% * Valley capture triggered by Digital Compare B event 2
+% Set edge count for start valley capture logic
+% The number of trigger events required to start the valley capture count
+% Set edge count for stop valley capture logic
+% The number of trigger events required to stop the valley capture count
+% Enable delayed output of edge filter
+% This will enable a selected amount of delay in the output of edge filter
+% Set software valley delay value
+% This will set the softwae delay value. This parameter is used along with the 
+% valley delay divider to set the HWDELVAL
+% Set valley delay divider
+% This parameter is used to set the valley delay divider value, which is used 
+% along with software valley delay value to set hardware delay value
+%% Deadband
+% Rising edge delay input
+% Select the source for deadband rising edge delay :
+%% 
+% * Input signal is ePWMA
+% * Input signal is ePWMB
+% Falling edge delay input
+% Select the source for deadband falling edge delay :
+%% 
+% * Input signal is ePWMB
+% * Input signal is ePWMB
+% Rising edge delay polarity
+% This will determine if the rising edge delay should be inverted or not.
+% Falling edge delay polarity
+% This will determine if the falling edge delay should be inverted or not.
+% Dead band counter clock rate
+% Specify the rate at which the deadband counter clock runs :
+%% 
+% * Deadband counter clock runs at TBCLK rate
+% * Deadband counter clock runs at 2 * TBCLK rate
+% Enable rising edge delay
+% Enable dead band rising edge delay by choosing it as a source for A path
+% Rising edge delay value
+% Specify deadband rising edge delay value
+% Enable falling edge delay
+% Enable deadband falling edge delay by choosing it as a source for B path
+% Falling edge delay value
+% Specify deadband falling edge delay value
+% Enable deadband control shadow mode
+% Enable shadowing of the Dead band control register
+% Deadband control shadow load event
+% Specify the shadow to active load event for dead band control register :
+%% 
+% * Load when counter equals zero
+% * Load when counter equals period
+% * Load when counter equals zero or period
+% * Freeze shadow to active load
+% Enable RED shadow mode
+% Enable shadowing of the rising edge delay register
+% RED shadow load event
+% Specify the shadow to active load event for the rising edge delay register 
+% :
+%% 
+% * Load when counter equals zero
+% * Load when counter equals period
+% * Load when counter equals zero or period
+% * Freeze shadow to active load
+% Enable FED shadow mode
+% Enable shadowing of the falling edge delay register
+% FED shadow load event
+% Specify the shadow to active load event for the falling edge delay register 
+% :
+%% 
+% * Load when counter equals zero
+% * Load when counter equals period
+% * Load when counter equals zero or period
+% * Freeze shadow to active load
+%% Chopper
+% Use Chopper
+% Check to configure the chopper submodule
+% Chopper Duty Cycle
+% Specify the duty cycle of the chopper submodule, which is the duty cycles 
+% of the second and subsequent pulses. The suty cycles values are varied in steps 
+% of 1/8 (12.5%)
+% Chopper Frequency
+% This will set the prescaler value taht will set the frequency of the chopper 
+% clock.The system clock speed is divided by this value for chopper clock frequency, 
+% and this integer value ranges between 1 to 8.
+% Chopper First Pulse Width
+% This parameter sets the width of the first pulse, and this value ranges between 
+% 1 to 16.
+%% Event Trigger
+% Enable EPWM interrupt
+% Select this check box, to generate ePWM interrupts based on different events.
+% Event for interrupt generation
+% Select the events that must be configured to generate an EPWM interrupt:
+%% 
+% * Time-base counter equal to zero
+% * Time-base counter equal to period
+% * Time-base counter based on mixed-events
+% * Time-base counter equal to CMPA when timer is incrementing
+% * Time-base counter equal to CMPB when timer is incrementing
+% * Time-base counter equal to CMPC when timer is incrementing
+% * Time-base counter equal to CMPD when timer is incrementing
+% * Time-base counter equal to CMPA when timer is decrementing
+% * Time-base counter equal to CMPB when timer is decrementing
+% * Time-base counter equal to CMPC when timer is decrementing
+% * Time-base counter equal to CMPD when timer is decrementing
+% Event count to generate interrupt
+% This will specify the number of events that has to occur before an interrupt 
+% is issued
+% Enable interrupt event count initial value
+% This parameter allows the ePWM interrupt count to be pre-interrupt loaded 
+% with a count value after a SYNC or software source
+% Initial value for event counter
+% This is used tp specify the initial value of the interrupt counter that needs 
+% to be loaded. We can initialize event counter with a value ranging from 0 - 
+% 15
+% Enable ADC start of conversion for module A / Enable ADC start of conversion for module B
+% This will enable ADC start of conversion for module A/B based on a selected 
+% event
+% Start of conversion for module A event selection / Start of conversion for module B event selection
+% This parameter is used to select an event which will trigger start of conversion 
+% in ADC 
+%% 
+% * Event is based on DCxEVT1
+% * Time-base counter equal to zero
+% * Time-base counter equal to period
+% * Time-base counter based on mixed-events
+% * Time-base counter equal to CMPA when timer is incrementing
+% * Time-base counter equal to CMPB when timer is incrementing
+% * Time-base counter equal to CMPC when timer is incrementing
+% * Time-base counter equal to CMPD when timer is incrementing
+% * Time-base counter equal to CMPA when timer is decrementing
+% * Time-base counter equal to CMPB when timer is decrementing
+% * Time-base counter equal to CMPC when timer is decrementing
+% * Time-base counter equal to CMPD when timer is decrementing
+% Number of event for start of conversion A to be generated / Numer of event for start of conversion B to be generated
+% Specify the number of events that have to occur before SOCA / SOCB is triggered. 
+% The event count ranges from 0-15
+% Enable start of conversion A event count init / Enable start of conversion B event count init
+% This parameter allows the ePWM SOC trigger interrupt counter to be pre-interrupt 
+% loaded with a count value after a SYNC or software source
+% Start of conversion A event count initial value / Start of conversion B event count initial value
+% This parameter allows the ePWM SOC trigger interrupt counter to be pre-interrupt 
+% loaded with a count value after a SYNC or software source
+%% HRPWM
+% Enable high resolution pulse width modulator support
+% Slecting this parameter will enable High resolution pulse width modulation 
+% support
+% Enable SFO
+% Enable Scale Factor OPtimization Library
+% MEP Scale Factor
+% Speicfy the MEP step factor to be used for SFO
+% HRPWM control mode on ePWMxA / ePWMxB
+% This parameter selects which register controls the Micro Edge Positioner (MEP) 
+% step size. The HRPWM contorl mode option configures the CTLMODE control bits
+% 
+% Duty Control Mode : Use the extension register for HRPWM Duty (CMPAHR/CMPBHR) 
+% or the extension register for HRPWM period (TBPRDHR) to control MEP edge positoning
+% 
+% Phase Control Mode : Uses the time base phase high resolution register (TBPHSHR) 
+% to control the MEP edge positioning
+% HRPWM phase value
+% This parameter is used to specify the high resolution phase value
+% Enable high resolution phase load
+% Enabling high resolution phase load
+% HRPWM edge control mode on ePWMxA / HRPWM edge control mode on ePWMxB
+% The duty control mode allows decimal values to be accepted for Compare A/ 
+% Compare B values of the module. The extension register for he HRPWM compare 
+% A(CMPAHR) provides an 8-bit representation of the deimal part of the compare 
+% value. The edge mode parameter here selects the edge of the PWM that is contorlled 
+% by the MEP logic:
+%% 
+% * HRPWM is disabled
+% * MEP controls rising edge
+% * MEP controls falling edge
+% * MEP controls both rising and falling edge
+% High resolution CMPA / High resolution CMPB
+% This will specify the Counter Compare A hardware extension / Counter Compare 
+% B hardware extension
+% CMPAHR shadow to active load event / CMPBHR shadow to active load event
+% This is used to specify the event that loads CMPAHR shadow value into the 
+% active register:
+%% 
+% * Load when counter equals zero
+% * Load when counter equals period
+% * Load when counter equals zero or period
+% High resolution period enable
+% This extension enables the hardware extension of the period register
+% High resolution period
+% Specify the time base period high resolution value
+% Deadband edge mode
+% Select the edge or edges of the PWM that are controlled by MEP logic
+% High resolution rising edge delay value / High resolution falliing edge delay value
+% This parameter is used to specify the hardware extension for deadband rising 
+% edge delay/deadband falling edge delay
+% Event for shadow to active load for DBREDHR / Event for shadow to active load for DBFEDHR
+% Selects the events that loads the DBREDHR/DBFEDHR value into active register:
+%% 
+% * Load when counter equals zero
+% * Load when counter equals period
+% * Load when counter equals zero or period
+% Swap A and B outputs
+% Enable the swaping of A and B outputs
+% EPWMxB output select
+% Select which signal is output on the EPWMxB channel
+%% 
+% * ePWMxB output is normal
+% * ePWMxB output is inverted
+%% XCMP
+% Enable EPWM XCMP Mode
+% 
+% This parameter enables EPWM XCMP mode
+% *Splits EPWM XCMP Registers*
+% This parameter enables EPWM XCMP split, thereby splitting 8 xcmp registers 
+% between CMPA and CMPB equally
+% *Allocate EPWM XCMP Registers to CMPA/CMPB*
+% This allocates a set of xcmp registers to CMPA/CMPB : 
+%% 
+% * Allocate 0 XCMP registers to CMPA/CMPB 
+% * Allocate XCMP1 register to CMPA/CMPB 
+% * Allocate XCMP1- XCMP2 registers to CMPA/CMPB 
+% * Allocate XCMP1- XCMP3 register to CMPA/CMPB 
+% * Allocate XCMP1- XCMP4 registers to CMPA/CMPB 
+% * Allocate XCMP1- XCMP5 register to CMPA/CMPB 
+% * Allocate XCMP1- XCMP6 registers to CMPA/CMPB 
+% * Allocate XCMP1- XCMP7 register to CMPA/CMPB 
+% * Allocate XCMP1- XCMP8 register to CMPA/CMPB
+% *XMIN Active*
+% This parameter writes value to XMIN register
+% *XMAX Active*
+% This parameter writes value to XMAX register
+% *XTbPrd ActiveXCMPA/XCMPB Action Qualifier*
+% This parameter sets up the action qualifier output on ePWMA or ePWMB depending 
+% on the value of epwmOutput, to a value specified by output based on the input 
+% events - specified by event:
+%% 
+% * Time base counter equals XCMP1 
+% * Time base counter equals XCMP2 
+% * Time base counter equals XCMP3 
+% * Time base counter equals XCMP4 
+% * Time base counter equals XCMP5 
+% * Time base counter equals XCMP6 
+% * Time base counter equals XCMP7 
+% * Time base counter equals XCMP8
+%% 
+% Outputs that can be configured:
+%% 
+% * No change in the output pins
+% * Set output pins to low
+% * Set output pins to High
+% * Toggle the output pins
+% *Load Mode*
+% This parameter enables xcmp load, and sets the configured load mode:
+%% 
+% * Load mode is load once
+% * Load mode is load multiple time
+% *Shadow Level*
+% This parameter sets the shadow register level allocation, allowing user to 
+% select XCMP shadow register level. Valide values are:
+%% 
+% * Only Active register is available 
+% * SHDW1 and Active registers are available 
+% * SHDW2, SHDW1 and Active registers are available 
+% * SHDW3, SHDW2, SHDW1 and Active registers are available
+% *Shadow register set load once*
+% This parameter selects which shadow register set will be in use:
+%% 
+% * Do not load any shadow register set
+% * Load shadow register set 1
+% * Load shadow register set 2
+% * Load shadow register set 3
+%% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>

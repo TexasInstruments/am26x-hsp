@@ -1,9 +1,9 @@
-function createProjectSpecFileAM261x(CGTInstallationDirectory, tokenName, TIDriverPath , projectName,  cgtVersion, outputFormat, linker_flags, compiler_flags, listofFiles, includeFiles, compiler_defines, linker_defines, configFile, Libraries, projectSpecfileName, processingUnit, bootFromFlash, mainSrcDir, cgtPath, deviceID, targetHardwareInfo, toolchain)
+function createProjectSpecFileAM261x(CGTInstallationDirectory, tokenName, TIDriverPath , projectName,  cgtVersion, outputFormat, linker_flags, compiler_flags, listofFiles, includeFiles, compiler_defines, linker_defines, configFile, ~, projectSpecfileName, processingUnit, ~, mainSrcDir, cgtPath, deviceID, ~, ~)
 
 % CREATEPROJECTSPECFILE transforms the variables required for the .projectspec file for TI CCS project creation.
 %
 % PARAMETERS:
-% tokenName - Macro for path replacement (e.g., 'C2000WAREINSTALLDIR').
+% tokenName - Macro for path replacement (e.g., 'MCUSDKINSTALLDIR').
 % TIDriverPath  - Actual path value corresponding to the macro.
 % projectName - Name of the CCS project.
 % cgtVersion - Version of code generation tools.
@@ -25,14 +25,44 @@ function createProjectSpecFileAM261x(CGTInstallationDirectory, tokenName, TIDriv
 % targetHardwareInfo  - Data target specification.
 % toolchain - Toolchain for code generation.
 
-%   Copyright 2024 The MathWorks, Inc.
-
-% Replacing the c2000ware path with the MACRO
+%  Copyright (C) 2026 Texas Instruments Incorporated
+%
+%  Redistribution and use in source and binary forms, with or without
+%  modification, are permitted provided that the following conditions
+%  are met:
+%
+%    Redistributions of source code must retain the above copyright
+%    notice, this list of conditions and the following disclaimer.
+%
+%    Redistributions in binary form must reproduce the above copyright
+%    notice, this list of conditions and the following disclaimer in the
+%    documentation and/or other materials provided with the
+%    distribution.
+%
+%    Neither the name of Texas Instruments Incorporated nor the names of
+%    its contributors may be used to endorse or promote products derived
+%    from this software without specific prior written permission.
+%
+%  THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+%  "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+%  LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+%  A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+%  OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+%  SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+%  LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+%  DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+%  THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+%  (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+%  OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 % Initialize the updated file lists
-listOfFilesWithC2000WareDirMacro = listofFiles;
+listOfSourceFiles = listofFiles;
 endianness = 'little'; % little by default
-LibrariesWithC2000WareMacro = '';
+
+% Add products attribute for SDK dependencies
+products = 'sysconfig;MCU-PLUS-SDK-AM261X';
+
+LibrariesWithMacro = '';
 
 % Modifying the full path to the relative path with respect to the .projectSpec directory
 % to incorporate the portability of the code across different users.
@@ -82,18 +112,18 @@ includeFilesString = strjoin(includeFilesWithPrefix, ' ');
 fileToSearch = 'arm_cortex_m_multitasking.c';
 % Check if the file is present in the list
 fileFound  = false;
-for i = 1:length(listOfFilesWithC2000WareDirMacro)
-    if strcmp(listOfFilesWithC2000WareDirMacro{i}, fileToSearch)
+for i = 1:length(listOfSourceFiles)
+    if strcmp(listOfSourceFiles{i}, fileToSearch)
         fileFound  = true;
         break;
     end
 end
 % Append the path if the file is found
-if fileFound 
+if fileFound
     new_file = fullfile(pwd, fileToSearch);
-    listOfFilesWithFullPathAppend = [listOfFilesWithC2000WareDirMacro(1:i-1), {new_file}, listOfFilesWithC2000WareDirMacro(i+1:end)];
+    listOfFilesWithFullPathAppend = [listOfSourceFiles(1:i-1), {new_file}, listOfSourceFiles(i+1:end)];
 else
-    listOfFilesWithFullPathAppend = listOfFilesWithC2000WareDirMacro;
+    listOfFilesWithFullPathAppend = listOfSourceFiles;
 end
 
 
@@ -115,7 +145,7 @@ for i = 1:length(listOfFilesWithFullPathAppend)
         % Use the getRelativeFilePath function to calculate the relative path
         relativePath = am263x.getRelativeFilePath(ccsProjectDir, filePath);
 
-        % use the relative path 
+        % use the relative path
         listOfFilesWithRelativePath{i} = relativePath;
     else
         % Keep the original path for files outside the main source directory
@@ -128,31 +158,37 @@ end
 % Determine configuration based on processing unit and boot source
 if strcmp(processingUnit, 'R5')
     % For CortexM4, use 'CM'
-    coreName = 'Cortex R.AM261x';
+    % coreName = 'Cortex R.AM261x';
 
     if contains(compiler_flags, '-mlittle-endian')
         endianness = 'little';
-		compiler_flags = strrep(compiler_flags, '-mlittle-endian', '');
+        compiler_flags = strrep(compiler_flags, '-mlittle-endian', '');
     elseif contains(compiler_flags, '-mbig-endian')
-        endianness = 'big';  
+        endianness = 'big';
     end
-     % Remove '-ml  -c' from the compiler flags :for arm core
+    % Remove '-ml  -c' from the compiler flags :for arm core
     compiler_flags = strrep(compiler_flags, '-c', '');
-	compiler_flags = strrep(compiler_flags, '-ml', '');
-else
-    % For other processing units, determine CPU1 or CPU2 ( including CPU1CLA, CPU2CLA )
-    %% endianness isn't defined for the c28x core in the compiler flags as it is little by default and uneditable in CCS project properties , it's only coming up for the ARM cortex in the compiler flags 
-    if contains(processingUnit, 'CPU1')
-        coreName = 'CPU1';
-    elseif contains(processingUnit, 'CPU2')
-        coreName = 'CPU2';
-    end
-end
-% Determine RAM or Flash based on boot source
-if bootFromFlash == 1
-    memoryType = 'FLASH';
-else
-    memoryType = 'RAM';
+    compiler_flags = strrep(compiler_flags, '-ml', '');
+
+    % Replace SDK library search-path macros with ${MCUSDKINSTALLDIR}-based
+    % paths. The build system's make variables ($(TI_NORTOS) etc.) may resolve
+    % to a wrong or outdated SDK in the CCS environment; explicit paths via the
+    % project-scoped MCUSDKINSTALLDIR variable ensure the correct AM261X SDK
+    % libraries are always found.
+    linker_flags = strrep(linker_flags, '$(TI_NORTOS)',  ['${' tokenName '}/source/kernel/nortos/lib']);
+    linker_flags = strrep(linker_flags, '$(TI_DRIVERS)', ['${' tokenName '}/source/drivers/lib']);
+    linker_flags = strrep(linker_flags, '$(TI_BOARD)',   ['${' tokenName '}/source/board/lib']);
+    linker_flags = strrep(linker_flags, '$(SFO_LIB)',    ['${' tokenName '}/source/calibration/lib']);
+    linker_flags = strrep(linker_flags, '$(TI_LIB)',     '${CG_TOOL_ROOT}/lib');
+    % Replace the build-system's LINKER_CMD_DIR placeholder with the actual
+    % path to the project's linker command file. This file defines the R5F
+    % memory map symbols (__BSS_END, __IRQ_STACK_END, etc.) required by the
+    % NorTOS boot library.
+    am263xPkgDir = fileparts(mfilename('fullpath'));
+    linkerCmdPath = strrep(fullfile(am263xPkgDir, '..', 'toolchain', 'am261x', ...
+        '+matlabshared', '+toolchain', '+ti_arm_clang', 'linker.cmd'), '\', '/');
+    linker_flags = regexprep(linker_flags, '-Wl,-l\$\([^)]+\)/[^\s]*\.cmd', ...
+        ['-Wl,-l' linkerCmdPath]);
 end
 % Construct the final configuration name
 configurationName = 'debug';
@@ -178,6 +214,6 @@ compiler_flags = strjoin(flagsArray, ' ');
 
 
 % Create the .projectspec file
-am263x.printProjectSpec(endianness, CGTInstallationDirectory, ccsProjectFolderPath, tokenName, TIDriverPath ,processingUnit, mainSrcDir, projectName, cgtVersion, outputFormat, linker_flags, configFile, LibrariesWithC2000WareMacro, projectSpecfileName, cgtPath, deviceID, includeFilesString, configurationName, compiler_defines_string, linker_defines_string, compiler_flags, listOfFilesWithRelativePath);
+am263x.printProjectSpec(products, endianness, CGTInstallationDirectory, ccsProjectFolderPath, tokenName, TIDriverPath ,processingUnit, mainSrcDir, projectName, cgtVersion, outputFormat, linker_flags, configFile, LibrariesWithMacro, projectSpecfileName, cgtPath, deviceID, includeFilesString, configurationName, compiler_defines_string, linker_defines_string, compiler_flags, listOfFilesWithRelativePath);
 
 end

@@ -1,0 +1,188 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 10px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 15px; font-weight: 700; text-align: left;  }
+.S4 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><h2  class = 'S2'><span>Mapping SysConfig Settings to MATLAB Block Configurations</span></h2><div  class = 'S1'><span>Most AM26x SDK examples include a .syscfg file that defines peripheral configurations, pin assignments, and clocking. In the AM26x HSP for MATLAB Simulink, these same settings are replicated in block parameters and under Hardware Implementation &gt; Hardware Board Settings &gt; Target Hardware Resources . This reference maps common SysConfig sections to their corresponding MATLAB locations, allowing you to translate existing SDK configurations directly into your Simulink model.</span></div><h4  class = 'S3'><a href = "matlab_blocks_configuration.html"><span>MATLAB Block Configurations</span></a></h4><h2  class = 'S2'><span>Target Hardware Resources</span></h2><div  class = 'S1'><span>Some peripheral configurations in the AM26x HSP are not available within individual Simulink blocks and must be set globally before building your model. These include pin multiplexing, core selection, interrupt routing, and module-level enable settings for peripherals like ADC, UART, MCAN, and SDFM. All of these are found under Hardware Settings -&gt; Hardware Implementation -&gt; Hardware Board Settings -&gt; Target Hardware Resources. Refer to the Target Hardware Resources (link) page for a full description of every configurable group.</span></div><h3  class = 'S4'><a href = "target_hardware_resources.html"><span>Target Hardware Resources</span></a></h3><h2  class = 'S2'><span>Blocks:</span></h2><h2  class = 'S2'><span>Control</span></h2><h3  class = 'S4'><span>1. </span><a href = "blocks/adc.html"><span>ADC</span></a></h3><h3  class = 'S4'><span>2. </span><a href = "blocks/cmpss.html"><span>CMPSS</span></a></h3><h3  class = 'S4'><span>3. </span><a href = "blocks/dac.html"><span>DAC</span></a></h3><h3  class = 'S4'><span>4. </span><a href = "blocks/ecap.html"><span>ECAP</span></a></h3><h3  class = 'S4'><span>5. </span><a href = "blocks/epwm.html"><span>EPWM</span></a></h3><h3  class = 'S4'><span>6. </span><a href = "blocks/eqep.html"><span>EQEP</span></a></h3><h3  class = 'S4'><span>7. </span><a href = "blocks/sdfm.html"><span>SDFM</span></a></h3><h2  class = 'S2'><span>Connectivity</span></h2><h3  class = 'S4'><span>1. </span><a href = "blocks/gpioin.html"><span>GPIO IN</span></a></h3><h3  class = 'S4'><span>2. </span><a href = "blocks/gpioout.html"><span>GPIO OUT</span></a></h3><h2  class = 'S2'><span>Scheduling</span></h2><h3  class = 'S4'><a href = "blocks/hwi.html"><span>HWI (hardware interrupt)</span></a></h3><h2  class = 'S2'><span>Communication</span></h2><h3  class = 'S4'><span>1. </span><a href = "blocks/uart.html"><span>UART Blocks</span></a></h3><h3  class = 'S4'><span>2. </span><a href = "blocks/mcan.html"><span>MCAN Blocks</span></a></h3><h3  class = 'S4'><span>3. </span><a href = "blocks/mcspi.html"><span>MCSPI Blocks</span></a></h3><h2  class = 'S2'><span>IPC</span></h2><h3  class = 'S4'><a href = "blocks/ipc.html"><span>IPC Blocks (not supported completely)</span></a></h3><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>Documentation</span></h2><div  class = 'S1'><a href = "..\chapter_1_introduction\intro_am26x.html"><span>Introduction</span></a></div><div  class = 'S1'><a href = "..\chapter_2_pre_requisite\req_am26x.html"><span>Pre Requisite</span></a></div><div  class = 'S1'><a href = "..\chapter_4_examples\examples_am26x.html"><span>Examples</span></a></div><div  class = 'S1'><a href = "..\chapter_4_examples\examples\motor_control.html"><span>Motor Control Examples</span></a></div><div  class = 'S1'><a href = "..\chapter_3_feature_validation\feature_validation_am26x.html"><span>Release Notes</span></a></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><h2  class = 'S2'><span></span></h2><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><span></span></div><div  class = 'S1'></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+%% Mapping SysConfig Settings to MATLAB Block Configurations
+% Most AM26x SDK examples include a .syscfg file that defines peripheral configurations, 
+% pin assignments, and clocking. In the AM26x HSP for MATLAB Simulink, these same 
+% settings are replicated in block parameters and under Hardware Implementation 
+% > Hardware Board Settings > Target Hardware Resources . This reference maps 
+% common SysConfig sections to their corresponding MATLAB locations, allowing 
+% you to translate existing SDK configurations directly into your Simulink model.
+% <matlab_blocks_configuration.mlx MATLAB Block Configurations>
+%% Target Hardware Resources
+% Some peripheral configurations in the AM26x HSP are not available within individual 
+% Simulink blocks and must be set globally before building your model. These include 
+% pin multiplexing, core selection, interrupt routing, and module-level enable 
+% settings for peripherals like ADC, UART, MCAN, and SDFM. All of these are found 
+% under Hardware Settings -> Hardware Implementation -> Hardware Board Settings 
+% -> Target Hardware Resources. Refer to the Target Hardware Resources (link) 
+% page for a full description of every configurable group.
+% <target_hardware_resources.mlx Target Hardware Resources>
+%% Blocks:
+%% Control
+% 1. <blocks/adc.mlx ADC>
+% 2. <blocks/cmpss.mlx CMPSS>
+% 3. <blocks/dac.mlx DAC>
+% 4. <blocks/ecap.mlx ECAP>
+% 5. <blocks/epwm.mlx EPWM>
+% 6. <blocks/eqep.mlx EQEP>
+% 7. <blocks/sdfm.mlx SDFM>
+%% Connectivity
+% 1. <blocks/gpioin.mlx GPIO IN>
+% 2. <blocks/gpioout.mlx GPIO OUT>
+%% Scheduling
+% <blocks/hwi.mlx HWI (hardware interrupt)>
+%% Communication
+% 1. <blocks/uart.mlx UART Blocks>
+% 2. <blocks/mcan.mlx MCAN Blocks>
+% 3. <blocks/mcspi.mlx MCSPI Blocks>
+%% IPC
+% <blocks/ipc.mlx IPC Blocks (not supported completely)>
+% 
+%% Documentation
+% <..\chapter_1_introduction\intro_am26x.mlx Introduction>
+% 
+% <..\chapter_2_pre_requisite\req_am26x.mlx Pre Requisite>
+% 
+% <..\chapter_4_examples\examples_am26x.mlx Examples>
+% 
+% <..\chapter_4_examples\examples\motor_control.mlx Motor Control Examples>
+% 
+% <..\chapter_3_feature_validation\feature_validation_am26x.mlx Release Notes>
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+%% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+% 
+%
+##### SOURCE END #####
+-->
+</div></body></html>

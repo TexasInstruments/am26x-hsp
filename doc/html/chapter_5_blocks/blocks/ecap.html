@@ -1,0 +1,216 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"><meta http-equiv="X-UA-Compatible" content="IE=edge,IE=9,chrome=1"><meta name="generator" content="MATLAB 2024b"><title>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</title><style type="text/css">.rtcContent { padding: 30px; } .S0 { margin: 3px 10px 5px 4px; padding: 0px; line-height: 28.8px; min-height: 0px; white-space: pre-wrap; color: rgb(192, 76, 11); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 24px; font-weight: 400; text-align: left;  }
+.S1 { margin: 2px 10px 9px 4px; padding: 0px; line-height: 21px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 14px; font-weight: 400; text-align: left;  }
+.S2 { margin: 20px 10px 5px 4px; padding: 0px; line-height: 25px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 20px; font-weight: 700; text-align: left;  }
+.S3 { margin: 15px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 17px; font-weight: 700; text-align: left;  }
+.S4 { margin: 10px 10px 5px 4px; padding: 0px; line-height: 18px; min-height: 0px; white-space: pre-wrap; color: rgb(33, 33, 33); font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-style: normal; font-size: 15px; font-weight: 700; text-align: left;  }
+.S5 { margin: 10px 0px 20px; padding-left: 0px; font-family: Helvetica, Arial, sans-serif, Helvetica, Arial, sans-serif; font-size: 14px;  }
+.S6 { margin-left: 56px; line-height: 21px; min-height: 0px; text-align: left; white-space: pre-wrap;  }</style></head><body><div class = rtcContent><h1  class = 'S0'><span>Embedded Coder Support Package for Texas Instruments AM26X Microcontroller</span></h1><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div><h2  class = 'S2'><span>ECAP</span></h2><div  class = 'S1'><span>Enhanced Capture Module</span></div><div  class = 'S1'><img class = "imageNode" src = "data:image/png;base64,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22+/Hbc34g7NWulsRoAjzQEHHBB22GGHOO7gnG2Qtt1223DEEUdEi6j8WVF41113jcT8/PPPY3rICYnnnXfeMGrUqLhVD+uvP/PMM3GxnjPPPDPGK8Of8EnJZctVBsl0UAcJLRe5qFrzGIhz6tWnT5+w//77N2qfWjeOn3/++bDQQguFH374Ieahtrz11luRdDqHQBDrnnvuCbvttlu49tprG3liuSAX667jRMbLLrssbL/99o14uQ/UFnULaYNXf8otlf8oX0LLRS6Vr2oy1sERfvnll4dddtklvPPOO9F6vffeewHiYJ1w5513Xthzzz3jMX+kSfPTOGvSpEmRhCyoyVp/a621VqPLB/HoZmEdSStyHX744dH6NTLPfKB2YbmpL4uCPvzww+4WZpZLh8VLaLnIReVSi5R2Cy+88MKw8MILh9VWWy2svPLKoWfPnvH4tNNOi2065ZRTwjHHHBOP03QaT4koZ5xxRjjqqKNiPCZClltuuTBy5MjGOVvy7LzzzmHfffcN++23X1zWe8kllwwffPBBjNOVP9VLbaQrqno1X1M5koniKS3XuUFALsaejElfffXV8NFHH80y+aKJGOWjfKvme93CLkpMlirNBqWAIFdccUU46KCD4gQE17EycihQn7Zu4x577KGgWXw2hcMRj039Nt9883DggQeGQw45JKy66qqx28g1ykdZeW5Et7F///7RuunaLJnO5YnqTbv4pW1uJkD6LC8tDoJBNjbBoytMnZnsYbcTxomUoXJIJ2KmeVTt2OTqosRSJUChcYRxTLdw7733bpQgpVSa0W27fGBhUCriE441YMKDmb/JbVubPvHEE2HZZZeN+1lhregWMrnBOIu9hZlFRFEnTpwYy5HVUz0ahc/lgcijRwfKRvVN28w1ymcMiSNtWh/O2a+a+mo71zXWWCPudKJ8SCeSpWGEV82ZXC2QmMiCLwKR7SWXXBLHVLxPhyVCsegWoXwoGsrDpAMzhgz0ccRl9hArhaObd9ZZZ8VjKRsKu9lmm4XevXs3LNeECRMaZau7FhN18Y/2QFweJ0B4pv3Z0xirw41hnXXWiW1hK6AtttgiEgfir7766uH++++PpYss5IXlYq34vfbaq0GyLbfcMnz//feN+nexyqVJbnK1QBTc1aX4yg6LcvHFF8cdPdjVg7s1vu7YbPqmOzkEWnrppePzKRTv0EMPjcrGtDVKDXHoVhEfh88Yc5VVVonx6Ga9+eabsQ5cS62F6jO3PoSgbCZh2AVy6NCh8Znc5DarOnXq1PhogZsKkyxYapV93333RSKqnSpfYy4mNHbccceIC+Ovww47LFrudHymNFX1Ta4uSk5WS9lwDrFwKHpqRUQOFJZ4OifuzJkz41Y6GmsRRpw0PWHqchFOPmkeXJfjenPddG1OffJRXs8991y0YCoXMnBj4ebBbKjCqRs3F+Lj1A7aSdwbbrghPPTQQ9ECcw7B+rSNQeXqQDKTS9Lsoo+CSQHJimNZs1RR1EVSccST4ilMY7D2zqW8XOMYJcapjOa84sUu/KVlkA0PqHmbBEeZqg/d2PXWW68xA5i2n7icE58H4Fhj3ornORcPv3u2zaJCMKz2wIEDY1ziV92ZXC2QoBScrJoH/so+jSMioEBSIhFR8fFR3DSu8lCY4iitFJ08FZbmNzfHKpO0EPell16Ks32qt/LkhgBhdtppp2iFeFxw0UUX/YsoWGaIdOWVVzZ2lhzdNrFDmAjGOS4tOwZU7M/k6qLANMZA4VOll2KkSojy61wkJJ7C8HWckkN5UVVd51hkaj5WnDQdcXDkSzr9/gnt+D8tB8WX5VIqlad4TE4wxc6zPR4R4ISNHiLfdNNN4ZFHHgkvv/xyuPvuuyOxGI9ivQjHpRjEgIr9mVwtEJjGWM1ZodxSOMgkZW9WGp1zXWQlL5RWaaTAWA8dc01KSx4KV36qD2WrHgrDby8svd5enBdffDHOFqZphwwZEmc907qTltnMI488stEG6j5jxoxIJF5/4rECExua8MFyEYZrzisGVuzP5GqRwFB0FI7uUap4HWWfEicdi2ncpOvNeZC/4nCtmUwiXEoq0qSTJcQRGZvzT8/VFnzqQ7eQaXgc6Smbjz2ZpueNFGYDcbyyxTa6TFzgRBbIxezmNddcE84///xINKbueZOFMRhlqD3yYwYV/DO5uig0KXKqCHSHeBbEwJ1uDp+YoHwoJe8WKq7SSoFRLIVRLcJ1jfNU8TjHEV9xUPb3338/vonPpye81cGDZ4ioOKSByJ0hFnFxIgbHzz77bPy8hWM58hrd1l3cZJNNYnshDz9e22ouV5br2GOPjRiJWIMGDVJ2tfFNrhaIUooKaSAAd289F+KOzKcVfG7yUds7dHIoLIonohFOWjmNyaScqaVSnDSMeKTnQS5T4NSJafDll18+PrwmTUoSzlVvjmfnVL7yJ57CSJ/eDDiHPLzOpLoRllplno1xw4FU/OgK3nnnnTGftP0cp+lmV78yh5tcXZROSg5lhcJJ6VCeN954IyoyD4V5awPFkYIytf3000/HXe2HDRsW7r333vix5N1tg3wpGz4TAXwfxsu+dJ9UruLonBk7lQ1BGc9Aaik78UQqpVG9Z+crLdcpT+nT+ITRppTAaTzVU6s/YdnBhgkPCKd0aVlp/lU8NrlaIDUpjpRV5/jcnZkRk6LxhvyIESNiqZBg0003jQ9Tb7/99viWxsknnxzJwytQp556akzHsyHeL2SMwoPXbbbZJj5PIhMUWkSlPNWBMplM4JOX9Lqaq/rovCNf7SFNmo5w8haZ28tDaSENaRmfQSp+TNVTT6y8LHWal+rdXr5VCDO5uiglKbOUh+wUhjJhOV577bWGUvL5/YknnhiVku+8eIUJJbr55pvj18OkRyHpRvLWAm9k8IkKaXRNXasY0PaXKiRh1OXggw8O66+/fjj66KPjK1KKK3JI6RXekd+cRmmpt66lFkftV56KQzp9LMmNAgsMNryoTBzFI53KUB5V9E2ugqXGHZpvlnAoDN9Y8R4h0/dnn31246XcG2+8MTDIlyMuEyDjxo0Lu+++e3xJFqvH5ydrr712fEeRyQucyJUqOIpKV2urrbaKn75AhGalz2EZ1C2kOwi5vLSaJF5CXwpyR9uLrL169Yo1VFgZqsssIV0fOUi13XbbhQcffDDwuQVfEOOoP9YGpyl0upRMDvARJJ/tQx7ezePHG/a4tK1YOcZcIhmkw1LSPZSDdEqTWgpdL9o3uYpGuIX5S1HKSi4s15gxY2bp8mClmLbeeuutIxJYFLqFTNnz5jkOkvBZCe7WW2+N7+2JUHwez+ceskSQBCJBKj6kZHYSXHhTgk9CBg8eHK+JdJo8iJl385/J1c2Ad6W4spOLMRffOsmh4Cg930XxCpAIIgJtvPHGYd11143jJbqEtI/fSSedFF8n4tsnJjeefPLJxiSALBA+y5VBMJ5x8azrnHPOiUUrTloPHXenb3J1J9pdLKvs5EKpRSD5dA0ZT/FMSA6i8V0XjgkLZtVwKSn0WUo62Bf5lLfwoDupGbiY0f//Ka3ipde649jk6g6UW1SGlKSs3UKRAx/FZsqdr3BPOOGEBgKE33LLLfGLZLpsapMmKvQwVeFKSLo0jHjpOfHITwRvJqDy6U7f5OpOtLtYlpSprOSiebIWHPOuHe/g6aNHEYgpaSY5cCIkbVP74oW2PxFNcQjXWEpxuCZCKazZzzXuMrmaJVHicylfWcml+uGLSMApK8KxwtOwlDyKk4alhNV1+cqHMhWPtKqLytM56brLmVzdhXQLypGClJVcLWhirbIwuSokTpOrQsJqq6rJVSF5mVwVEpbJVS1hmVzVkpctV4XkZXJVSFhtVTW5KiQvk6tCwjK5qiUsk6ta8rLlqpC8TK4KCautqiZXheRlclVIWCZXtYRlclVLXrZcFZKXyVUhYbVV1eSqkLxMrgoJy+SqlrBMrmrJy5arQvIyuSokrLaqmlwVkpfJVSFhmVzVEpbJVS152XJVS16xtqw3rqXVcn1lW0HYCq+yPtykID7S1J7IrFvIKlWsW8iKV3WUWS0WBcV63XbbbXFpaH15izD19S3X/cuDAXLAaQ8z1stnuTnIxdr4WhS0eamCf1JV+7/y5BKZ+vfvH5cjQxzcLQlXl7HaIqp27bnBSRbIg3XhIRcL8rCDZEfkqrr8Kk8uVA8hsKoS6/3ZlQ+B1CqxAR8rCfft2zcuZz127NjYLUzjqAUml5DI6NOXv7ttyx0WwkRIsmZVF05GSFteNDJBNmyFxAYTbNfKbi8iVzrmktzkt7wy3ZRhLSyXyMUGBTiEkq6U1E1Yuph2EEgnNCAYS8rRLWSJObZDUrdQ5EJ2VSeVYKgFuWjMgAEDQs+ePQN7WTEjxZQvg2e2rPEvHwYs3c04i9WFkQnb1rLEN+RizMV6jawwrG6hySVqlsBXF7Bfv37xjsiWoD169IjH2haUO6V/+TBADs0yYSk89ldm181p06Y11nE0uUpAqrQKdAvpyyOop556KgwdOjRuycOO8RdccIF/GTHo3bt3xB+/T58+ca8wiDV8+PC4tRJ7jNGzSLuP7ham2p35GGHQl+dh5IQJE+KWPaNGjYrLQ9Nd9C8/BgMHDgyDBg0KQ4YMicRiWyW6iJMnT45dRvVAMqtSS4uvzZiLATFjLLY75W44fvz48MILL4SRI0f6lxEDZgQlA254o0ePjje/iRMnxu1ap0+fHjfzM7layuvWZYblYkDM4JlB85QpU+L2qAiQvbH8y4sBNzp+dNuxVpMmTYrjLLqD9Di4MdZxdrc2los7HwTjNRsExi6MWDLujP7lw4CbHfgzacGPsTGzudwI2W8MmSG7Ok1kyGzUhlxqEELiLsiPY7tyIyA51VFWtSBX810vFZSu2c/z4m5HN7pUTuW+Bcxd7WpBLt39BIGIpHP75UCgs3LpbLxytGr2tagFuWbfPF8xAvkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa46AyVVzAbt5+RAwufJh75JrjoDJVXMBu3n5EDC58mHvkmuOgMlVcwG7efkQMLnyYe+Sa47A/wHo3rIhtdsyPgAAAABJRU5ErkJggg==" width = "201" height = "175" alt = "" style = "vertical-align: baseline; width: 201px; height: 175px;"></img></div><h2  class = 'S2'><span>Description</span></h2><div  class = 'S1'><span>The  enhanced capture module allows time-based logging of external signal transitions. It is used to accurately time external events by time stamping transitions on the capture input pin. ECAP can be used to measure the speed of a rotating machine, determine the elapsed time between pulses, calculate the period and duty cycle of a pulse train signal, and decode current/voltage measurements derived from duty cycle encoded current/voltage sensors.</span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>Ports</span></h3><h4  class = 'S4'><span>Input</span></h4><div  class = 'S1'><span>T - This input port specifies the APWM period. Port appears only when the </span><span style=' font-weight: bold;'>ECAP Mode</span><span> is </span><span style=' font-weight: bold;'>APWM</span><span> and when </span><span style=' font-weight: bold;'>Specify APWM Period </span><span>is </span><span style=' font-weight: bold;'>Specify via Input Port</span></div><div  class = 'S1'><span>D - This input port specifies the APWM compare value. Port appears only when the </span><span style=' font-weight: bold;'>ECAP Mode</span><span> is </span><span style=' font-weight: bold;'>APWM </span><span>and when </span><span style=' font-weight: bold;'>Specify APWM Period</span><span> is </span><span style=' font-weight: bold;'>Specify via Input Port</span></div><div  class = 'S1'><span>R - This input port determines if the ECAP will be re-armed. Port appears only when the </span><span style=' font-weight: bold;'>ECAP Mode </span><span>is </span><span style=' font-weight: bold;'>Capture</span><span> mode, the </span><span style=' font-weight: bold;'>Capture Mode</span><span> is </span><span style=' font-weight: bold;'>One shot capture</span><span> and when</span><span style=' font-weight: bold;'> Re-arm ECAP is enabled</span><span>.</span></div><h4  class = 'S4'><span>Output</span></h4><div  class = 'S1'><span>TS - This is the output time stamp of capture events. TS is a variable size vector where the size depends on the </span><span style=' font-weight: bold;'>Capture stop at event</span><span> value.</span></div><div  class = 'S1'><span>CF - This output port provides the status of the capture event. CF is a variable size vector where the size depends on the </span><span style=' font-weight: bold;'>Capture stop at event</span><span> value. 0 indicates no event has occured, 1 indicates that the event specified by the Capture stop at event parameter has occured on the ECAP pin. This port appears only when </span><span style=' font-weight: bold;'>Enable capture event status flag</span><span> is checked.</span></div><div  class = 'S1'><span>OF - This output port provides the status of overflow. 0 indicates counter has not overflowed. 1 indicates that the counter has overflowed.This port is available only when the </span><span style=' font-weight: bold;'>Enable overflow status flag</span><span> is checked.</span></div><div  class = 'S1'><span></span></div><h2  class = 'S2'><span>Parameters</span></h2><h3  class = 'S3'><span>General</span></h3><h4  class = 'S4'><span>ECAP Instance</span></h4><div  class = 'S1'><span>Specifies which instance of ECAP to be used.</span></div><h4  class = 'S4'><span>Emulation Mode</span></h4><div  class = 'S1'><span>This configure the ECAP emulation mode. The ECAP counter, TSCTR is configured to the desired emulation mode when emulation suspension occurs.</span></div><ul  class = 'S5'><li  class = 'S6'><span>TSCTR is stopped on emulation suspension</span></li><li  class = 'S6'><span>TSCTR runs until 0 before stopping on emulation suspension</span></li><li  class = 'S6'><span>TSCTR is not affected by emulation suspension</span></li></ul><h4  class = 'S4'><span>ECAP Mode</span></h4><div  class = 'S1'><span>This sets the ECAP module to operate in either Capture mode or APWM mode.</span></div><h4  class = 'S4'><span>Use Interrupt</span></h4><div  class = 'S1'><span>This parameter specifies if interrupt needs to be used.</span></div><h4  class = 'S4'><span>Enable Interrupt</span></h4><div  class = 'S1'><span>Enabling this checkbox will enable the interrupt source</span></div><h4  class = 'S4'><span>Phase Shift Count</span></h4><div  class = 'S1'><span>This sets a phase shift value count which is loaded into the main time stamp counter.</span></div><h4  class = 'S4'><span>Enable Load Counter</span></h4><div  class = 'S1'><span>Enabling this checkbox will enable counter loading with the specified phase shift value.</span></div><h4  class = 'S4'><span>Load Counter</span></h4><div  class = 'S1'><span>Enabling this checkbox forces the value in the phase shift counter register to be loaded into Time stamp counter register.</span></div><h4  class = 'S4'><span>Sync Out Mode</span></h4><div  class = 'S1'><span>This will set the sync-out mode of the ECAP module.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Sync out on sync in signal and software force</span></li><li  class = 'S6'><span>Sync out on counter equals period</span></li><li  class = 'S6'><span>Disable sync out signal</span></li></ul><h4  class = 'S4'><span>Sync-in pulse source</span></h4><div  class = 'S1'><span>This parameter will setup the source for the sync-in pulse. Sync in pulse source can be any of the EPWM0-31 sync out signals.</span></div><h4  class = 'S4'><span>Sample Time</span></h4><div  class = 'S1'><span>Frequency at which block reads output value.</span></div><h4  class = 'S4'><span>Data Type</span></h4><div  class = 'S1'><span>This parameter spcifies the output data type.</span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>Capture Mode</span></h3><h4  class = 'S4'><span>Capture Mode</span></h4><div  class = 'S1'><span>This parameter sets the ECAP module to a continuous or one-shot mode. </span></div><h4  class = 'S4'><span>Capture stops at event</span></h4><div  class = 'S1'><span>This parameter specifies the event number at which the counter stops in case of one=shot mode or wrap around in case of contiuous mode.</span></div><h4  class = 'S4'><span>Event Prescaler</span></h4><div  class = 'S1'><span>This parameter sets the input prescaler value, which is the value by which the ECAP inputs are divided. Prescaler value is doubled inside the module.</span></div><h4  class = 'S4'><span>Event 1 Polarity / Event 2 Polarity / Event 3 Polarity / Event 4 Polarity</span></h4><div  class = 'S1'><span>This sets the capture event polarity. For each event the polarity value determines the edge on which the capture is activated.</span></div><h4  class = 'S4'><span>ECAP Event 1 counter reset / ECAP Event 2 counter reset / ECAP Event3 counter reset / ECAP Event 4 counter reset</span></h4><div  class = 'S1'><span>These parameters enables the base timer, TSCTR, to be reset on capture event provided by the variable event.</span></div><h4  class = 'S4'><span>ECAP Input</span></h4><div  class = 'S1'><span>This parameter selects the ECAP input signal.</span></div><h4  class = 'S4'><span>Filter Out Pulses</span></h4><div  class = 'S1'><span>This selects the qualification period to filter out noise pulses with width less than the mentioned number of cycles.</span></div><h4  class = 'S4'><span>Reset  Counters</span></h4><div  class = 'S1'><span>Enabling this parameter resets the main counter (TSCTR register), event filter, modulo counter, capture events and counter overflow flags.</span></div><h4  class = 'S4'><span>Re-arm ECAP</span></h4><div  class = 'S1'><span>Enabling this parameter rearms the ECAP module.</span></div><h4  class = 'S4'><span>Enable capture event status flag</span></h4><div  class = 'S1'><span>Outputs the status of the capture events configured.</span></div><h4  class = 'S4'><span>Enable overflow status flag</span></h4><div  class = 'S1'><span>Outputs the status of overflow flag.</span></div><h4  class = 'S4'><span>Trip Selection</span></h4><div  class = 'S1'><span>This parameter selects the trip signal to disable and enable monitoring automatically.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Disabled</span></li><li  class = 'S6'><span>PWM XBAR OUT0 - PWM XBAR OUT31</span></li><li  class = 'S6'><span>EPWM0 TRIPOUT - EPWM31 TRIPOUT</span></li></ul><h4  class = 'S4'><span>Global Load Strobe</span></h4><div  class = 'S1'><span>This selects the global load strobe to enable shadow to active loading.</span></div><h4  class = 'S4'><span>Enable Monitoring Unit 1 / Enable Monitoring Unit 2</span></h4><div  class = 'S1'><span>Enabling this parameter enables the ECAP signal monitoring unit.</span></div><h4  class = 'S4'><span>Select monitoring type of MUNIT 1 / Select monitoring type of MUNIT 2</span></h4><div  class = 'S1'><span>This selects the type of monitoring.</span></div><ul  class = 'S5'><li  class = 'S6'><span>High pulse width</span></li><li  class = 'S6'><span>Low pulse width</span></li><li  class = 'S6'><span>Period width from rise to rise</span></li><li  class = 'S6'><span>Period width from fall to fall</span></li><li  class = 'S6'><span>Monitor rise edge</span></li><li  class = 'S6'><span>Monitor fall edge</span></li></ul><h4  class = 'S4'><span>Minimum value for monitoring unit 1 / Minimum value for monitoring unit 2</span></h4><h4  class = 'S4'><span>Maximum value for monitoring unit 1 / Maximum value for monitoring unit 2</span></h4><div  class = 'S1'><span>Configure maximum value for monitoring. Valid input ranges are from 0X0 to 0XFFFFFFFF</span></div><h4  class = 'S4'><span>Enable sync-in for monitoring unit 1 / Enable sync-in for monitoring unit 2</span></h4><div  class = 'S1'><span>Configure minimum value for monitoring. Vlaid input ranges from 0x0 to 0xFFFFFFFF.</span></div><h4  class = 'S4'><span>Force copy from shadow monitoring unit 1 / Force copy from shadow monitoring unit 2</span></h4><div  class = 'S1'><span>Enables software sync which allows the SW Sync to copy min and max values from shadow to active registers immediately if shadowing is enabled.</span></div><h4  class = 'S4'><span>Select shadow load monitoring unit 1 / Select shadow load monitoring unit 2</span></h4><div  class = 'S1'><span>This selects the shadow to active load mode. Values include:</span></div><ul  class = 'S5'><li  class = 'S6'><span>Load on next sync event</span></li><li  class = 'S6'><span>Load on EPWM GLDLCSTRB Event</span></li></ul><h4  class = 'S4'><span>Shadow minimum value for monitoring unit 1 / Shadow minimum value for monitoring unit 2</span></h4><div  class = 'S1'><span>Configures minimum value for shadow register monitoring. Valid input ranges are from 0X0 to 0XFFFFFFFF</span></div><h4  class = 'S4'><span>Shadow maximum value for monitoring unit 1 / Shadow maximum value for monitoring unit 2</span></h4><div  class = 'S1'><span>Configures maximum value for shadow register monitoring. Valid input ranges are from 0X0 to 0XFFFFFFFF</span></div><h4  class = 'S4'><span>Enable Debug Mode for monitoring unit 1 / Enable Debug Mode for monitoring unit 2</span></h4><div  class = 'S1'><span>Enables debug mode to capture range from min to max. </span></div><div  class = 'S1'><span></span></div><h3  class = 'S3'><span>APWM Mode</span></h3><h4  class = 'S4'><span>APWM Polarity</span></h4><div  class = 'S1'><span>Sets the polarity of ECAP in APWM mode. </span></div><ul  class = 'S5'><li  class = 'S6'><span>APWM is Active High</span></li><li  class = 'S6'><span>APWM is Active Low</span></li></ul><h4  class = 'S4'><span>Specify APWM Period</span></h4><div  class = 'S1'><span>This parameter specifies how the APMW period given as an input.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Dialog Box</span></li><li  class = 'S6'><span>Input Port</span></li></ul><h4  class = 'S4'><span>APWM Period</span></h4><div  class = 'S1'><span>Thise sets the period count of the APWM waveform.</span></div><h4  class = 'S4'><span>Specify APWM Compare</span></h4><div  class = 'S1'><span>This parameter specifies how the APMW compare value given as an input.</span></div><ul  class = 'S5'><li  class = 'S6'><span>Dialog Box</span></li><li  class = 'S6'><span>Input Port</span></li></ul><h4  class = 'S4'><span>APWM Compare</span></h4><div  class = 'S1'><span>This parameter sets the on or off time count of the APWM waveform depending on the polarity of the output.</span></div><h3  class = 'S3'><span></span></h3><h3  class = 'S3'><span>Interrupt</span></h3><h4  class = 'S4'><span>Enable ECAP Event 1 Interrupt / Enable ECAP Event 2 Interrupt / Enable ECAP Event 3 Interrupt / Enable ECAP Event 4 Interrupt</span></h4><div  class = 'S1'><span>This sets and enabled the ECAP interrupt source.</span></div><div  class = 'S1'><span>ECAP Event 1 Interrupt -  Enables Event 1 generating interrupt</span></div><div  class = 'S1'><span>ECAP Event 2 Interrupt -  Enables Event 2 generating interrupt</span></div><div  class = 'S1'><span>ECAP Event 3 Interrupt -  Enables Event 3 generating interrupt</span></div><div  class = 'S1'><span>ECAP Event 4 Interrupt -  Enables Event 4 generating interrupt</span></div><h4  class = 'S4'><span>Enable Interrupt due to counter overflow</span></h4><div  class = 'S1'><span>Enables Counter overflow generating interrupt</span></div><h4  class = 'S4'><span>Enable Counter equals to period Interrupt</span></h4><div  class = 'S1'><span>Enables Counter equal period generating interrupt</span></div><h4  class = 'S4'><span>Enable Counter equals to compare Interrupt</span></h4><div  class = 'S1'><span>Enables Counter equal compare generating interrupt</span></div><div  class = 'S1'><span></span></div><div  class = 'S1'><a href = "..\..\chapter_1_introduction\intro_am26x.html"><span>Back to main page</span></a></div><div  class = 'S1'><a href = "../blocks_am26x.html"><span>Back to blocks</span></a></div>
+<br>
+<!-- 
+##### SOURCE BEGIN #####
+%% Embedded Coder Support Package for Texas Instruments AM26X Microcontroller
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+%% ECAP
+% Enhanced Capture Module
+% 
+% 
+%% Description
+% The  enhanced capture module allows time-based logging of external signal 
+% transitions. It is used to accurately time external events by time stamping 
+% transitions on the capture input pin. ECAP can be used to measure the speed 
+% of a rotating machine, determine the elapsed time between pulses, calculate 
+% the period and duty cycle of a pulse train signal, and decode current/voltage 
+% measurements derived from duty cycle encoded current/voltage sensors.
+% 
+% 
+% Ports
+% Input
+% T - This input port specifies the APWM period. Port appears only when the 
+% *ECAP Mode* is *APWM* and when *Specify APWM Period* is *Specify via Input Port*
+% 
+% D - This input port specifies the APWM compare value. Port appears only when 
+% the *ECAP Mode* is *APWM* and when *Specify APWM Period* is *Specify via Input 
+% Port*
+% 
+% R - This input port determines if the ECAP will be re-armed. Port appears 
+% only when the *ECAP Mode* is *Capture* mode, the *Capture Mode* is *One shot 
+% capture* and when *Re-arm ECAP is enabled*.
+% Output
+% TS - This is the output time stamp of capture events. TS is a variable size 
+% vector where the size depends on the *Capture stop at event* value.
+% 
+% CF - This output port provides the status of the capture event. CF is a variable 
+% size vector where the size depends on the *Capture stop at event* value. 0 indicates 
+% no event has occured, 1 indicates that the event specified by the Capture stop 
+% at event parameter has occured on the ECAP pin. This port appears only when 
+% *Enable capture event status flag* is checked.
+% 
+% OF - This output port provides the status of overflow. 0 indicates counter 
+% has not overflowed. 1 indicates that the counter has overflowed.This port is 
+% available only when the *Enable overflow status flag* is checked.
+% 
+% 
+%% Parameters
+% General
+% ECAP Instance
+% Specifies which instance of ECAP to be used.
+% Emulation Mode
+% This configure the ECAP emulation mode. The ECAP counter, TSCTR is configured 
+% to the desired emulation mode when emulation suspension occurs.
+%% 
+% * TSCTR is stopped on emulation suspension
+% * TSCTR runs until 0 before stopping on emulation suspension
+% * TSCTR is not affected by emulation suspension
+% ECAP Mode
+% This sets the ECAP module to operate in either Capture mode or APWM mode.
+% Use Interrupt
+% This parameter specifies if interrupt needs to be used.
+% Enable Interrupt
+% Enabling this checkbox will enable the interrupt source
+% Phase Shift Count
+% This sets a phase shift value count which is loaded into the main time stamp 
+% counter.
+% Enable Load Counter
+% Enabling this checkbox will enable counter loading with the specified phase 
+% shift value.
+% Load Counter
+% Enabling this checkbox forces the value in the phase shift counter register 
+% to be loaded into Time stamp counter register.
+% Sync Out Mode
+% This will set the sync-out mode of the ECAP module.
+%% 
+% * Sync out on sync in signal and software force
+% * Sync out on counter equals period
+% * Disable sync out signal
+% Sync-in pulse source
+% This parameter will setup the source for the sync-in pulse. Sync in pulse 
+% source can be any of the EPWM0-31 sync out signals.
+% Sample Time
+% Frequency at which block reads output value.
+% Data Type
+% This parameter spcifies the output data type.
+% 
+% 
+% Capture Mode
+% Capture Mode
+% This parameter sets the ECAP module to a continuous or one-shot mode. 
+% Capture stops at event
+% This parameter specifies the event number at which the counter stops in case 
+% of one=shot mode or wrap around in case of contiuous mode.
+% Event Prescaler
+% This parameter sets the input prescaler value, which is the value by which 
+% the ECAP inputs are divided. Prescaler value is doubled inside the module.
+% Event 1 Polarity / Event 2 Polarity / Event 3 Polarity / Event 4 Polarity
+% This sets the capture event polarity. For each event the polarity value determines 
+% the edge on which the capture is activated.
+% ECAP Event 1 counter reset / ECAP Event 2 counter reset / ECAP Event3 counter reset / ECAP Event 4 counter reset
+% These parameters enables the base timer, TSCTR, to be reset on capture event 
+% provided by the variable event.
+% ECAP Input
+% This parameter selects the ECAP input signal.
+% Filter Out Pulses
+% This selects the qualification period to filter out noise pulses with width 
+% less than the mentioned number of cycles.
+% Reset  Counters
+% Enabling this parameter resets the main counter (TSCTR register), event filter, 
+% modulo counter, capture events and counter overflow flags.
+% Re-arm ECAP
+% Enabling this parameter rearms the ECAP module.
+% Enable capture event status flag
+% Outputs the status of the capture events configured.
+% Enable overflow status flag
+% Outputs the status of overflow flag.
+% Trip Selection
+% This parameter selects the trip signal to disable and enable monitoring automatically.
+%% 
+% * Disabled
+% * PWM XBAR OUT0 - PWM XBAR OUT31
+% * EPWM0 TRIPOUT - EPWM31 TRIPOUT
+% Global Load Strobe
+% This selects the global load strobe to enable shadow to active loading.
+% Enable Monitoring Unit 1 / Enable Monitoring Unit 2
+% Enabling this parameter enables the ECAP signal monitoring unit.
+% Select monitoring type of MUNIT 1 / Select monitoring type of MUNIT 2
+% This selects the type of monitoring.
+%% 
+% * High pulse width
+% * Low pulse width
+% * Period width from rise to rise
+% * Period width from fall to fall
+% * Monitor rise edge
+% * Monitor fall edge
+% Minimum value for monitoring unit 1 / Minimum value for monitoring unit 2
+% Maximum value for monitoring unit 1 / Maximum value for monitoring unit 2
+% Configure maximum value for monitoring. Valid input ranges are from 0X0 to 
+% 0XFFFFFFFF
+% Enable sync-in for monitoring unit 1 / Enable sync-in for monitoring unit 2
+% Configure minimum value for monitoring. Vlaid input ranges from 0x0 to 0xFFFFFFFF.
+% Force copy from shadow monitoring unit 1 / Force copy from shadow monitoring unit 2
+% Enables software sync which allows the SW Sync to copy min and max values 
+% from shadow to active registers immediately if shadowing is enabled.
+% Select shadow load monitoring unit 1 / Select shadow load monitoring unit 2
+% This selects the shadow to active load mode. Values include:
+%% 
+% * Load on next sync event
+% * Load on EPWM GLDLCSTRB Event
+% Shadow minimum value for monitoring unit 1 / Shadow minimum value for monitoring unit 2
+% Configures minimum value for shadow register monitoring. Valid input ranges 
+% are from 0X0 to 0XFFFFFFFF
+% Shadow maximum value for monitoring unit 1 / Shadow maximum value for monitoring unit 2
+% Configures maximum value for shadow register monitoring. Valid input ranges 
+% are from 0X0 to 0XFFFFFFFF
+% Enable Debug Mode for monitoring unit 1 / Enable Debug Mode for monitoring unit 2
+% Enables debug mode to capture range from min to max. 
+% 
+% 
+% APWM Mode
+% APWM Polarity
+% Sets the polarity of ECAP in APWM mode. 
+%% 
+% * APWM is Active High
+% * APWM is Active Low
+% Specify APWM Period
+% This parameter specifies how the APMW period given as an input.
+%% 
+% * Dialog Box
+% * Input Port
+% APWM Period
+% Thise sets the period count of the APWM waveform.
+% Specify APWM Compare
+% This parameter specifies how the APMW compare value given as an input.
+%% 
+% * Dialog Box
+% * Input Port
+% APWM Compare
+% This parameter sets the on or off time count of the APWM waveform depending 
+% on the polarity of the output.
+% 
+% Interrupt
+% Enable ECAP Event 1 Interrupt / Enable ECAP Event 2 Interrupt / Enable ECAP Event 3 Interrupt / Enable ECAP Event 4 Interrupt
+% This sets and enabled the ECAP interrupt source.
+% 
+% ECAP Event 1 Interrupt -  Enables Event 1 generating interrupt
+% 
+% ECAP Event 2 Interrupt -  Enables Event 2 generating interrupt
+% 
+% ECAP Event 3 Interrupt -  Enables Event 3 generating interrupt
+% 
+% ECAP Event 4 Interrupt -  Enables Event 4 generating interrupt
+% Enable Interrupt due to counter overflow
+% Enables Counter overflow generating interrupt
+% Enable Counter equals to period Interrupt
+% Enables Counter equal period generating interrupt
+% Enable Counter equals to compare Interrupt
+% Enables Counter equal compare generating interrupt
+% 
+% 
+% 
+% <..\..\chapter_1_introduction\intro_am26x.mlx Back to main page>
+% 
+% <../blocks_am26x.mlx Back to blocks>
+##### SOURCE END #####
+-->
+</div></body></html>
