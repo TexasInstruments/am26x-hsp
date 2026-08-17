@@ -1,0 +1,23 @@
+# Project gitignores
+*_ert_rtw/
+*/slprj/
+*.out
+*.slxc
+*.bat
+*.elf
+*.slx.autosave
+*.slx.original
+*.asv
+/*.mexw64
+/examples/*.mexw64
+/src/instrumented/
+hsp_am26x_config.json
+package_am26x_hsp.m
+save_all_models_to_24b.m
+/toolchain/am261x/+matlabshared/+toolchain/+ti_arm_clang/*.mat
+/toolchain/am263x/+matlabshared/+toolchain/+ti_arm_clang/*.mat
+/toolchain/am263px/+matlabshared/+toolchain/+ti_arm_clang/*.mat
+
+# Release specific gitignore
+/doc/generate_docs_html.m
+/test/
